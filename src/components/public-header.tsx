@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import { Brand } from "./brand";
 
 const sections = [
+  { href: "/#comment-ca-marche", label: "Comment ça marche" },
   { href: "/#fonctionnalites", label: "Fonctionnalités" },
   { href: "/#fondateurs", label: "Les fondateurs" },
   { href: "/#aide", label: "Contact" },

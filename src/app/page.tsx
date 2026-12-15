@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { PublicHeader } from "@/components/public-header";
 import { HomeFeatureAnimation } from "@/components/home-feature-animation";
+import { HomeCarnetFlip } from "@/components/home-carnet-flip";
 import "./homepage.css";
 
 export const metadata: Metadata = {
@@ -138,6 +139,8 @@ export default function Home() {
           </div>
           <AudiencePreviews />
         </section>
+
+        <HomeCarnetFlip />
 
         <section
           className="homepage-section home-feature-section"
