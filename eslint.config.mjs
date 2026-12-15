@@ -8,6 +8,5 @@ export default defineConfig([
     ".next/**",
     "playwright-report/**",
     "test-results/**",
-    "mobile/**",
   ]),
 ]);

@@ -15,14 +15,6 @@ on:
         options:
           [
             none,
-            mobile-bootstrap,
-            mobile-check,
-            mobile-native,
-            mobile-runtime,
-            mobile-publish,
-            mobile-ios-runtime,
-            mobile-android,
-            mobile-ios,
             stabilization-repro,
             forms-cloud-accept,
             smart-forms-cloud-accept,
@@ -49,20 +41,12 @@ on:
         description: Prepared synthetic browser fixture run (16 hex characters)
         type: string
         default: ""
-      native_build_run:
-        description: Successful mobile native build run for Android runtime verification
-        type: string
-        default: "43669991631"
-      native_runtime_run:
-        description: Successful accepted Android runtime run (publication only)
-        type: string
-        default: ""
       operation_id:
         description: Retained UUID for the single owner test message (send only)
         type: string
         default: ""
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && startsWith(inputs.live_probe, 'mobile-') && inputs.live_probe || github.event_name == 'workflow_dispatch' && inputs.live_probe != 'none' && inputs.live_probe != '' && 'live' || github.event_name == 'workflow_dispatch' && inputs.mail_probe != 'none' && 'mail' || 'app' }}
+  group: ci-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.event_name == 'workflow_dispatch' && inputs.live_probe != 'none' && inputs.live_probe != '' && 'live' || github.event_name == 'workflow_dispatch' && inputs.mail_probe != 'none' && 'mail' || 'app' }}
   cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' || inputs.live_probe == 'none' || inputs.live_probe == '' }}
 permissions:
   contents: read
@@ -124,7 +108,7 @@ jobs:
         run: python3 scripts/configure-resend.py --send-owner-test
 
   live-browser:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_probe != 'none' && inputs.live_probe != '' && !startsWith(inputs.live_probe, 'mobile-')
+    if: github.event_name == 'workflow_dispatch' && inputs.live_probe != 'none' && inputs.live_probe != ''
     runs-on: ubuntu-latest
     timeout-minutes: ${{ (inputs.live_probe == 'vaccine-accessibility' || inputs.live_probe == 'clinical-performance' || inputs.live_probe == 'parent-accept') && 30 || (inputs.live_probe == 'vaccination-accept' || inputs.live_probe == 'clinical-accessibility') && 22 || 18 }}
     env:
@@ -214,234 +198,3 @@ jobs:
             test-results/live/**/accessibility-proof.json
           retention-days: 3
 
-  mobile-bootstrap:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_probe == 'mobile-bootstrap'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      CI: 1
-      EXPO_NO_TELEMETRY: 1
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: node scripts/bootstrap-mobile.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mobile-pinned-manifests
-          path: test-results/mobile-manifests/
-          retention-days: 3
-
-  mobile-check:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_probe == 'mobile-check'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: mobile
-    env:
-      CI: 1
-      EXPO_NO_TELEMETRY: 1
-      EXPO_PUBLIC_SUPABASE_URL: https://zkkasbxvdvecnafgjpxd.supabase.co
-      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.MON_ENFANT_PUBLIC_BROWSER_KEY }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
-      - run: npm ci
-      - run: python3 -m compileall -q scripts
-      - run: npm run checkdeps
-      - run: npm run typecheck
-      - run: npm test
-      - run: npx expo export --platform android
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mobile-android-bundle
-          path: mobile/dist/
-          retention-days: 3
-
-  mobile-android:
-    if: github.event_name == 'workflow_dispatch' && (inputs.live_probe == 'mobile-android' || inputs.live_probe == 'mobile-native')
-    runs-on: ubuntu-latest
-    timeout-minutes: 50
-    env:
-      CI: 1
-      EXPO_NO_TELEMETRY: 1
-      EXPO_PUBLIC_SUPABASE_URL: https://zkkasbxvdvecnafgjpxd.supabase.co
-      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.MON_ENFANT_PUBLIC_BROWSER_KEY }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: gradle
-          cache-dependency-path: mobile/package-lock.json
-      - run: npm ci
-        working-directory: mobile
-      - run: npx expo prebuild --platform android --no-install
-        working-directory: mobile
-      - name: Compile bundled development APK with template debug signing only
-        run: ./gradlew :app:assembleRelease --build-cache --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a,x86_64 '-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m'
-        working-directory: mobile/android
-      - name: Verify native archive and publish classified build proof
-        run: python3 scripts/mobile-native-proof.py android
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mobile-android-development
-          path: test-results/mobile-native/android/
-          retention-days: 3
-  mobile-ios:
-    if: github.event_name == 'workflow_dispatch' && (inputs.live_probe == 'mobile-ios' || inputs.live_probe == 'mobile-native')
-    runs-on: macos-latest
-    timeout-minutes: 50
-    env:
-      CI: 1
-      EXPO_NO_TELEMETRY: 1
-      EXPO_PUBLIC_SUPABASE_URL: https://zkkasbxvdvecnafgjpxd.supabase.co
-      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.MON_ENFANT_PUBLIC_BROWSER_KEY }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
-      - name: Inspect available native toolchain
-        run: xcodebuild -version
-      - run: npm ci
-        working-directory: mobile
-      - run: npx expo prebuild --platform ios --no-install
-        working-directory: mobile
-      - run: pod install
-        working-directory: mobile/ios
-      - name: Compile simulator app without a distribution certificate
-        run: python3 scripts/mobile-ios-build.py
-      - name: Verify native archive and publish classified build proof
-        run: python3 scripts/mobile-native-proof.py ios
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mobile-ios-simulator
-          path: test-results/mobile-native/ios/
-          retention-days: 3
-
-  mobile-runtime:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_probe == 'mobile-runtime'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      actions: read
-    env:
-      ANDROID_AVD_HOME: /tmp/mon-enfant-android/avd
-      ANDROID_USER_HOME: /tmp/mon-enfant-android
-      MON_ENFANT_QA_RUN: ${{ inputs.fixture_run }}
-      MON_ENFANT_PARENT_BROWSER_OUTSIDE_EMAIL: ${{ secrets.MON_ENFANT_PARENT_BROWSER_OUTSIDE_EMAIL }}
-      MON_ENFANT_PARENT_BROWSER_OUTSIDE_PASSWORD: ${{ secrets.MON_ENFANT_PARENT_BROWSER_OUTSIDE_PASSWORD }}
-      MON_ENFANT_PARENT_BROWSER_PUBLIC_KEY: ${{ secrets.MON_ENFANT_PARENT_BROWSER_PUBLIC_KEY }}
-      MON_ENFANT_PARENT_BROWSER_PARENT_EMAIL: ${{ secrets.MON_ENFANT_PARENT_BROWSER_PARENT_EMAIL }}
-      MON_ENFANT_PARENT_BROWSER_PARENT_PASSWORD: ${{ secrets.MON_ENFANT_PARENT_BROWSER_PARENT_PASSWORD }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-android-development
-          path: native-build
-          run-id: ${{ inputs.native_build_run }}
-          github-token: ${{ github.token }}
-      - name: Prepare cloud-only Android runtime
-        run: |
-          mkdir -p "$ANDROID_AVD_HOME"
-          sudo chmod 666 /dev/kvm
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'system-images;android-34;default;x86_64' >/dev/null
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name mon-enfant-qa --package 'system-images;android-34;default;x86_64' --device pixel_6 --path "$ANDROID_AVD_HOME/mon-enfant-qa.avd"
-          "$ANDROID_HOME/emulator/emulator" -list-avds
-          test -f "$ANDROID_AVD_HOME/mon-enfant-qa.ini"
-      - name: Exercise actual native UI with fictional accounts only
-        run: python3 scripts/mobile-android-runtime.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mobile-android-runtime
-          path: test-results/mobile-runtime/
-          retention-days: 3
-
-  mobile-ios-runtime:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_probe == 'mobile-ios-runtime'
-    runs-on: macos-latest
-    timeout-minutes: 25
-    permissions:
-      contents: read
-      actions: read
-    env:
-      MON_ENFANT_QA_RUN: ${{ inputs.fixture_run }}
-      MON_ENFANT_PARENT_BROWSER_PARENT_EMAIL: ${{ secrets.MON_ENFANT_PARENT_BROWSER_PARENT_EMAIL }}
-      MON_ENFANT_PARENT_BROWSER_PARENT_PASSWORD: ${{ secrets.MON_ENFANT_PARENT_BROWSER_PARENT_PASSWORD }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-ios-simulator
-          path: native-build
-          run-id: ${{ inputs.native_build_run }}
-          github-token: ${{ github.token }}
-      - name: Exercise actual native iOS UI with fictional accounts only
-        run: python3 scripts/mobile-ios-runtime.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mobile-ios-runtime
-          path: test-results/mobile-ios-runtime/
-          retention-days: 3
-
-  mobile-publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_probe == 'mobile-publish'
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: write
-      actions: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-      NATIVE_BUILD_RUN: ${{ inputs.native_build_run }}
-      NATIVE_RUNTIME_RUN: ${{ inputs.native_runtime_run }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-android-development
-          path: native-build
-          run-id: ${{ inputs.native_build_run }}
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-android-runtime
-          path: native-runtime
-          run-id: ${{ inputs.native_runtime_run }}
-          github-token: ${{ github.token }}
-      - name: Publish only the exact accepted APK after verified fixture retirement
-        run: python3 scripts/publish-android-preview.py
