@@ -68,18 +68,19 @@
 
 .homepage .public-header {
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 30;
-  width: min(100% - clamp(24px, 5vw, 64px), 1240px);
+  width: 100%;
   height: auto;
-  margin: 14px auto 0;
-  padding: 10px 12px 10px 20px;
+  margin: 0;
+  padding: 14px clamp(20px, 4vw, 56px);
   gap: 20px;
-  border: 1px solid var(--home-line);
-  border-radius: 99px;
-  background: rgb(255 255 255 / 92%);
+  border: 0;
+  border-bottom: 1px solid var(--home-line);
+  border-radius: 0;
+  background: rgb(255 255 255 / 95%);
   backdrop-filter: blur(14px);
-  box-shadow: 0 14px 34px rgb(16 45 53 / 12%);
+  box-shadow: none;
 }
 
 .homepage .public-links {
@@ -139,11 +140,15 @@
 }
 
 .homepage .public-menu summary {
-  border-radius: 99px;
+  border-radius: 12px;
+}
+
+.homepage .public-actions .button {
+  border-radius: 12px;
 }
 
 .homepage .public-menu nav {
-  top: 58px;
+  top: 56px;
   border-radius: 20px;
   box-shadow: 0 22px 44px rgb(16 45 53 / 18%);
 }
