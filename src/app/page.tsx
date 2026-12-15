@@ -5,9 +5,10 @@ import {
   ArrowUpRight,
   BookOpen,
   CalendarDays,
-  ChartNoAxesCombined,
-  Mail,
+  Check,
+  ChevronDown,
   LockKeyhole,
+  Mail,
   MapPin,
   MessageCircle,
   QrCode,
@@ -27,69 +28,7 @@ export const metadata: Metadata = {
 };
 
 const clinicianLogin = "/login?audience=clinician";
-
-const audiences = [
-  {
-    title: "Espace parent",
-    label: "Carnet de mon enfant",
-    Icon: BookOpen,
-    entries: [
-      { Icon: Syringe, label: "Vaccinations documentées", detail: "12 nov." },
-      { Icon: ChartNoAxesCombined, label: "Dernière mesure", detail: "71 cm" },
-      { Icon: CalendarDays, label: "Prochain rendez-vous", detail: "10 déc." },
-    ],
-  },
-  {
-    title: "Espace soignant",
-    label: "Agenda du soignant",
-    Icon: Stethoscope,
-    entries: [
-      { Icon: CalendarDays, label: "Consultation de suivi", detail: "09:00" },
-      { Icon: Syringe, label: "Rendez-vous vaccinal", detail: "10:30" },
-      {
-        Icon: ChartNoAxesCombined,
-        label: "Suivi de croissance",
-        detail: "11:15",
-      },
-    ],
-  },
-];
-
-function AudiencePreviews() {
-  return (
-    <div
-      className="homepage-hero-visual home-product-stage"
-      aria-label="Aperçus du logiciel Mon Enfant"
-    >
-      {audiences.map(({ title, label, Icon, entries }) => (
-        <article key={title} className="home-audience">
-          <div className="home-audience-screen">
-            <div className="home-window-bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-            <header>
-              <Icon size={22} aria-hidden="true" />
-              <h2>{label}</h2>
-              <small>Exemple fictif</small>
-            </header>
-            <ul>
-              {entries.map(({ Icon: EntryIcon, label: entryLabel, detail }) => (
-                <li key={entryLabel}>
-                  <EntryIcon size={17} aria-hidden="true" />
-                  <span>{entryLabel}</span>
-                  <strong>{detail}</strong>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="home-audience-label">{title}</p>
-        </article>
-      ))}
-    </div>
-  );
-}
+const contactEmail = "abdorrahimbounga1@gmail.com";
 
 const founders = [
   {
@@ -108,25 +47,63 @@ const founders = [
   },
 ];
 
-const contactEmail = "abdorrahimbounga1@gmail.com";
+const questions = [
+  {
+    question: "Qui peut utiliser Mon Enfant ?",
+    answer:
+      "Les parents et les professionnels de santé qui suivent l’enfant. Chaque personne voit seulement les carnets auxquels elle a accès.",
+  },
+  {
+    question: "Comment un parent accède-t-il au carnet ?",
+    answer:
+      "Le parent crée son compte, puis il est relié au carnet de son enfant. Il consulte les vaccinations, la croissance et les rendez-vous enregistrés par les soignants.",
+  },
+  {
+    question: "Comment un soignant est-il vérifié ?",
+    answer:
+      "Le soignant envoie ses informations professionnelles. Un administrateur les vérifie avant d’ouvrir l’accès aux carnets. Un compte non vérifié ne voit pas les dossiers des enfants.",
+  },
+  {
+    question: "Qui décide qui voit le carnet ?",
+    answer:
+      "Le parent. Il peut ouvrir un partage temporaire par QR pour un professionnel identifié, et le fermer à tout moment depuis « Partage & accès ».",
+  },
+  {
+    question: "C’est déjà en service ?",
+    answer:
+      "Mon Enfant est en bêta de test, avec des données de santé fictives uniquement. Pour essayer ou poser une question, écrivez-nous — les contacts sont juste en dessous.",
+  },
+];
+
+/* Decorative pattern only — never a real, scannable code. */
+const qrCells = Array.from({ length: 81 }, (_, index) => {
+  const x = index % 9;
+  const y = Math.floor(index / 9);
+  const finder = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5);
+  return finder || (x * 7 + y * 13) % 3 === 0;
+});
 
 export default function Home() {
   return (
     <div className="public-site homepage">
       <PublicHeader />
       <main>
+        {/* Hero */}
         <section
           className="homepage-shell homepage-hero"
           aria-labelledby="main-content"
         >
           <div className="homepage-hero-copy">
-            <p className="homepage-kicker">Carnet de santé numérique · Maroc</p>
+            <p className="homepage-kicker">
+              Carnet de santé numérique · Maroc
+            </p>
             <h1 id="main-content" tabIndex={-1}>
-              Son carnet de santé, <em>en ligne.</em>
+              Son carnet de santé, <span>en ligne.</span>
             </h1>
             <p className="homepage-intro">
-              Le logiciel de suivi qui réunit les informations enregistrées par
-              vos professionnels de santé.
+              Vaccinations, croissance et rendez-vous de votre enfant, réunis
+              dans un seul carnet — chez chaque médecin, chaque infirmier,
+              sans pages perdues.
             </p>
             <div className="homepage-actions">
               <Link href="/login" className="button primary">
@@ -136,12 +113,44 @@ export default function Home() {
                 <Stethoscope aria-hidden="true" /> Espace soignant
               </Link>
             </div>
+            <p className="homepage-hero-note">
+              Vaccinations · Croissance · Rendez-vous · Partage QR
+            </p>
           </div>
-          <AudiencePreviews />
+          <figure className="homepage-hero-visual">
+            <Image
+              src="/brand/home-parent.webp"
+              alt="Une maman et sa fille regardent le carnet sur un téléphone"
+              width={1200}
+              height={800}
+              sizes="(max-width: 860px) 92vw, 46vw"
+              priority
+            />
+            <figcaption className="homepage-hero-card homepage-hero-card-vaccine">
+              <span className="homepage-hero-card-icon">
+                <Syringe aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Vaccinations à jour</strong>
+                <small>Prochaine dose : 4 mois</small>
+              </span>
+              <Check aria-hidden="true" className="homepage-hero-card-check" />
+            </figcaption>
+            <figcaption className="homepage-hero-card homepage-hero-card-visit">
+              <span className="homepage-hero-card-icon">
+                <CalendarDays aria-hidden="true" />
+              </span>
+              <span>
+                <strong>Prochain rendez-vous</strong>
+                <small>Mar. 10 déc. · 09:00</small>
+              </span>
+            </figcaption>
+          </figure>
         </section>
 
         <HomeCarnetFlip />
 
+        {/* 02 — Fonctionnalités */}
         <section
           className="homepage-section home-feature-section"
           id="fonctionnalites"
@@ -149,10 +158,13 @@ export default function Home() {
         >
           <div className="homepage-shell">
             <header className="homepage-section-heading">
-              <h2 id="feature-heading">Le suivi, en un coup d’œil</h2>
+              <p className="homepage-kicker">02 — Fonctionnalités</p>
+              <h2 id="feature-heading">
+                Deux espaces. <span>Un seul carnet.</span>
+              </h2>
               <p>
-                Vos professionnels de santé assurent les soins et renseignent le
-                carnet.
+                Les soignants renseignent le carnet pendant les soins. Les
+                parents le consultent quand ils veulent.
               </p>
             </header>
             <div className="home-demo-audiences">
@@ -160,12 +172,24 @@ export default function Home() {
                 className="home-demo-audience"
                 aria-labelledby="demos-parent"
               >
+                <figure className="home-demo-photo">
+                  <Image
+                    src="/brand/home-vaccination.webp"
+                    alt="Un enfant vacciné, tenu par sa maman"
+                    width={1200}
+                    height={800}
+                    sizes="(max-width: 860px) 92vw, 46vw"
+                  />
+                </figure>
                 <div className="home-demo-audience-copy">
-                  <BookOpen aria-hidden="true" />
+                  <p className="home-demo-tag">
+                    <BookOpen aria-hidden="true" /> Pour les parents
+                  </p>
                   <h3 id="demos-parent">Espace parent</h3>
                   <p>
-                    Consultez les informations enregistrées dans le carnet de
-                    votre enfant.
+                    Consultez les vaccinations, la courbe de croissance et les
+                    rendez-vous de votre enfant, sans chercher le carnet
+                    papier.
                   </p>
                   <Link href="/login" className="home-demo-entry">
                     Accéder à l’espace parent{" "}
@@ -187,12 +211,23 @@ export default function Home() {
                 className="home-demo-audience home-demo-audience-clinical"
                 aria-labelledby="demos-clinician"
               >
+                <figure className="home-demo-photo">
+                  <Image
+                    src="/brand/home-clinician.webp"
+                    alt="Une soignante montre le carnet à un père et son fils"
+                    width={1200}
+                    height={800}
+                    sizes="(max-width: 860px) 92vw, 46vw"
+                  />
+                </figure>
                 <div className="home-demo-audience-copy">
-                  <Stethoscope aria-hidden="true" />
+                  <p className="home-demo-tag">
+                    <Stethoscope aria-hidden="true" /> Pour les soignants
+                  </p>
                   <h3 id="demos-clinician">Espace soignant</h3>
                   <p>
-                    Médecins et infirmiers organisent leur agenda et renseignent
-                    les carnets auxquels ils ont accès.
+                    Médecins et infirmiers vérifiés organisent leur agenda et
+                    renseignent les carnets auxquels ils ont accès.
                   </p>
                   <Link href={clinicianLogin} className="home-demo-entry">
                     Accéder à l’espace soignant{" "}
@@ -214,45 +249,65 @@ export default function Home() {
           </div>
         </section>
 
+        {/* 03 — Confidentialité */}
         <section
           className="homepage-section homepage-privacy"
           id="securite"
           aria-labelledby="privacy-title"
         >
           <div className="homepage-shell homepage-privacy-layout">
-            <header className="homepage-section-heading">
-              <p className="homepage-kicker">Confidentialité</p>
-              <h2 id="privacy-title">Vous décidez quand partager le carnet</h2>
-              <p>
-                Un parent autorisé peut ouvrir un partage temporaire pour un
-                professionnel habilité et le révoquer depuis son espace.
-              </p>
-            </header>
-            <ul>
-              <li>
-                <LockKeyhole aria-hidden="true" />
-                <span>
-                  <strong>Invitation vérifiée</strong>
-                </span>
-              </li>
-              <li>
-                <QrCode aria-hidden="true" />
-                <span>
-                  <strong>QR temporaire</strong>Accès réservé au professionnel
-                  identifié.
-                </span>
-              </li>
-              <li>
-                <ShieldCheck aria-hidden="true" />
-                <span>
-                  <strong>Partages révocables</strong>Depuis « Partage & accès
-                  ».
-                </span>
-              </li>
-            </ul>
+            <div>
+              <header className="homepage-section-heading">
+                <p className="homepage-kicker">03 — Confidentialité</p>
+                <h2 id="privacy-title">
+                  Vous décidez <span>qui voit le carnet.</span>
+                </h2>
+                <p>
+                  Un parent autorisé ouvre un partage temporaire pour un
+                  professionnel identifié, et le révoque quand il veut.
+                  Personne d’autre ne voit le dossier.
+                </p>
+              </header>
+              <ul className="homepage-privacy-list">
+                <li>
+                  <LockKeyhole aria-hidden="true" />
+                  <span>
+                    <strong>Invitation vérifiée</strong>
+                    Le soignant est identifié avant tout accès.
+                  </span>
+                </li>
+                <li>
+                  <QrCode aria-hidden="true" />
+                  <span>
+                    <strong>QR temporaire</strong>
+                    L’accès dure le temps que vous choisissez.
+                  </span>
+                </li>
+                <li>
+                  <ShieldCheck aria-hidden="true" />
+                  <span>
+                    <strong>Partages révocables</strong>
+                    Fermez l’accès depuis « Partage &amp; accès », à tout
+                    moment.
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <figure className="homepage-privacy-visual" aria-hidden="true">
+              <div className="homepage-privacy-qr">
+                {qrCells.map((filled, index) => (
+                  <i key={index} className={filled ? "is-filled" : undefined} />
+                ))}
+              </div>
+              <figcaption>
+                <ShieldCheck aria-hidden="true" /> Partage temporaire ·
+                révocable
+              </figcaption>
+            </figure>
           </div>
         </section>
 
+        {/* 04 — Les fondateurs */}
         <section
           className="homepage-shell homepage-section homepage-founders"
           id="fondateurs"
@@ -260,13 +315,15 @@ export default function Home() {
         >
           <div className="homepage-founder-copy">
             <header className="homepage-section-heading">
-              <p className="homepage-kicker">Les fondateurs</p>
-              <h2 id="founders-title">Deux métiers, des racines à Belfaa</h2>
+              <p className="homepage-kicker">04 — Les fondateurs</p>
+              <h2 id="founders-title">
+                Deux métiers, <span>des racines à Belfaa.</span>
+              </h2>
               <p>
                 Originaires de Belfaa, dans la province de Chtouka-Aït Baha,
                 nous réunissons le développement et le soin autour d’une même
-                idée. Nous aidons les familles à retrouver les informations
-                utiles au suivi de leur enfant.
+                idée : aider les familles à retrouver les informations utiles
+                au suivi de leur enfant.
               </p>
             </header>
             <div className="homepage-founder-bios">
@@ -285,7 +342,7 @@ export default function Home() {
               alt="Les deux cofondateurs de Mon Enfant, côte à côte dans un couloir"
               width={1122}
               height={1402}
-              sizes="(max-width: 800px) 92vw, 39vw"
+              sizes="(max-width: 860px) 92vw, 39vw"
             />
             <figcaption>
               <MapPin aria-hidden="true" /> Belfaa · Chtouka-Aït Baha, Maroc
@@ -293,6 +350,35 @@ export default function Home() {
           </figure>
         </section>
 
+        {/* 05 — Questions */}
+        <section
+          className="homepage-section homepage-faq"
+          id="questions"
+          aria-labelledby="faq-title"
+        >
+          <div className="homepage-shell homepage-faq-layout">
+            <header className="homepage-section-heading">
+              <p className="homepage-kicker">05 — Questions</p>
+              <h2 id="faq-title">
+                Avant de <span>commencer.</span>
+              </h2>
+              <p>Les réponses simples, sans petit texte caché.</p>
+            </header>
+            <div className="homepage-faq-list">
+              {questions.map(({ question, answer }) => (
+                <details key={question} className="homepage-faq-item">
+                  <summary>
+                    {question}
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 06 — Contact */}
         <section
           className="homepage-section homepage-contact"
           id="aide"
@@ -300,8 +386,10 @@ export default function Home() {
         >
           <div className="homepage-shell homepage-contact-layout">
             <header className="homepage-section-heading">
-              <p className="homepage-kicker">Contact</p>
-              <h2 id="contact-title">Parlons de Mon Enfant</h2>
+              <p className="homepage-kicker">06 — Contact</p>
+              <h2 id="contact-title">
+                Parlons de <span>Mon Enfant.</span>
+              </h2>
               <p>
                 Une question sur le carnet, un retour d’expérience ou une idée
                 de collaboration ? Écrivez-nous.
@@ -340,14 +428,16 @@ export default function Home() {
       </main>
       <footer className="homepage-shell homepage-footer">
         <div>
-          <strong>Mon Enfant</strong>
+          <strong>mon enfant</strong>
           <p>Bêta de test · Données de santé fictives uniquement</p>
         </div>
         <nav aria-label="Liens utiles">
+          <a href="#comment-ca-marche">Comment ça marche</a>
           <a href="#securite">Confidentialité et partage</a>
+          <a href="#questions">Questions</a>
           <a href="#aide">Contact</a>
           <Link href="/forgot-password">Retrouver l’accès à mon compte</Link>
-          <Link href="/login?audience=clinician">
+          <Link href={clinicianLogin}>
             Espace soignant <ArrowUpRight aria-hidden="true" />
           </Link>
         </nav>
