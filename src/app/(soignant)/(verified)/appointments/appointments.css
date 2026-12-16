@@ -1,5 +1,5 @@
 .rdv-workspace {
-  --rdv-green: #007755;
+  --rdv-green: var(--jade-strong);
   --rdv-muted: #3d5262;
   --rdv-line: #cbdde4;
   --rdv-shadow: 0 7px 16px rgb(36 90 107 / 13%);
@@ -61,7 +61,7 @@
   color: #fff;
 }
 .rdv-action.rdv-coral {
-  border-color: #e97872;
+  border-color: var(--coral);
   color: #963229;
   background: #fff7f5;
 }
@@ -391,7 +391,7 @@
   border-radius: 12px;
 }
 .rdv-workspace :is(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid #007755;
+  outline: 2px solid var(--jade-strong);
   outline-offset: 3px;
 }
 @media (hover: hover) {
@@ -404,7 +404,7 @@
   }
   .rdv-row:hover,
   .rdv-days a:not([aria-current]):hover {
-    background: #eaf4f8;
+    background: var(--mist);
   }
 }
 .rdv-action:not(:disabled):active,

@@ -113,7 +113,7 @@ export default async function ParentWorkspace({
     <WorkspaceShell area="parent" active="home" unread={unread}>
       <section className="workspace-heading parent-welcome">
         <div>
-          <span className="eyebrow">Espace parent</span>
+          <span className="eyebrow ds-kicker">Espace parent</span>
           <h1 id="main-content" tabIndex={-1}>
             Mes carnets de santé
           </h1>

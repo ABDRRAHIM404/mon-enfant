@@ -4,14 +4,14 @@
 .registry-directory {
   --directory-border: #c7dbe1;
   --directory-muted: #354c5b;
-  --directory-white: var(--theme-white-card, #fff);
+  --directory-white: var(--card);
   --directory-shadow: 0 7px 18px rgb(43 105 121 / 9%);
   --directory-green: #007b57;
   --directory-motion: 200ms var(--motion-ease);
   display: grid;
   gap: clamp(12px, 1.35vw, 22px);
   min-inline-size: 0;
-  color: var(--theme-light-text, #111);
+  color: var(--ink);
 }
 
 .registry-directory-heading {
@@ -258,7 +258,7 @@
 .registry-directory-sort select {
   inline-size: auto;
   max-inline-size: 100%;
-  color: var(--theme-light-text, #111);
+  color: var(--ink);
 }
 
 .registry-directory-views {
@@ -320,7 +320,7 @@
   min-block-size: 79px;
   padding: 10px 13px;
   border: 1px solid var(--directory-border);
-  border-inline-start: 4px solid var(--theme-sea-green, #3cb371);
+  border-inline-start: 4px solid var(--jade);
   border-radius: 16px;
   background: #f9fcfc;
   color: inherit;

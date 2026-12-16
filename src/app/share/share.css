@@ -3,7 +3,7 @@
   --qr-ink: #111;
   --qr-muted: #39525f;
   --qr-border: #cfdee4;
-  --qr-card: var(--theme-white-card, #fff);
+  --qr-card: var(--card);
   --qr-shadow: 0 5px 13px rgb(29 80 98 / 13%), 0 1px 2px rgb(38 85 102 / 10%);
   --qr-motion: 200ms var(--motion-ease, ease);
   display: grid;

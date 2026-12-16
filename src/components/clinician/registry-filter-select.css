@@ -22,7 +22,7 @@
   border: 1px solid var(--directory-border);
   border-radius: 11px;
   background: #f8fbfc;
-  color: var(--theme-light-text);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 650;
   text-align: start;
@@ -34,13 +34,13 @@
 }
 
 .registry-filter-trigger[aria-expanded="true"] {
-  background: var(--theme-white-card);
-  border-color: var(--theme-green-ink);
+  background: var(--card);
+  border-color: var(--success-ink);
 }
 
 .registry-filter-trigger svg {
   flex: none;
-  color: var(--theme-green-ink);
+  color: var(--success-ink);
   transition: transform var(--filter-motion);
 }
 
@@ -61,11 +61,11 @@
   overflow: hidden;
   border: 1px solid var(--directory-border);
   border-radius: 15px;
-  background: var(--theme-white-card);
+  background: var(--card);
   box-shadow:
     0 12px 24px rgb(43 105 121 / 18%),
     0 3px 7px rgb(43 105 121 / 8%);
-  color: var(--theme-light-text);
+  color: var(--ink);
   opacity: 0;
   transform: translateY(-5px);
   transition:
@@ -102,7 +102,7 @@
 }
 
 .registry-filter-options:focus-visible {
-  outline: 2px solid var(--theme-green-ink);
+  outline: 2px solid var(--success-ink);
   outline-offset: -2px;
   border-radius: 10px;
 }
@@ -127,10 +127,10 @@
 .registry-filter-option[aria-selected="true"] {
   background: color-mix(
     in srgb,
-    var(--theme-sea-green) 19%,
-    var(--theme-white-card)
+    var(--jade) 19%,
+    var(--card)
   );
-  color: var(--theme-green-ink);
+  color: var(--success-ink);
   font-weight: 750;
 }
 
@@ -139,21 +139,21 @@
 }
 
 .registry-filter-options:focus-visible .registry-filter-option[data-active] {
-  border-color: var(--theme-green-ink);
+  border-color: var(--success-ink);
 }
 
 .registry-filter-option:active {
   background: color-mix(
     in srgb,
-    var(--theme-sea-green) 28%,
-    var(--theme-white-card)
+    var(--jade) 28%,
+    var(--card)
   );
 }
 
 @media (hover: hover) {
   .registry-filter-trigger:hover,
   .registry-filter-option[aria-selected="false"]:hover {
-    background: var(--theme-blue-mist);
+    background: var(--mist);
   }
 }
 
@@ -250,8 +250,8 @@ body:has(.registry-filter-dialog[open][data-presentation="sheet"]) {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--theme-blue-mist);
-  color: var(--theme-green-ink);
+  background: var(--mist);
+  color: var(--success-ink);
   cursor: pointer;
 }
 

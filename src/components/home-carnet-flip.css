@@ -39,7 +39,7 @@
 }
 
 .carnet-heading h2 span {
-  color: var(--home-coral, #ffb8aa);
+  color: var(--home-coral, var(--coral));
 }
 
 .carnet-intro {
@@ -319,7 +319,7 @@
   padding: 6px 14px;
   border: 2.5px solid #d96a57;
   border-radius: 8px;
-  color: #c2543f;
+  color: var(--coral-ink);
   font-family: ui-monospace, Menlo, Consolas, monospace;
   font-size: 14px;
   font-weight: 800;
@@ -347,7 +347,7 @@
 
 .carnet-chart-line {
   fill: none;
-  stroke: #e97872;
+  stroke: var(--coral);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -355,7 +355,7 @@
 
 .carnet-chart-dot {
   fill: #fff;
-  stroke: #e97872;
+  stroke: var(--coral);
   stroke-width: 3.5;
 }
 
@@ -453,7 +453,7 @@
 
 .carnet-progress-dots button.is-active::before {
   width: 26px;
-  background: var(--home-coral, #ffb8aa);
+  background: var(--home-coral, var(--coral));
 }
 
 .carnet-progress-dots button:focus-visible {

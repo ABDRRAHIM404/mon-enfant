@@ -42,8 +42,8 @@
 }
 
 .registration-modes a[aria-current="page"] {
-  background: #e6f8ef;
-  border-color: #3cb371;
+  background: var(--success-surface);
+  border-color: var(--jade);
   box-shadow:
     0 3px 0 #3cb37154,
     0 6px 13px #274d5b12;
@@ -51,7 +51,7 @@
 
 .registration-modes svg {
   flex: none;
-  color: #126440;
+  color: var(--success-ink);
 }
 
 .registration-modes small {
@@ -142,8 +142,8 @@
   min-width: 46px;
   border-radius: 10px;
   border: 1px solid #cddfe5;
-  background: #eaf4f8;
-  color: #126440;
+  background: var(--mist);
+  color: var(--success-ink);
 }
 
 .registration-calendar input,
@@ -192,8 +192,8 @@
 }
 
 .registration-sex input:checked + span {
-  border-color: #3cb371;
-  background: #e6f8ef;
+  border-color: var(--jade);
+  background: var(--success-surface);
   color: #105c39;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .registration-form .registration-submit {
-  background: #e97872;
+  background: var(--coral);
   border: 1px solid #df716b;
   color: #321611;
   font-weight: 750;
@@ -233,7 +233,7 @@
   align-items: center;
   min-height: 44px;
   gap: 6px;
-  color: #126440;
+  color: var(--success-ink);
   font-weight: 650;
 }
 
@@ -258,7 +258,7 @@
 
   .registration-sex label:hover span,
   .registration-calendar:hover {
-    background: #eaf4f8;
+    background: var(--mist);
   }
 }
 
@@ -275,7 +275,7 @@
 .registration-sex input:focus-visible + span,
 .registration-page
   :is(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid #126440;
+  outline: 2px solid var(--success-ink);
   outline-offset: 2px;
 }
 

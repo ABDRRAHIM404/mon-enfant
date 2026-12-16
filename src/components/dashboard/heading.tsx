@@ -14,7 +14,7 @@ export function DashboardHeading({
   return (
     <section className="dashboard-page-heading" data-section={section}>
       <div className="dashboard-heading-copy">
-        <span className="eyebrow">
+        <span className="eyebrow ds-kicker">
           {clinician ? "Espace soignant" : "Espace parent"}
         </span>
         <h1 id="main-content" tabIndex={-1}>

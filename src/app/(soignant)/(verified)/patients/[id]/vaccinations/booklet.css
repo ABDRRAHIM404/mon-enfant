@@ -1,6 +1,6 @@
 .vaccination-booklet {
   --booklet-ink: #111111;
-  --booklet-green: #006744;
+  --booklet-green: var(--jade-strong);
   --booklet-mint: #d7f5e6;
   --booklet-line: #d8e7ee;
   --booklet-shadow: 0 3px 4px #15394a12, 0 7px 18px #23617b12;
@@ -22,14 +22,10 @@
 .vaccination-booklet .care-context-label,
 .booklet-child-sex {
   color: var(--booklet-green);
-  background: #e4f8ee;
+  background: var(--success-surface);
   border-radius: 8px;
   padding: 4px 8px;
   font-weight: 650;
-}
-.booklet-child-sex {
-  display: inline-block;
-  margin-inline-start: 8px;
 }
 .vaccination-booklet .care-patient-nav {
   padding: 0 8px;
@@ -42,7 +38,7 @@
   min-height: 43px;
 }
 .vaccination-booklet .care-patient-nav > a[aria-current="page"] {
-  background: #e4f8ee;
+  background: var(--success-surface);
   color: var(--booklet-green);
 }
 .vaccination-booklet-content {
@@ -182,12 +178,12 @@
     transform 180ms;
 }
 .booklet-button.is-primary {
-  background: #e97872;
+  background: var(--coral);
   color: #291313;
   border-color: #db716a;
 }
 .booklet-button:hover {
-  background: #e4f8ee;
+  background: var(--success-surface);
   box-shadow: 0 4px 9px #1f534229;
   transform: translateY(-1px);
 }
@@ -199,19 +195,19 @@
 }
 .vaccination-booklet
   :is(a, button, summary, input, textarea, .booklet-scroll):focus-visible {
-  outline: 2px solid #006744;
+  outline: 2px solid var(--jade-strong);
   outline-offset: 2px;
 }
 .booklet-note,
 .booklet-save-notice {
   margin: 0 0 10px;
-  background: #eaf4f8;
+  background: var(--mist);
   padding: 9px 12px;
   border-radius: 10px;
   font-size: 0.85rem;
 }
 .booklet-save-notice {
-  background: #e4f8ee;
+  background: var(--success-surface);
   color: var(--booklet-green);
 }
 .booklet-note a,
@@ -230,7 +226,7 @@
   max-height: min(38rem, 72vh);
   overflow: auto;
   overscroll-behavior-inline: contain;
-  scrollbar-color: #829da9 #eaf4f8;
+  scrollbar-color: #829da9 var(--mist);
   border: 1px solid var(--booklet-line);
   border-radius: 10px;
 }
@@ -381,7 +377,7 @@
   border: 0;
   padding: 4px 0;
   background: transparent;
-  color: #006744;
+  color: var(--jade-strong);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
@@ -451,7 +447,7 @@ body:has(.booklet-review-dialog[open]) {
   place-items: center;
   border: 1px solid #d8e7ee;
   border-radius: 10px;
-  background: #eaf4f8;
+  background: var(--mist);
   cursor: pointer;
 }
 .booklet-review-dialog form,
@@ -488,7 +484,7 @@ body:has(.booklet-review-dialog[open]) {
   border-color: #429970;
 }
 .booklet-review-choices input {
-  accent-color: #006744;
+  accent-color: var(--jade-strong);
 }
 .booklet-review-field {
   display: grid;
@@ -510,7 +506,7 @@ body:has(.booklet-review-dialog[open]) {
   font-size: 0.84rem;
 }
 .booklet-review-help a {
-  color: #006744;
+  color: var(--jade-strong);
   text-decoration: underline;
 }
 .booklet-review-dialog .booklet-button:disabled {
@@ -592,7 +588,7 @@ body:has(.booklet-review-dialog[open]) {
     place-items: center;
     border-radius: 12px;
     border: 1px solid var(--booklet-line);
-    background: #eaf4f8;
+    background: var(--mist);
     color: #203946;
     cursor: pointer;
   }

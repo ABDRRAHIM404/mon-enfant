@@ -8,10 +8,10 @@
 
 .homepage {
   --home-paper: var(--paper);
-  --home-coral: #ffb8aa;
+  --home-coral: var(--coral);
   --home-coral-hover: #ffa797;
   --home-coral-tint: #fff1ed;
-  --home-coral-ink: #c2543f;
+  --home-coral-ink: var(--coral-ink);
   --home-deep: var(--ocean-ink);
   --home-line: var(--line);
   background: var(--home-paper);

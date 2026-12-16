@@ -3,7 +3,7 @@
   font-family: "Instrument Sans";
   src: url("/fonts/instrument-sans-b24f18125848.ttf") format("truetype");
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 400 700;
   font-display: swap;
 }
 
@@ -206,10 +206,6 @@ label {
   box-sizing: content-box;
   padding: 8px;
 }
-.admin-task-icon {
-  width: 36px;
-  height: 36px;
-}
 
 /* Public pages: the family illustration is the single rich visual. */
 .public-site {
@@ -258,94 +254,12 @@ label {
 .public-clinician-link:hover {
   color: var(--teal);
 }
-.landing-main {
-  max-width: 1360px;
-  padding: 0 48px;
-}
-.landing-hero {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  padding: 64px 0;
-  align-items: center;
-}
-.landing-copy h1 {
-  font-size: clamp(44px, 4.6vw, 64px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
-  margin: 20px 0 24px;
-  max-width: 13ch;
-}
-.landing-copy > p {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--secondary);
-  margin: 0 0 32px;
-  max-width: 48ch;
-}
-.landing-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 .landing-actions .button {
   min-height: 48px;
 }
 .clinician-entry {
   margin-top: 24px;
   font-size: 13px;
-}
-.family-card {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  gap: 20px;
-  min-height: 0;
-  box-shadow: none;
-}
-.family-card > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.16;
-  object-fit: cover;
-  border-radius: 16px;
-}
-.family-card figcaption {
-  text-align: left;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 16px;
-}
-.family-card strong {
-  font-size: 18px;
-  font-weight: 500;
-}
-.family-card figcaption p {
-  font-size: 13px;
-  margin: 0;
-}
-.landing-features {
-  gap: 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 32px 0;
-}
-.feature-card {
-  padding: 0 24px;
-  border: 0;
-  border-right: 1px solid var(--line);
-  background: transparent;
-  border-radius: 0;
-  min-height: 0;
-  box-shadow: none;
-}
-.feature-card:first-child {
-  padding-left: 0;
-}
-.feature-card:last-child {
-  border-right: 0;
 }
 .feature-card .round-icon {
   display: block;
@@ -355,38 +269,6 @@ label {
   margin: 0 0 16px;
   background: transparent;
   color: var(--muted);
-}
-.feature-card h2 {
-  font-size: 16px;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-.feature-card p {
-  font-size: 14px;
-}
-.landing-guidance {
-  margin-top: 64px;
-  padding: 32px 0;
-  border: 0;
-  gap: 16px;
-}
-.landing-guidance h2,
-.landing-help h2 {
-  font-size: 24px;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-.landing-guidance > svg {
-  margin-top: 4px;
-  color: var(--muted);
-}
-.landing-help {
-  padding: 32px 0 64px;
-}
-.landing-footer {
-  max-width: 1264px;
-  padding: 24px 0;
-  font-size: 12px;
 }
 .public-menu summary {
   border-radius: 8px;
@@ -417,10 +299,6 @@ label {
 }
 .auth-story .story-copy {
   margin: auto 0;
-}
-.auth-illustration-icon {
-  margin: 0 0 32px;
-  color: var(--teal);
 }
 .story-copy h2 {
   font-size: 32px;
@@ -761,17 +639,6 @@ label {
   font-size: 16px;
   font-weight: 500;
 }
-.admin-metric > svg {
-  width: 16px;
-  height: 16px;
-}
-.admin-metric > div {
-  gap: 8px;
-}
-.soignant-daily-grid {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 24px;
-}
 .parent-home-layout {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 24px;
@@ -779,31 +646,6 @@ label {
 .parent-home-layout .workspace-add-child {
   min-height: 216px;
   background: var(--card);
-}
-.dashboard-guide a {
-  padding: 16px 0;
-  min-height: 64px;
-  gap: 12px;
-}
-.dashboard-guide-icon,
-.guide-vaccinations,
-.guide-appointments,
-.guide-documents {
-  background: var(--pale);
-  color: var(--muted);
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-}
-.dashboard-guide strong {
-  font-weight: 500;
-}
-.dashboard-guide small {
-  font-size: 13px;
-}
-.workspace-quick-card {
-  min-height: 0;
-  padding: 20px;
 }
 .workspace-quick-card .workspace-avatar {
   width: 32px;
@@ -815,10 +657,6 @@ label {
 .soignant-coming-soon {
   background: var(--card);
   padding: 40px 24px;
-}
-.dashboard-document-art {
-  max-width: 220px;
-  max-height: 180px;
 }
 
 /* Care context and entry actions retain their exact authorization boundaries. */
@@ -1106,17 +944,8 @@ tbody tr:focus-within {
   }
 }
 @media (max-width: 1100px) {
-  .landing-hero {
-    gap: 32px;
-  }
   .public-header {
     padding-inline: 32px;
-  }
-  .landing-main {
-    padding-inline: 32px;
-  }
-  .landing-footer {
-    margin-inline: 32px;
   }
   .soignant-main,
   .workspace-content,
@@ -1180,72 +1009,12 @@ tbody tr:focus-within {
   .public-menu {
     display: block;
   }
-  .landing-main {
-    padding: 0 20px;
-  }
-  .landing-hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 40px 0 32px;
-    gap: 32px;
-  }
-  .landing-copy h1 {
-    font-size: 40px;
-    max-width: 15ch;
-    margin: 16px 0 20px;
-  }
-  .landing-copy > p {
-    font-size: 16px;
-    margin-bottom: 24px;
-  }
-  .landing-actions {
-    gap: 12px;
-  }
   .landing-actions .button {
     width: 100%;
     min-height: 48px;
   }
-  .family-card {
-    margin: 0;
-  }
-  .family-card > img {
-    aspect-ratio: 1.5;
-    max-height: 320px;
-  }
-  .family-card figcaption {
-    gap: 4px 12px;
-  }
-  .family-card strong {
-    font-size: 16px;
-  }
-  .landing-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 24px 0;
-    gap: 24px;
-  }
-  .feature-card {
-    padding: 0;
-    border: 0;
-  }
   .feature-card .round-icon {
     margin-bottom: 12px;
-  }
-  .feature-card h2 {
-    font-size: 16px;
-  }
-  .feature-card p {
-    font-size: 13px;
-  }
-  .landing-guidance {
-    margin-top: 32px;
-    padding: 24px 0;
-  }
-  .landing-help {
-    padding: 24px 0 40px;
-  }
-  .landing-footer {
-    margin: 0 20px;
-    flex-wrap: wrap;
-    gap: 16px;
   }
   .auth-layout {
     margin: 24px 20px;

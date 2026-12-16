@@ -52,7 +52,7 @@
   padding: clamp(12px, 1.5vw, 21px);
   border-radius: 17px;
   border: 1px solid #fff;
-  background: var(--theme-white-card, #fff);
+  background: var(--card);
   box-shadow: var(--account-shadow);
 }
 .clinician-account-card :is(h2, h3) {
@@ -136,7 +136,7 @@
 }
 .clinician-account [data-tone="pending"] {
   color: #754500;
-  background: #fff2cc;
+  background: var(--review-surface);
 }
 .clinician-account [data-tone="error"] {
   color: #932d23;
@@ -226,8 +226,8 @@
   cursor: progress;
 }
 .clinician-account-emphasis {
-  border-color: #e97872;
-  background: #e97872;
+  border-color: var(--coral);
+  background: var(--coral);
   color: #361616;
 }
 .clinician-security-link {

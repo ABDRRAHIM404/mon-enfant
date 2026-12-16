@@ -1,6 +1,6 @@
 .child-overview {
   --overview-line: #d7e7ec;
-  --overview-green: #00684c;
+  --overview-green: var(--jade-strong);
   --overview-shadow: 0 3px 6px #16455612, 0 9px 20px #24637b10;
   color: #111;
   min-width: 0;
@@ -68,10 +68,10 @@
 }
 .overview-followup a:hover,
 .overview-followup a:focus-visible {
-  background: #edf9f4;
+  background: var(--pale);
 }
 .overview-followup a:active {
-  background: #def6ec;
+  background: var(--success-surface);
   transform: translateY(1px);
 }
 .overview-followup a > svg {
@@ -219,7 +219,7 @@
   cursor: pointer;
 }
 .overview-id button:hover {
-  background: #def6ec;
+  background: var(--success-surface);
 }
 .overview-id small {
   color: var(--overview-green);
@@ -310,11 +310,11 @@
   width: 39px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #e6f8ef;
+  background: var(--success-surface);
   color: var(--overview-green);
 }
 .child-overview :is(a, button, summary):focus-visible {
-  outline: 2px solid #00684c;
+  outline: 2px solid var(--jade-strong);
   outline-offset: 2px;
 }
 
@@ -452,7 +452,7 @@
   border: 1px solid #d2e4e9;
   border-radius: 10px;
   background: white;
-  color: #126440;
+  color: var(--success-ink);
   font-size: 0.875rem;
   font-weight: 700;
   transition:
@@ -461,13 +461,13 @@
 }
 
 .overview-edit-highlight {
-  border-color: #e97872;
+  border-color: var(--coral);
   background: #ffeae8;
   color: #872b26;
 }
 
 .overview-edit:hover {
-  background: #eaf4f8;
+  background: var(--mist);
 }
 
 .overview-edit-highlight:hover {

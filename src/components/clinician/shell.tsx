@@ -28,6 +28,7 @@ import {
 } from "./navigation-state";
 import type { Professional } from "@/lib/authorization";
 import { statusLabels } from "@/lib/authorization";
+import "@/app/soignant-dashboard.css";
 import { signOut } from "@/app/auth/actions";
 import { redirect } from "next/navigation";
 import { clinicianMainNavigation } from "./main-navigation";

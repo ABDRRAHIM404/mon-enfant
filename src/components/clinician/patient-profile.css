@@ -1,7 +1,7 @@
 .child-profile {
   --child-border: #d4e5eb;
-  --child-green: #00684c;
-  --child-mint: #def6ec;
+  --child-green: var(--jade-strong);
+  --child-mint: var(--success-surface);
   --child-shadow: 0 3px 6px #16455614, 0 8px 22px #24637b12;
   min-width: 0;
 }
@@ -13,7 +13,7 @@
   padding: 12px 17px;
   box-shadow: var(--child-shadow);
   border-color: var(--child-border);
-  border-inline-start: 4px solid #3cb371;
+  border-inline-start: 4px solid var(--jade);
 }
 .child-profile .care-child-context strong {
   font-size: clamp(1.07rem, 1.7vw, 1.3rem);
@@ -63,7 +63,7 @@
   box-shadow: inset 0 -2px var(--child-green);
 }
 .child-profile .care-patient-nav > a:hover {
-  background: #edf9f4;
+  background: var(--pale);
   color: var(--child-green);
 }
 .child-profile .care-patient-nav > a:active {
@@ -112,7 +112,7 @@
     background-color 200ms;
 }
 .child-profile .child-spotlight {
-  background: #e97872;
+  background: var(--coral);
   color: #2d1010;
   border-color: #dd736b;
 }
@@ -134,7 +134,7 @@
     .child-expander > summary,
     .care-action-card
   ):focus-visible {
-  outline: 2px solid #007658;
+  outline: 2px solid var(--jade-strong);
   outline-offset: 2px;
 }
 .child-panel {
@@ -169,18 +169,9 @@
   margin: 0;
   height: 100%;
 }
-.child-vitals {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 12px;
-}
 .child-vitals span,
 .child-summary-note {
   color: #3e5764;
-}
-.child-vitals strong {
-  display: block;
-  color: #102620;
-  font-size: 1.05rem;
 }
 .child-list {
   display: grid;
@@ -243,7 +234,7 @@
 }
 .child-expander > summary:hover,
 .child-expander[open] > summary {
-  background: #edf9f4;
+  background: var(--pale);
 }
 .child-expander > summary:active {
   background: #d9f4e7;
@@ -291,20 +282,6 @@
 }
 .child-profile .care-action-card:hover .care-action-open {
   transform: translate(2px, -50%);
-}
-.child-identity-qr {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.child-identity-qr svg {
-  width: 115px;
-  height: 115px;
-}
-.child-identity-qr p {
-  flex: 1 1 170px;
-  margin: 0;
 }
 .child-record-filter {
   display: flex;
@@ -414,9 +391,6 @@
   .child-profile .care-patient-nav > a {
     min-height: 44px;
     font-size: 0.78rem;
-  }
-  .child-vitals {
-    gap: 6px;
   }
   .child-vitals .child-panel {
     padding: 8px;
@@ -543,8 +517,8 @@
   flex: none;
 }
 .care-child-age {
-  background: #def6ec;
-  color: #00684c;
+  background: var(--success-surface);
+  color: var(--jade-strong);
   border-radius: 7px;
   font-weight: 700;
   padding: 2px 7px;

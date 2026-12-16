@@ -1,16 +1,16 @@
 .soignant-workspace--shared {
-  --paper: var(--theme-blue-mist);
-  --card: var(--theme-white-card);
-  --ink: var(--theme-light-text);
-  --teal: var(--theme-green-ink);
-  --pale: var(--theme-green-surface);
+  --paper: var(--mist);
+  --card: var(--white);
+  --ink: var(--ocean-ink);
+  --teal: var(--success-ink);
+  --pale: var(--success-surface);
   --care-line: #d6e7eb;
   --soignant-sidebar: clamp(226px, 18.3vw, 298px);
   color: var(--ink);
 }
 
 .soignant-workspace--shared :where(a, button, input, summary):focus-visible {
-  outline: 2px solid var(--theme-green-ink);
+  outline: 2px solid var(--success-ink);
   outline-offset: 4px;
 }
 
@@ -71,12 +71,12 @@
     color var(--motion-feedback);
 }
 .soignant-workspace--shared .soignant-sidebar nav > a svg {
-  color: var(--theme-green-ink);
+  color: var(--success-ink);
 }
 .soignant-workspace--shared .soignant-sidebar nav > a[aria-current] {
   background: #cdeee5;
-  border-inline-start-color: var(--theme-soft-coral);
-  box-shadow: var(--theme-soft-shadow);
+  border-inline-start-color: var(--coral);
+  box-shadow: var(--shadow-soft);
   color: var(--ink);
   font-weight: 750;
 }
@@ -111,7 +111,7 @@
   border-color: var(--care-line);
   min-height: 45px;
   border-radius: 999px;
-  box-shadow: var(--theme-soft-shadow);
+  box-shadow: var(--shadow-soft);
 }
 .soignant-workspace--shared .soignant-search input {
   box-shadow: none;
@@ -127,7 +127,7 @@
   min-height: 34px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--theme-neutral-surface);
+  background: var(--neutral-surface);
   color: var(--ink);
 }
 .soignant-workspace--shared .soignant-search kbd {
@@ -174,7 +174,7 @@
   border-radius: 50%;
   background: var(--card);
   color: var(--teal);
-  box-shadow: var(--theme-soft-shadow);
+  box-shadow: var(--shadow-soft);
 }
 .care-account-label small,
 .care-account-identity small {
@@ -200,7 +200,7 @@
   border: 1px solid var(--care-line);
   border-radius: 14px;
   padding: 10px;
-  box-shadow: var(--theme-raised-shadow);
+  box-shadow: var(--shadow-raised);
   animation: care-menu-entry 180ms var(--motion-ease) both;
 }
 .care-account-panel nav {
@@ -240,10 +240,10 @@
   min-height: 132px;
   padding: 16px clamp(18px, 2.5vw, 38px);
   border-radius: 22px;
-  color: var(--theme-green-text);
-  background: #007950 url("/dashboard-art/soignant-day-wide.webp") center / 100%
+  color: var(--white);
+  background: var(--jade-strong) url("/dashboard-art/soignant-day-wide.webp") center / 100%
     100% no-repeat;
-  box-shadow: var(--theme-soft-shadow);
+  box-shadow: var(--shadow-soft);
 }
 .care-day-title {
   min-width: 0;
@@ -288,8 +288,8 @@
   border: 2px solid transparent;
   border-radius: 999px;
   background: var(--card);
-  color: var(--theme-green-ink);
-  box-shadow: var(--theme-soft-shadow);
+  color: var(--success-ink);
+  box-shadow: var(--shadow-soft);
   font-weight: 750;
   font-size: 14px;
   line-height: 1.15;
@@ -306,13 +306,13 @@
   flex: none;
 }
 .care-action--coral {
-  border-color: var(--theme-soft-coral);
-  background: var(--theme-coral-surface);
-  color: var(--theme-coral-ink);
+  border-color: var(--coral);
+  background: var(--danger-surface);
+  color: var(--coral-ink);
 }
 .care-action:hover {
   background: var(--pale);
-  box-shadow: var(--theme-raised-shadow);
+  box-shadow: var(--shadow-raised);
 }
 .care-action--coral:hover {
   background: #ffe7e2;
@@ -321,7 +321,7 @@
   transform: translateY(2px);
 }
 .care-day .care-action:focus-visible {
-  outline-color: var(--theme-green-text);
+  outline-color: var(--white);
 }
 
 .soignant-workspace--shared
@@ -346,7 +346,7 @@
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  color: var(--theme-green-ink);
+  color: var(--success-ink);
   font-size: 14px;
   font-weight: 750;
 }
@@ -380,7 +380,7 @@
   border-radius: 15px;
   background: var(--card);
   color: var(--ink);
-  box-shadow: var(--theme-soft-shadow);
+  box-shadow: var(--shadow-soft);
   text-decoration: none;
   line-height: 1.18;
   transition:
@@ -390,7 +390,7 @@
 }
 .care-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--theme-raised-shadow);
+  box-shadow: var(--shadow-raised);
 }
 .care-card:active {
   transform: translateY(1px);
@@ -408,8 +408,8 @@
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  color: var(--theme-green-ink);
-  background: var(--theme-green-surface);
+  color: var(--success-ink);
+  background: var(--success-surface);
 }
 .care-shortcut-arrow {
   margin-inline-start: auto;
@@ -425,8 +425,8 @@
   border-color: #f2dfad;
 }
 .care-metrics [data-review] .care-icon {
-  color: var(--theme-review-ink);
-  background: var(--theme-review-surface);
+  color: var(--review-ink);
+  background: var(--review-surface);
 }
 
 .care-day-lists {
@@ -441,7 +441,7 @@
   border: 1px solid var(--care-line);
   border-radius: 19px;
   background: var(--card);
-  box-shadow: var(--theme-soft-shadow);
+  box-shadow: var(--shadow-soft);
 }
 .care-panel {
   min-height: 198px;
@@ -457,19 +457,19 @@
   padding: 7px 15px;
 }
 .care-panel > header {
-  border-inline-start: 4px solid var(--theme-soft-coral);
+  border-inline-start: 4px solid var(--coral);
   background: #fbf8f8;
 }
 .care-panel > header svg,
 .care-tool-groups svg {
-  color: var(--theme-green-ink);
+  color: var(--success-ink);
   flex: none;
 }
 .care-count {
   font-size: 12px;
   font-weight: 750;
-  background: var(--theme-neutral-surface);
-  color: var(--theme-neutral-ink);
+  background: var(--neutral-surface);
+  color: var(--neutral-ink);
   border-radius: 999px;
   padding: 3px 8px;
 }
@@ -488,7 +488,7 @@
   }
   @keyframes care-data-update {
     from {
-      background-color: var(--theme-green-surface);
+      background-color: var(--success-surface);
     }
     to {
       background-color: transparent;
@@ -514,7 +514,7 @@
 .care-time {
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--theme-blue-mist);
+  background: var(--mist);
   font-size: 12px;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -549,16 +549,16 @@
   text-align: center;
   font-size: 11px;
   font-weight: 700;
-  color: var(--theme-neutral-ink);
-  background: var(--theme-neutral-surface);
+  color: var(--neutral-ink);
+  background: var(--neutral-surface);
 }
 .care-status[data-tone="success"] {
-  color: var(--theme-green-ink);
-  background: var(--theme-green-surface);
+  color: var(--success-ink);
+  background: var(--success-surface);
 }
 .care-status[data-tone="review"] {
-  color: var(--theme-review-ink);
-  background: var(--theme-review-surface);
+  color: var(--review-ink);
+  background: var(--review-surface);
 }
 .care-panel footer {
   display: flex;
@@ -585,11 +585,11 @@
 .care-tools summary {
   list-style: none;
   cursor: pointer;
-  background: var(--theme-coral-surface);
+  background: var(--danger-surface);
 }
 .care-tools summary > svg {
   flex: none;
-  color: var(--theme-coral-ink);
+  color: var(--coral-ink);
 }
 .care-tools summary > svg:last-child {
   margin-inline-start: auto;
@@ -742,11 +742,11 @@
     cursor: pointer;
   }
   .care-mobile-navigation > nav > :is([aria-current], [data-current]) {
-    color: var(--theme-green-ink);
-    background: var(--theme-green-surface);
+    color: var(--success-ink);
+    background: var(--success-surface);
   }
   .care-mobile-navigation > nav > :is(a, button):active {
-    background: var(--theme-green-surface);
+    background: var(--success-surface);
   }
   .care-drawer {
     position: fixed;
@@ -798,7 +798,7 @@
   }
   .care-drawer header button {
     background: var(--pale);
-    color: var(--theme-green-ink);
+    color: var(--success-ink);
     border: 0;
     border-radius: 9px;
     width: 44px;
@@ -815,7 +815,7 @@
     text-decoration: none;
   }
   .care-drawer nav a svg {
-    color: var(--theme-green-ink);
+    color: var(--success-ink);
   }
   .care-drawer nav a:active,
   .care-drawer nav a:hover,
@@ -863,8 +863,8 @@
     align-items: stretch;
     padding: 14px 13px;
     background:
-      linear-gradient(90deg, #007950 8%, transparent 77%),
-      #007950 url("/dashboard-art/soignant-day.webp") left center / auto 100%
+      linear-gradient(90deg, var(--jade-strong) 8%, transparent 77%),
+      var(--jade-strong) url("/dashboard-art/soignant-day.webp") left center / auto 100%
         no-repeat;
     min-height: 0;
   }
@@ -986,5 +986,5 @@
   font-size: 12px;
 }
 .care-day-actions > .care-action:not(.care-action--coral) {
-  border-color: color-mix(in srgb, var(--theme-sea-green) 35%, white);
+  border-color: color-mix(in srgb, var(--jade) 35%, white);
 }
