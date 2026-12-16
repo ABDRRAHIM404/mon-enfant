@@ -17,15 +17,13 @@ test("skip navigation reaches the visible primary page heading", async ({
     "/missing-page",
   ]) {
     await page.goto(path);
-    // The skip link focuses the heading from its click handler; wait for
-    // hydration so Enter does not fall back to a plain anchor jump.
-    await page.waitForFunction(() => {
-      const link = document.querySelector(".skip-link");
-      return (
-        !!link &&
-        Object.keys(link).some((key) => key.startsWith("__reactProps"))
-      );
-    });
+    // The skip link is wired by an inline script in the root layout (works
+    // pre-hydration); it flags readiness on <html> once its listener is
+    // registered. Waiting for React props was racy: props can exist
+    // before the click handler actually receives events.
+    await page.waitForFunction(
+      () => document.documentElement.dataset.skipLinkReady === "true",
+    );
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", {
       name: "Aller au contenu principal",

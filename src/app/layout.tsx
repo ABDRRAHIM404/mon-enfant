@@ -5,7 +5,7 @@ import "./site-design.css";
 import "./workspaces-2027.css";
 import { Suspense } from "react";
 import { ParentMobileNav } from "@/components/parent-mobile-nav";
-import { SkipLink } from "@/components/skip-link";
+import { SkipLink, SKIP_LINK_SCRIPT } from "@/components/skip-link";
 export const metadata: Metadata = {
   metadataBase: new URL("https://mon-enfant.vercel.app"),
   title: "Mon Enfant · Le carnet de votre enfant",
@@ -28,6 +28,10 @@ export default function RootLayout({
   return (
     <html lang="fr" data-theme="light">
       <body>
+        {/* Plain inline script, not next/script: beforeInteractive is
+            queued through the Next runtime and still races hydration.
+            This runs during HTML parsing, before any Tab/Enter. */}
+        <script dangerouslySetInnerHTML={{ __html: SKIP_LINK_SCRIPT }} />
         <SkipLink />
         {children}
         <Suspense fallback={null}>
