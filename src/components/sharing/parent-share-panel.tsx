@@ -9,14 +9,21 @@ import {
   type ShareReceipt,
   type ShareScope,
 } from "@/lib/sharing/types";
+import {
+  clinicianName,
+  type ClinicalAttributions,
+} from "@/lib/clinical/attribution";
+import { formatDateTimeFr } from "@/lib/dates";
 export function ParentSharePanel({
   childId,
   list,
   defaultScope = "vaccination_read",
+  attributions,
 }: {
   childId: string;
   list: ShareList;
   defaultScope?: ShareScope;
+  attributions?: ClinicalAttributions;
 }) {
   const router = useRouter();
   const [issued, setIssued] = useState<
@@ -237,15 +244,12 @@ export function ParentSharePanel({
                 <p>
                   {item.active
                     ? item.consumed_at
-                      ? `Ouvert par ${item.professional_id}`
+                      ? `Ouvert par ${clinicianName(attributions ?? {}, item.professional_id)}`
                       : "En attente du soignant"
                     : item.revoked_at
                       ? "Révoqué"
                       : "Terminé ou indisponible"}{" "}
-                  · échéance{" "}
-                  {new Date(item.expires_at).toLocaleTimeString("fr-MA", {
-                    timeZone: "Africa/Casablanca",
-                  })}
+                  · échéance {formatDateTimeFr(item.expires_at)}
                 </p>
                 {item.active && (
                   <button

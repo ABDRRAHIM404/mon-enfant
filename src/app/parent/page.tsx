@@ -8,7 +8,6 @@ import {
   Syringe,
   ChartNoAxesCombined,
   CalendarDays,
-  FileText,
   Bell,
   ShieldCheck,
 } from "lucide-react";
@@ -24,6 +23,7 @@ import {
 } from "@/components/parents/profile-form";
 import { NavigationFeedback } from "@/components/workspace-navigation";
 import { requireUser } from "@/lib/auth";
+import { formatDateFr } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 const sections = new Set([
@@ -49,11 +49,6 @@ const quickLinks = [
     view: "appointments",
     title: "Rendez-vous",
     Icon: CalendarDays,
-  },
-  {
-    view: "documents",
-    title: "Documents",
-    Icon: FileText,
   },
   {
     view: "access",
@@ -185,7 +180,7 @@ export default async function ParentWorkspace({
                         {entry.facility_name && <p>{entry.facility_name}</p>}
                       </div>
                       <span className="fine">
-                        {entry.occurred_on || "Date inconnue"}
+                        {formatDateFr(entry.occurred_on) || "Date inconnue"}
                         {entry.occurrence_precision === "estimated"
                           ? " (estimée)"
                           : ""}
@@ -286,9 +281,7 @@ export default async function ParentWorkspace({
                   }
                 </p>
                 <p className="fine">
-                  Soumise le{" "}
-                  {new Date(claim.created_at).toLocaleDateString("fr-MA")} ·
-                  Référence {claim.id}
+                  Soumise le {formatDateFr(claim.created_at)}
                 </p>
               </article>
             ))}

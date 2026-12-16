@@ -13,6 +13,9 @@ import { ageLabel, catalogStatus } from "@/lib/vaccines/types";
 import type { PatientVaccineItem } from "@/lib/vaccines/patient-types";
 import type { ParentChild } from "@/lib/parents/types";
 import { todayCasablanca } from "@/lib/appointments/calendar";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
+import { clinicianName } from "@/lib/clinical/attribution";
+import { formatDateFr } from "@/lib/dates";
 export const dynamic = "force-dynamic";
 export default async function ParentVaccinations({
   params,
@@ -60,6 +63,18 @@ export default async function ParentVaccinations({
     items: PatientVaccineItem[];
     total: number;
   };
+  const attributions = await readClinicalAttributions(
+    supabase,
+    [
+      ...recorded.items.map((entry) => entry.professional_id),
+      ...(shares.data as ShareList).items.map((item) => item.professional_id),
+      ...view.items.flatMap((item) => [
+        item.professional_id,
+        ...item.documented_entries.map((entry) => entry.professional_id),
+      ]),
+    ],
+    { children: [id] },
+  );
   const today = todayCasablanca();
   return (
     <ParentWorkflow
@@ -122,7 +137,7 @@ export default async function ParentVaccinations({
                         )}
                       </h3>
                       <p className="muted">
-                        {entry.occurred_on || "Date inconnue"} ·{" "}
+                        {formatDateFr(entry.occurred_on) || "Date inconnue"} ·{" "}
                         {entry.occurrence_precision === "exact"
                           ? "Date déclarée exacte"
                           : "Date incertaine"}
@@ -131,7 +146,7 @@ export default async function ParentVaccinations({
                     <span className="workspace-chip">Entrée enregistrée</span>
                     <ChevronDown size={17} aria-hidden="true" />
                   </summary>
-                  <EntryCard entry={entry} link={false} />
+                  <EntryCard entry={entry} link={false} attributions={attributions} />
                 </details>
               ))
             ) : (
@@ -189,13 +204,13 @@ export default async function ParentVaccinations({
                   {ageLabel(item.source_age)}
                 </p>
                 <p className="fine">
-                  Référence assignée par {item.professional_id}. Version{" "}
-                  {item.revision} de la décision.
+                  Référence assignée par{" "}
+                  {clinicianName(attributions, item.professional_id)}.
                 </p>
                 {item.documented_entries.map((entry) => (
                   <p key={entry.id}>
-                    {entry.occurred_on || "Date inconnue"} · Professionnel{" "}
-                    {entry.professional_id}
+                    {formatDateFr(entry.occurred_on) || "Date inconnue"} ·{" "}
+                    {clinicianName(attributions, entry.professional_id)}
                   </p>
                 ))}
               </article>
@@ -223,7 +238,11 @@ export default async function ParentVaccinations({
               rattrapage. Les dates affichées sont des références de routine.
             </p>
           </section>
-          <ParentSharePanel childId={id} list={shares.data as ShareList} />
+          <ParentSharePanel
+            childId={id}
+            list={shares.data as ShareList}
+            attributions={attributions}
+          />
         </aside>
       </div>
       <div className="actions">

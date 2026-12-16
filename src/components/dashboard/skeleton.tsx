@@ -4,7 +4,6 @@ import { Brand } from "@/components/brand";
 import {
   CalendarDays,
   ChartNoAxesCombined,
-  FileText,
   Home,
   Settings,
   ShieldCheck,
@@ -126,11 +125,10 @@ export function DashboardLoading({
             ["Vaccinations", "/parent?view=vaccinations", Syringe],
             ["Croissance", "/parent?view=growth", ChartNoAxesCombined],
             ["Rendez-vous", "/parent?view=appointments", CalendarDays],
-            ["Documents", "/parent?view=documents", FileText],
             ["Partage & accès", "/parent?view=access", ShieldCheck],
             ["Paramètres", "/parent/settings", Settings],
           ] as const
-        ).map(([label, href, icon]) => ({ label, href, icon, hint: undefined }))
+        ).map(([label, href, icon]) => ({ label, href, icon }))
       : clinicianMainNavigation(area === "provisional");
   return (
     <div className={`dashboard-loading-frame loading-${area}`}>
@@ -141,11 +139,10 @@ export function DashboardLoading({
       {area !== "neutral" && (
         <aside className="loading-frame-sidebar">
           <nav aria-label="Rubriques pendant le chargement">
-            {items.map(({ label, href, icon: Icon, hint }) => (
+            {items.map(({ label, href, icon: Icon }) => (
               <Link key={label} href={href}>
                 <Icon size={20} aria-hidden="true" />
                 {label}
-                {hint && <small>{hint}</small>}
               </Link>
             ))}
           </nav>

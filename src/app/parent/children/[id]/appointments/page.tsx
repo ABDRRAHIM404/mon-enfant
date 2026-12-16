@@ -15,6 +15,9 @@ import {
   type AppointmentRow,
 } from "@/lib/appointments/types";
 import type { ParentChild } from "@/lib/parents/types";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
+import { clinicianName } from "@/lib/clinical/attribution";
+
 export const dynamic = "force-dynamic";
 type CalendarData = {
   child: ParentChild;
@@ -62,6 +65,11 @@ export default async function ParentCalendar({
   if (error?.code === "42501") notFound();
   if (error) throw new Error("Impossible de charger le calendrier.");
   const calendar = data as CalendarData;
+  const attributions = await readClinicalAttributions(
+    supabase,
+    calendar.items.map((row) => row.professional_id),
+    { children: [id] },
+  );
   const counts = new Map(calendar.days.map((day) => [day.day, day.count]));
   const href = (date: string, mode: CalendarView = view, n = 1) =>
     `?${new URLSearchParams({ date, view: mode, state, page: String(n) })}`;
@@ -156,7 +164,7 @@ export default async function ParentCalendar({
               </p>
               <p>{appointmentStates[row.effective_state]}</p>
               <p>
-                {row.facility_name} · Professionnel {row.professional_id}
+                {row.facility_name} · {clinicianName(attributions, row.professional_id)}
               </p>
               {row.dose_code && (
                 <p>

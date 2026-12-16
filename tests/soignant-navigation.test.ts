@@ -111,7 +111,6 @@ describe("shared clinician route coverage", () => {
       "/dashboard",
       "/patients",
       "/appointments",
-      "/documents",
       "/share",
       "/guide-soignant",
       "/account",
@@ -120,7 +119,6 @@ describe("shared clinician route coverage", () => {
       "/provisional",
       "/provisional/children",
       "/provisional/appointments",
-      "/provisional/documents",
       "/provisional/guide",
       "/account",
     ]);

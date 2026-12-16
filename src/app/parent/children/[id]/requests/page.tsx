@@ -11,6 +11,7 @@ import {
   RequestPagination,
 } from "@/components/parents/correction-list";
 import type { CorrectionPage, ParentWorkspaceData } from "@/lib/parents/types";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
 export const dynamic = "force-dynamic";
 export default async function Requests({
   params,
@@ -45,6 +46,11 @@ export default async function Requests({
   if (error?.code === "42501") notFound();
   if (error) throw new Error("Impossible de charger les demandes.");
   const view = data as CorrectionPage;
+  const attributions = await readClinicalAttributions(
+    supabase,
+    view.items.map((r) => r.response?.professional_id),
+    { children: [...new Set(view.items.map((r) => r.child_id))] },
+  );
   return (
     <ParentWorkflow
       active="requests"
@@ -67,7 +73,7 @@ export default async function Requests({
         />
       </section>
       <h2>Mes demandes pour ce carnet</h2>
-      <CorrectionList data={view} parent />
+      <CorrectionList data={view} parent attributions={attributions} />
       <RequestPagination total={view.total} page={page} />
     </ParentWorkflow>
   );

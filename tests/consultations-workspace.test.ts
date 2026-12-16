@@ -114,10 +114,9 @@ describe("Consultations workspace", () => {
       "Cahier fictif page 3",
       "Source non confirmée",
       "Nour Exemple",
-      "2026-11-20T18:10:00Z",
-      "version 2",
+      "20 novembre 2026 à 18:10",
       "Correction fictive",
-      "2026-11-19",
+      "19 nov. 2026",
       "(estimée)",
     ])
       expect(html).toContain(value);

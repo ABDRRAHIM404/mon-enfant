@@ -3,74 +3,10 @@ import { useActionState } from "react";
 import {
   requestParentCorrection,
   respondParentCorrection,
-  saveParentSettings,
 } from "@/app/parent/actions";
-import type { ParentSettings, CorrectionRequest } from "@/lib/parents/types";
+import type { CorrectionRequest } from "@/lib/parents/types";
 import { correctionCategories } from "@/lib/parents/types";
-import { recoverableSave } from "@/lib/recoverable-save";
-const saveSettings = recoverableSave(saveParentSettings);
-export function ParentSettingsForm({ settings }: { settings: ParentSettings }) {
-  const [state, action, pending] = useActionState(saveSettings, {});
-  return (
-    <form
-      action={action}
-      className="auth-form"
-      aria-busy={pending}
-      onReset={(event) => event.preventDefault()}
-    >
-      <label>
-        Téléphone de contact (facultatif)
-        <input
-          type="tel"
-          name="contactPhone"
-          maxLength={32}
-          defaultValue={settings.contact_phone ?? ""}
-          autoComplete="tel"
-        />
-      </label>
-      <label className="checkbox-label">
-        <input
-          type="checkbox"
-          name="emailUpdates"
-          defaultChecked={settings.email_updates}
-        />{" "}
-        Je souhaite recevoir des messages de suivi par e-mail, lorsque ce
-        service sera disponible.
-      </label>
-      <label>
-        Préférence de rappel avant un rendez-vous
-        <select name="reminderDays" defaultValue={settings.reminder_days}>
-          <option value={1}>1 jour</option>
-          <option value={3}>3 jours</option>
-          <option value={7}>7 jours</option>
-        </select>
-      </label>
-      <p className="fine">
-        Ces préférences sont enregistrées. Les envois de suivi et rappels par
-        e-mail ne sont pas encore activés. Le téléphone n’est pas un service de
-        SMS.
-      </p>
-      <p className="fine">
-        Les messages de connexion, de confirmation et de récupération du compte
-        restent indépendants de ces préférences. Vos préférences n’accordent
-        aucun accès au carnet et ne modifient aucun soin.
-      </p>
-      {state.error && (
-        <p role="alert" className="form-error">
-          {state.error}
-        </p>
-      )}
-      {state.success && (
-        <p role="status" className="notice">
-          Préférences enregistrées.
-        </p>
-      )}
-      <button className="button primary" disabled={pending}>
-        {pending ? "Enregistrement…" : "Enregistrer mes préférences"}
-      </button>
-    </form>
-  );
-}
+import { formatDateTimeFr } from "@/lib/dates";
 export function CorrectionRequestForm({
   childId,
   operationId,
@@ -90,8 +26,8 @@ export function CorrectionRequestForm({
         <>
           <input type="hidden" name="category" value="clinical" />
           <p className="fine">
-            Cette demande concerne l’entrée {entryId}. La version d’origine
-            restera conservée.
+            Cette demande concerne une entrée du carnet. La version
+            d’origine restera conservée.
           </p>
         </>
       ) : (
@@ -182,10 +118,7 @@ export function CorrectionResponseForm({
               <option value="">Aucun amendement sélectionné</option>
               {corrections.map((entry) => (
                 <option key={entry.id} value={entry.id}>
-                  Version {entry.revision} ·{" "}
-                  {new Date(entry.recorded_at).toLocaleString("fr-MA", {
-                    timeZone: "Africa/Casablanca",
-                  })}{" "}
+                  Entrée du {formatDateTimeFr(entry.recorded_at)} ·{" "}
                   ·{" "}
                   {entry.entry_state === "withdrawn"
                     ? "entrée retirée"

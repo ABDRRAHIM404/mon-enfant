@@ -14,6 +14,9 @@ import { ParentSharePanel } from "@/components/sharing/parent-share-panel";
 import { VaccineRoutineReference } from "@/components/sharing/vaccine-reference";
 import { appointmentTime, todayCasablanca } from "@/lib/appointments/calendar";
 import { appointmentStates } from "@/lib/appointments/types";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
+import { clinicianName } from "@/lib/clinical/attribution";
+import { formatDateFr, formatDateTimeFr } from "@/lib/dates";
 import { ageLabel, catalogStatus } from "@/lib/vaccines/types";
 
 const titles: Record<string, [string, string]> = {
@@ -220,6 +223,14 @@ export async function ParentSection({
       items: PatientVaccineItem[];
       total: number;
     };
+    const attributions = await readClinicalAttributions(
+      supabase,
+      [
+        ...recorded.items.map((entry) => entry.professional_id),
+        ...planned.items.map((item) => item.professional_id),
+      ],
+      { children: [child.id] },
+    );
     content = (
       <>
         <div className="workspace-overview-grid">
@@ -249,7 +260,7 @@ export async function ParentSection({
                     {String(entry.payload.dose_label || "Dose non précisée")}
                   </h3>
                   <p className="muted">
-                    {entry.occurred_on || "Date inconnue"} ·{" "}
+                    {formatDateFr(entry.occurred_on) || "Date inconnue"} ·{" "}
                     {entry.occurrence_precision === "exact"
                       ? "Date déclarée exacte"
                       : "Date incertaine"}{" "}
@@ -258,11 +269,13 @@ export async function ParentSection({
                       ? "Source contrôlée"
                       : "Source non confirmée"}
                   </p>
-                  <p className="fine">Professionnel {entry.professional_id}</p>
+                  <p className="fine">
+                    {clinicianName(attributions, entry.professional_id)}
+                  </p>
                 </div>
                 <span className="workspace-chip">Entrée enregistrée</span>
               </summary>
-              <EntryCard entry={entry} link={false} />
+              <EntryCard entry={entry} link={false} attributions={attributions} />
             </details>
           ))}
           {!recorded.items.length && (
@@ -297,7 +310,8 @@ export async function ParentSection({
                 {ageLabel(item.source_age)}
               </p>
               <p className="fine">
-                Professionnel {item.professional_id} · Révision {item.revision}
+                Référence assignée par{" "}
+                {clinicianName(attributions, item.professional_id)}
               </p>
             </article>
           ))}
@@ -318,12 +332,19 @@ export async function ParentSection({
     if (shares.error?.code === "42501") notFound();
     if (shares.error)
       throw new Error("Impossible de charger les partages autorisés.");
+    const shareList = shares.data as ShareList;
+    const attributions = await readClinicalAttributions(
+      supabase,
+      shareList.items.map((item) => item.professional_id),
+      { children: [child.id] },
+    );
     content = (
       <div className="workspace-vaccine-grid">
         <div>
           <ParentSharePanel
             childId={child.id}
-            list={shares.data as ShareList}
+            list={shareList}
+            attributions={attributions}
           />
         </div>
         <aside className="workspace-surface">
@@ -331,9 +352,7 @@ export async function ParentSection({
           <h2>Votre accès vérifié</h2>
           <p>
             Autorisé jusqu’au{" "}
-            {new Date(child.expires_at).toLocaleDateString("fr-MA", {
-              timeZone: "Africa/Casablanca",
-            })}
+            {formatDateTimeFr(child.expires_at)}
             .
           </p>
           <p>
@@ -362,6 +381,14 @@ export async function ParentSection({
     if (result.error?.code === "42501") notFound();
     if (result.error) throw new Error("Impossible de charger le carnet.");
     const booklet = result.data as ParentBooklet;
+    const attributions = await readClinicalAttributions(
+      supabase,
+      [
+        ...booklet.growth.map((entry) => entry.professional_id),
+        ...booklet.appointments.map((a) => a.professional_id),
+      ],
+      { children: [child.id] },
+    );
     if (section === "growth")
       content = (
         <>
@@ -393,7 +420,12 @@ export async function ParentSection({
           <section className="workspace-surface workspace-secondary">
             <h2>Mesures et provenance</h2>
             {booklet.growth.map((entry) => (
-              <EntryCard key={entry.id} entry={entry} link={false} />
+              <EntryCard
+                key={entry.id}
+                entry={entry}
+                link={false}
+                attributions={attributions}
+              />
             ))}
             {!booklet.growth.length && (
               <p className="workspace-empty">Aucune mesure enregistrée.</p>
@@ -433,8 +465,8 @@ export async function ParentSection({
                     {appointmentStates[appointment.effective_state]}
                   </span>
                   <p>
-                    {appointment.facility_name} · Professionnel{" "}
-                    {appointment.professional_id}
+                    {appointment.facility_name} ·{" "}
+                    {clinicianName(attributions, appointment.professional_id)}
                   </p>
                   {appointment.was_missed && (
                     <p className="fine">

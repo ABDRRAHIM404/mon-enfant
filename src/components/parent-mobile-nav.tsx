@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Home, Heart, CalendarDays, BookOpen } from "lucide-react";
+import { Home, Heart, CalendarDays, Syringe } from "lucide-react";
 
 export function ParentMobileNav() {
   const pathname = usePathname();
@@ -33,10 +33,12 @@ export function ParentMobileNav() {
         pathname.endsWith("/appointments"),
     },
     {
-      href: "/parent?view=documents",
-      label: "Documents",
-      Icon: BookOpen,
-      active: pathname === "/parent" && view === "documents",
+      href: "/parent?view=vaccinations",
+      label: "Vaccinations",
+      Icon: Syringe,
+      active:
+        (pathname === "/parent" && view === "vaccinations") ||
+        pathname.endsWith("/vaccinations"),
     },
   ];
   return (

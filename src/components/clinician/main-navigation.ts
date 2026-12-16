@@ -1,7 +1,6 @@
 import {
   BookOpen,
   CalendarDays,
-  FileText,
   Home,
   QrCode,
   UserRound,
@@ -30,13 +29,6 @@ export function clinicianMainNavigation(provisional: boolean) {
       href: `${base}/appointments`,
       icon: CalendarDays,
     },
-    {
-      key: "documents",
-      label: "Documents",
-      href: `${base}/documents`,
-      icon: FileText,
-      hint: "Bientôt disponible",
-    },
     ...(!provisional
       ? [
           {
@@ -64,6 +56,5 @@ export function clinicianMainNavigation(provisional: boolean) {
     label: string;
     href: string;
     icon: typeof Home;
-    hint?: string;
   }[];
 }

@@ -6,12 +6,19 @@ import {
   correctionOutcomes,
   type CorrectionPage,
 } from "@/lib/parents/types";
+import {
+  clinicianName,
+  type ClinicalAttributions,
+} from "@/lib/clinical/attribution";
+import { formatDateTimeFr } from "@/lib/dates";
 export function CorrectionList({
   data,
   parent = false,
+  attributions,
 }: {
   data: CorrectionPage;
   parent?: boolean;
+  attributions?: ClinicalAttributions;
 }) {
   return (
     <div className="record-list">
@@ -22,17 +29,15 @@ export function CorrectionList({
             {[request.child_given_name, request.child_family_name]
               .filter(Boolean)
               .join(" ") || "Identité inconnue"}{" "}
-            · {request.universal_id}
           </p>
           <p className="fine">
-            Soumise le {new Date(request.created_at).toLocaleString("fr-MA")}{" "}
+            Soumise le {formatDateTimeFr(request.created_at)}{" "}
             {!parent && `par ${request.guardian_display_name}`}
           </p>
           <p className="clinical-text">{request.message}</p>
           {request.entry_revision && (
             <p className="fine">
-              Entrée clinique : version {request.entry_revision} au moment de la
-              demande.
+              Cette demande concerne une entrée clinique du carnet.
             </p>
           )}
           {!parent && (
@@ -52,9 +57,9 @@ export function CorrectionList({
               <h3>{correctionOutcomes[request.response.outcome]}</h3>
               <p className="clinical-text">{request.response.message}</p>
               <p className="fine">
-                {new Date(request.response.created_at).toLocaleString("fr-MA")}
+                {formatDateTimeFr(request.response.created_at)}
                 {request.response.professional_id &&
-                  ` · Professionnel ${request.response.professional_id}`}
+                  ` · ${clinicianName(attributions ?? {}, request.response.professional_id)}`}
               </p>
               {request.response.correction_entry_id && (
                 <p className="fine">

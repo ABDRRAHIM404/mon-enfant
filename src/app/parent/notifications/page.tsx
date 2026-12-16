@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth";
 import { MarkUpdatesRead } from "@/components/parents/notification-form";
 import type { ParentUpdates } from "@/lib/parents/types";
 import { clinicalLabels, type ClinicalKind } from "@/lib/clinical/types";
+import { formatDateTimeFr } from "@/lib/dates";
 export const dynamic = "force-dynamic";
 const labels: Record<string, string> = {
   access_approved: "Accès au carnet approuvé",
@@ -55,9 +56,7 @@ export default async function Notifications({
             <h2>{labels[event.kind]}</h2>
             {event.unread && <span className="notice">Nouveau</span>}
             <p>
-              {new Date(event.occurred_at).toLocaleString("fr-MA", {
-                timeZone: "Africa/Casablanca",
-              })}
+              {formatDateTimeFr(event.occurred_at)}
             </p>
             {event.child_id && (
               <p>
@@ -69,7 +68,6 @@ export default async function Notifications({
             {event.clinical_kind && (
               <p>
                 {clinicalLabels[event.clinical_kind as ClinicalKind]}
-                {event.revision ? ` · version ${event.revision}` : ""}
               </p>
             )}
             {event.child_id ? (

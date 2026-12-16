@@ -45,13 +45,10 @@ export function ClinicianShell({
     redirect("/account");
   const base = provisional ? "/provisional" : "";
   const links = clinicianMainNavigation(provisional).map(
-    ({ key, label, href, icon: Icon, hint }) => (
+    ({ key, label, href, icon: Icon }) => (
       <ClinicianNavLink key={key} href={href} section={key} title={label}>
         <Icon size={21} aria-hidden="true" />
-        <span className="rail-label">
-          {label}
-          {hint && <small>{hint}</small>}
-        </span>
+        <span className="rail-label">{label}</span>
       </ClinicianNavLink>
     ),
   );

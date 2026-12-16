@@ -130,6 +130,20 @@
 }
 .rdv-filter-form .registry-filter-trigger {
   min-inline-size: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.rdv-filter-form > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.rdv-filter-form input,
+.rdv-filter-form select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .rdv-filter-form .registry-filter-trigger > span {
   min-inline-size: 0;

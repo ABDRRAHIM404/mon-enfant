@@ -6,6 +6,7 @@ import {
 } from "@/components/parents/correction-list";
 import type { CorrectionPage } from "@/lib/parents/types";
 import { notFound } from "next/navigation";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
 export const dynamic = "force-dynamic";
 export default async function ParentRequests({
   searchParams,
@@ -21,6 +22,11 @@ export default async function ParentRequests({
   if (error)
     throw new Error("Impossible de charger les demandes des responsables.");
   const view = data as CorrectionPage;
+  const attributions = await readClinicalAttributions(
+    supabase,
+    view.items.map((r) => r.response?.professional_id),
+    { children: [...new Set(view.items.map((r) => r.child_id))] },
+  );
   return (
     <ClinicalWorkspace active="tools">
       <section className="page-heading">
@@ -33,7 +39,7 @@ export default async function ParentRequests({
           enregistrée dans son circuit habituel.
         </p>
       </section>
-      <CorrectionList data={view} />
+      <CorrectionList data={view} attributions={attributions} />
       <RequestPagination total={view.total} page={page} />
     </ClinicalWorkspace>
   );

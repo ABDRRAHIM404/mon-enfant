@@ -7,6 +7,10 @@ import { ParentSharePanel } from "@/components/sharing/parent-share-panel";
 import type { ShareList } from "@/lib/sharing/types";
 import { requireUser } from "@/lib/auth";
 import { uuidPattern } from "@/lib/registry/types";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
+import { clinicianName } from "@/lib/clinical/attribution";
+import { formatDateTimeFr } from "@/lib/dates";
+
 export const dynamic = "force-dynamic";
 type History = {
   items: {
@@ -84,7 +88,9 @@ export default async function Privacy({
   const shares = await supabase.rpc("list_clinician_shares", {
     p_child_id: id,
   });
-  if (shares.error) notFound();
+  if (shares.error?.code === "42501") notFound();
+  if (shares.error)
+    throw new Error("Impossible de charger les partages autorisés.");
   const workspace = await supabase.rpc("parent_workspace");
   if (workspace.error)
     throw Error("Impossible de confirmer le carnet de votre enfant.");
@@ -92,6 +98,14 @@ export default async function Privacy({
     (child) => child.id === id,
   );
   if (!child) notFound();
+  const attributions = await readClinicalAttributions(
+    supabase,
+    [
+      ...view.items.map((event) => event.professional_id),
+      ...(shares.data as ShareList).items.map((item) => item.professional_id),
+    ],
+    { children: [id] },
+  );
   return (
     <ParentWorkflow
       active="access"
@@ -108,7 +122,7 @@ export default async function Privacy({
       <section className="parent-context-note">
         <p>
           Activité de consultation et demandes enregistrées depuis le début de
-          votre accès actuel : {new Date(view.since).toLocaleString("fr-MA")}.
+          votre accès actuel : {formatDateTimeFr(view.since)}.
         </p>
         <p className="fine">
           Les coordonnées et l’identité des autres responsables ne sont pas
@@ -124,14 +138,12 @@ export default async function Privacy({
             <article key={event.id}>
               <h3>{activity[event.entity_type] ?? "Consultation du carnet"}</h3>
               <p>
-                {new Date(event.occurred_at).toLocaleString("fr-MA", {
-                  timeZone: "Africa/Casablanca",
-                })}{" "}
+                {formatDateTimeFr(event.occurred_at)}{" "}
                 ·{" "}
                 {event.actor_type === "self"
                   ? "Vous"
                   : event.actor_type === "professional"
-                    ? `Professionnel ${event.professional_id ?? "autorisé"}`
+                    ? clinicianName(attributions, event.professional_id)
                     : "Autre responsable autorisé"}
               </p>
             </article>
@@ -155,6 +167,7 @@ export default async function Privacy({
         childId={id}
         list={shares.data as ShareList}
         defaultScope="care_visit"
+        attributions={attributions}
       />
       <p>
         Pour signaler une activité qui vous surprend,{" "}

@@ -3,23 +3,12 @@ import { DashboardHeading } from "@/components/dashboard/heading";
 import { ParentProfileForm } from "@/components/parents/profile-form";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { requireUser } from "@/lib/auth";
-import { ParentSettingsForm } from "@/components/parents/request-forms";
-import type { ParentSettings } from "@/lib/parents/types";
 export const dynamic = "force-dynamic";
 export default async function Settings() {
   const { supabase, user } = await requireUser();
-  const [preferences, workspace] = await Promise.all([
-    supabase.rpc("parent_settings"),
-    supabase.rpc("parent_workspace"),
-  ]);
-  const { data, error } = preferences;
-  if (error || workspace.error)
-    throw new Error("Impossible de charger les préférences.");
-  const view = data as {
-    settings: ParentSettings;
-    history: { id: string; created_at: string }[];
-    history_total: number;
-  };
+  const workspace = await supabase.rpc("parent_workspace");
+  if (workspace.error)
+    throw new Error("Impossible de charger vos paramètres.");
   return (
     <WorkspaceShell area="parent" active="settings">
       <Link href="/parent">← Mon espace parent</Link>
@@ -52,40 +41,25 @@ export default async function Settings() {
       </div>
       <section className="workspace-surface workspace-secondary">
         <h2>Contact et notifications</h2>
-        <ParentSettingsForm settings={view.settings} />
+        <p>
+          Les rappels par e-mail ne sont pas encore disponibles. Nous ne
+          collectons donc ni numéro de téléphone ni préférence d’envoi pour le
+          moment.
+        </p>
+        <p>
+          Vos notifications restent consultables dans votre espace parent.
+        </p>
+        <Link className="button secondary" href="/parent/notifications">
+          Voir mes notifications
+        </Link>
       </section>
       <section className="workspace-surface workspace-secondary">
-        <h2>Mes préférences et mon compte</h2>
-        <p>
-          Le contact reste privé à votre compte. Votre adresse de connexion est
-          gérée dans le compte Auth ; le téléphone de contact ne prouve pas
-          votre identité ou votre qualité de responsable.
-        </p>
+        <h2>Mes accès aux carnets</h2>
         <p>
           Vous pouvez retirer votre accès depuis chaque carnet. Pour consulter
-          les accès à un enfant, ouvrez « Confidentialité et accès » depuis son
-          carnet.
+          les accès à un enfant, ouvrez « Partage et accès » depuis son carnet.
         </p>
         <Link href="/parent/account">Consulter mon compte</Link>
-      </section>
-      <section className="workspace-surface workspace-secondary">
-        <h2>Historique des préférences</h2>
-        <p className="fine">
-          {view.history_total} enregistrements · les 50 plus récents sont
-          affichés.
-        </p>
-        {view.history.length ? (
-          <ul>
-            {view.history.map((event) => (
-              <li key={event.id}>
-                Préférences enregistrées le{" "}
-                {new Date(event.created_at).toLocaleString("fr-MA")}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>Aucune préférence modifiée.</p>
-        )}
       </section>
     </WorkspaceShell>
   );

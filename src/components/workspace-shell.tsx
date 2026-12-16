@@ -81,11 +81,6 @@ export function WorkspaceShell({
           href: "/parent?view=appointments",
         },
         {
-          key: "documents",
-          label: "Documents",
-          href: "/parent?view=documents",
-        },
-        {
           key: "access",
           label: "Partage & accès",
           href: "/parent?view=access",
@@ -131,12 +126,6 @@ export function WorkspaceShell({
             key: "growth",
             label: "Croissance",
             href: "/provisional?view=growth",
-          },
-          {
-            key: "documents",
-            label: "Documents",
-            href: "/provisional?view=documents",
-            disabled: true,
           },
           { key: "account", label: "Mon compte soignant", href: "/account" },
         ]

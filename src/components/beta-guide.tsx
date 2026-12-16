@@ -186,8 +186,7 @@ const provisional: Step[] = [
 
 const guides = { parent, clinician, provisional };
 
-const reportUrl =
-  "mailto:abdorrahimbounga1@gmail.com?subject=Mon%20Enfant%20%7C%20Signalement%20b%C3%AAta";
+const reportUrl = "/#aide";
 
 export function BetaGuide({ audience }: { audience: keyof typeof guides }) {
   const sections = guides[audience];
@@ -233,7 +232,7 @@ export function BetaGuide({ audience }: { audience: keyof typeof guides }) {
           adresses e-mail et les QR.
         </p>
         <a className="button secondary" href={reportUrl}>
-          Signaler un bug par e-mail
+          Signaler un bug
         </a>
       </section>
     </div>

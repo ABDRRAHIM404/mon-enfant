@@ -8,6 +8,7 @@ import {
 } from "@/components/parents/correction-list";
 import type { CorrectionPage } from "@/lib/parents/types";
 import { notFound } from "next/navigation";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
 export const dynamic = "force-dynamic";
 export default async function Requests({
   searchParams,
@@ -22,6 +23,11 @@ export default async function Requests({
   });
   if (error) throw new Error("Impossible de charger les demandes.");
   const view = data as CorrectionPage;
+  const attributions = await readClinicalAttributions(
+    supabase,
+    view.items.map((r) => r.response?.professional_id),
+    { children: [...new Set(view.items.map((r) => r.child_id))] },
+  );
   return (
     <ParentWorkflow active="requests">
       <Link href="/parent">← Mon espace parent</Link>
@@ -36,7 +42,7 @@ export default async function Requests({
           Elles ne modifient pas les soins enregistrés.
         </p>
       </section>
-      <CorrectionList data={view} parent />
+      <CorrectionList data={view} parent attributions={attributions} />
       <RequestPagination total={view.total} page={page} />
     </ParentWorkflow>
   );

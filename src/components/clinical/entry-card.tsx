@@ -3,6 +3,7 @@ import {
   type ClinicalAttributions,
 } from "@/lib/clinical/attribution";
 import Link from "next/link";
+import { formatDateFr, formatDateTimeFr } from "@/lib/dates";
 import {
   clinicalLabels,
   clinicalFieldLabels,
@@ -32,7 +33,7 @@ export function EntryCard({
             {entry.entry_state === "withdrawn" ? " — retirée" : ""}
           </h3>
           <p className="fine">
-            {entry.occurred_on || "Date inconnue"}
+            {formatDateFr(entry.occurred_on) || "Date inconnue"}
             {entry.occurrence_precision === "estimated"
               ? " (estimée)"
               : ""} · {sourceLabels[entry.source_type]} ·{" "}
@@ -74,27 +75,24 @@ export function EntryCard({
       {entry.vaccine_mapping && (
         <p className="fine">
           Référence conservée : {entry.vaccine_mapping.dose_code} ·{" "}
-          {entry.vaccine_mapping.version_label} · version{" "}
-          {entry.vaccine_mapping.version_id} · référence{" "}
-          {entry.vaccine_mapping.item_id}
+          {entry.vaccine_mapping.version_label}
         </p>
       )}
       {entry.duplicate_review && (
         <div className="notice">
           <p>Doublon potentiel relu : {entry.duplicate_review.reason}</p>
           <p className="fine">
-            Révisions comparées :{" "}
-            {entry.duplicate_review.conflicting_entry_ids.join(", ")}
+            {entry.duplicate_review.conflicting_entry_ids.length} révision(s)
+            comparée(s)
           </p>
         </div>
       )}
       <p className="fine">
-        Saisi par{" "}
-        {attributions
-          ? clinicianName(attributions, entry.professional_id)
-          : entry.professional_id}{" "}
-        · {entry.facility_name} · le {entry.recorded_at} · version{" "}
-        {entry.revision}
+        Saisi par {clinicianName(attributions ?? {}, entry.professional_id)}
+        {entry.facility_name ? ` · ${entry.facility_name}` : ""}
+        {formatDateTimeFr(entry.recorded_at)
+          ? ` · le ${formatDateTimeFr(entry.recorded_at)}`
+          : ""}
       </p>
       {entry.source_reference && (
         <p className="fine">Référence : {entry.source_reference}</p>

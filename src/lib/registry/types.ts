@@ -1,3 +1,4 @@
+import { formatDateFr } from "@/lib/dates";
 export type Facility = { id: string; name: string; city: string };
 export type Register = {
   id?: string;
@@ -80,7 +81,7 @@ export function birthLabel(
   patient: Pick<Patient, "birth_date" | "birth_date_precision">,
 ) {
   return patient.birth_date
-    ? `${patient.birth_date}${patient.birth_date_precision === "estimated" ? " (estimée)" : ""}`
+    ? `${formatDateFr(patient.birth_date) ?? patient.birth_date}${patient.birth_date_precision === "estimated" ? " (estimée)" : ""}`
     : "Date inconnue";
 }
 export const uuidPattern =

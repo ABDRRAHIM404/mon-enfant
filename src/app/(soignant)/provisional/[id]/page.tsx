@@ -5,7 +5,6 @@ import { ChildAvatar } from "@/components/clinician/child-avatar";
 import { randomUUID } from "node:crypto";
 import { redirect, notFound } from "next/navigation";
 import { getProfessional } from "@/lib/auth";
-import { ProvisionalHeader } from "@/components/provisional/header";
 import { ProvisionalEntryForm } from "@/components/provisional/forms";
 import {
   provisionalKinds,
@@ -144,7 +143,6 @@ export default async function ProvisionalBooklet({
   );
   return (
     <main className="workspace">
-      <ProvisionalHeader profile={profile} />
       <section className="page-heading">
         <h1 id="main-content" className="clinician-child-label" tabIndex={-1}>
           <ChildAvatar sex={result.child.identity.sex} />

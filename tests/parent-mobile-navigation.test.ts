@@ -29,6 +29,17 @@ describe("parent mobile navigation context", () => {
     expect(current[0]).toContain('href="/parent?view=children"');
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
   });
+  it("offers vaccinations instead of the removed documents tab", () => {
+    route.path = "/parent";
+    route.query = "view=vaccinations";
+    const html = renderToStaticMarkup(ParentMobileNav());
+    expect(html).toContain('href="/parent?view=vaccinations"');
+    expect(html).toContain("Vaccinations");
+    expect(html).not.toContain("Documents");
+    const current = html.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+    expect(current[0]).toContain('href="/parent?view=vaccinations"');
+    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+  });
   it("selects the appointments view from its query parameter", () => {
     route.path = "/parent";
     route.query = "view=appointments";

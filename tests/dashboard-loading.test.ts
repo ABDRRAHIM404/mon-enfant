@@ -31,6 +31,8 @@ describe("dashboard loading and public cache boundaries", () => {
     const html = renderToStaticMarkup(DashboardLoading({ area: "parent" }));
     expect(html).toContain('id="main-content"');
     expect(html).toContain("/parent?view=growth");
+    expect(html).toContain("/parent?view=vaccinations");
+    expect(html).not.toContain("view=documents");
     expect(html).not.toContain("@");
     expect(html).not.toContain("aria-disabled");
   });

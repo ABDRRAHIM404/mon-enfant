@@ -18,6 +18,10 @@ import {
 import { appointmentTime } from "@/lib/appointments/calendar";
 import { appointmentStates } from "@/lib/appointments/types";
 import type { ParentBooklet } from "@/lib/parents/types";
+import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
+import { clinicianName } from "@/lib/clinical/attribution";
+import { formatDateTimeFr } from "@/lib/dates";
+
 export const dynamic = "force-dynamic";
 export default async function ChildBooklet({
   params,
@@ -45,6 +49,15 @@ export default async function ChildBooklet({
   if (error) throw new Error("Impossible de charger ce carnet.");
   const booklet = data as ParentBooklet;
   const { child, link, entries, growth, appointments } = booklet;
+  const attributions = await readClinicalAttributions(
+    supabase,
+    [
+      ...entries.map((entry) => entry.professional_id),
+      ...growth.map((entry) => entry.professional_id),
+      ...appointments.map((a) => a.professional_id),
+    ],
+    { children: [id] },
+  );
   const pages = Math.max(
     1,
     Math.ceil(Math.max(booklet.entry_total, booklet.appointment_total) / 30),
@@ -122,7 +135,7 @@ export default async function ChildBooklet({
           >
             {entries.map((entry) => (
               <li key={entry.id}>
-                <EntryCard entry={entry} link={false} />
+                <EntryCard entry={entry} link={false} attributions={attributions} />
                 <p className="no-print">
                   <Link
                     href={`/parent/children/${id}/requests?entry=${entry.id}`}
@@ -180,8 +193,8 @@ export default async function ChildBooklet({
               </p>
               <p>{appointmentStates[appointment.effective_state]}</p>
               <p>
-                {appointment.facility_name} · Professionnel{" "}
-                {appointment.professional_id}
+                {appointment.facility_name} ·{" "}
+                {clinicianName(attributions, appointment.professional_id)}
               </p>
               {appointment.dose_code && (
                 <p>
@@ -241,9 +254,7 @@ export default async function ChildBooklet({
         <h2>Mon accès à ce carnet</h2>
         <p>
           Autorisé jusqu’au{" "}
-          {new Date(link.expires_at).toLocaleDateString("fr-MA", {
-            timeZone: "Africa/Casablanca",
-          })}
+          {formatDateTimeFr(link.expires_at)}
           .
         </p>
         <p>
