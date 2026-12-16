@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LockKeyhole } from "lucide-react";
 import { PublicHeader } from "./public-header";
+import { LegalLinks } from "./legal-links";
 import { AuthForm } from "./auth-form";
 import { supabaseConfig } from "@/lib/supabase/config";
 
@@ -45,6 +46,7 @@ export function AuthPageShell({
           <p className="fine auth-bottom">
             <LockKeyhole size={13} /> Bêta de test · Données fictives uniquement
           </p>
+          <LegalLinks className="auth-legal-links" />
         </section>
       </main>
     </div>

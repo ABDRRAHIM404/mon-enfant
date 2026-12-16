@@ -7,15 +7,24 @@ export default async function Login({
     password?: string;
     audience?: string;
     next?: string;
+    deletion?: string;
   }>;
 }) {
-  const { confirmation, password, audience, next } = await searchParams;
+  const { confirmation, password, audience, next, deletion } =
+    await searchParams;
   return (
     <>
       {confirmation === "invalid" && (
         <div className="confirmation-error" role="alert">
           Le lien de confirmation est invalide ou a expiré. Demandez un nouveau
           lien à votre administrateur.
+        </div>
+      )}
+      {deletion === "requested" && (
+        <div className="notice" role="status">
+          Votre demande de suppression de compte est enregistrée. Elle sera
+          traitée manuellement sous 30 jours ; votre accès sera révoqué au
+          moment du traitement.
         </div>
       )}
       {password === "updated" && (

@@ -12,6 +12,7 @@ import {
 import { sessionCookieOptions } from "@/lib/supabase/config";
 import { supabaseConfig } from "@/lib/supabase/config";
 import { requireUser } from "@/lib/auth";
+import { recordConsent } from "@/lib/consent";
 import { reportOperationalEvent } from "@/lib/operational-events";
 export type AuthState = {
   error?: string;
@@ -100,6 +101,11 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
       error:
         "Indiquez un e-mail valide et un mot de passe de 8 à 128 caractères.",
     };
+  if (form.get("terms") !== "on")
+    return {
+      error:
+        "Acceptez les conditions d’utilisation et la politique de confidentialité pour créer votre compte.",
+    };
   const client = await createClient();
   let siteUrl: string;
   try {
@@ -122,7 +128,7 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
       destination === "/parent" ? "parent" : "parent-invitation",
     );
   else confirmation.searchParams.set("next", "account");
-  const { error } = await client.auth.signUp({
+  const { data, error } = await client.auth.signUp({
     ...input,
     options: {
       emailRedirectTo: confirmation.toString(),
@@ -138,6 +144,13 @@ export async function signUp(_: AuthState, form: FormData): Promise<AuthState> {
         ? emailLimitMessage
         : "Inscription indisponible. Réessayez dans quelques instants.",
     };
+  // Record the terms acceptance when a session exists right away. With
+  // e-mail confirmation there is no session yet; recording is tolerant
+  // and never blocks signup either way.
+  if (data?.session)
+    await recordConsent(client, "terms", {
+      audience: destination === "/account" ? "clinician" : "parent",
+    });
   return {
     message:
       "Si cette adresse peut être inscrite, un e-mail de confirmation vous sera envoyé. Confirmez votre adresse, puis connectez-vous.",

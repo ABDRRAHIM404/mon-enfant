@@ -1,4 +1,6 @@
 import { DashboardHeading } from "@/components/dashboard/heading";
+import { DeleteAccountSection } from "@/components/delete-account";
+import { LegalLinks } from "@/components/legal-links";
 import { ParentProfileForm } from "@/components/parents/profile-form";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
@@ -63,6 +65,11 @@ export default async function ParentAccount() {
         </p>
         <Link href="/parent/children">Voir mes enfants</Link>
       </section>
+      <section className="workspace-surface workspace-secondary">
+        <h2>Informations légales</h2>
+        <LegalLinks className="account-legal-links" />
+      </section>
+      <DeleteAccountSection role="parent" />
     </>
   );
 }

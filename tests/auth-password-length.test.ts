@@ -34,6 +34,7 @@ function form(password: string) {
   f.set("password", password);
   f.set("confirmation", password);
   f.set("destination", "parent");
+  f.set("terms", "on");
   return f;
 }
 beforeEach(() => {

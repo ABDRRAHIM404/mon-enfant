@@ -17,6 +17,7 @@ import {
   Syringe,
 } from "lucide-react";
 import { PublicHeader } from "@/components/public-header";
+import { LEGAL_PAGES } from "@/components/legal-links";
 import { HomeFeatureAnimation } from "@/components/home-feature-animation";
 import { HomeCarnetFlip } from "@/components/home-carnet-flip";
 import "./homepage.css";
@@ -436,6 +437,11 @@ export default function Home() {
           <Link href={clinicianLogin}>
             Espace soignant <ArrowUpRight aria-hidden="true" />
           </Link>
+          {LEGAL_PAGES.map(({ href, label }) => (
+            <Link key={href} href={href}>
+              {label}
+            </Link>
+          ))}
         </nav>
       </footer>
     </div>

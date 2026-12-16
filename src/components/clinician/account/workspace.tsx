@@ -24,6 +24,8 @@ import {
   statusLabels,
   type Professional,
 } from "@/lib/authorization";
+import { DeleteAccountSection } from "@/components/delete-account";
+import { LegalLinks } from "@/components/legal-links";
 import { DisplayNameForm, ProfessionalIdCopy } from "./controls";
 
 const verificationCopy = {
@@ -277,6 +279,11 @@ export function ClinicianAccountWorkspace({
           </div>
         </section>
       </div>
+      <section className="clinician-account-card">
+        <h2>Informations légales</h2>
+        <LegalLinks className="account-legal-links" />
+      </section>
+      <DeleteAccountSection role="clinician" />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
+import { recordConsent } from "@/lib/consent";
 import { reportOperationalEvent } from "@/lib/operational-events";
 import {
   EVIDENCE_BUCKET,
@@ -82,6 +83,10 @@ export async function submitApplication(
       error: `La soumission n’a pas abouti. Aucun accès clinique n’a été accordé. Référence : ${reference}`,
     };
   }
+  await recordConsent(supabase, "clinician_attestation", {
+    request_id: requestId,
+    role: profile.role,
+  });
   revalidatePath("/account");
   revalidatePath("/verification");
   return { success: true };

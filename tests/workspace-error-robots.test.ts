@@ -21,7 +21,7 @@ describe("workspace error boundary content", () => {
 });
 
 describe("robots and sitemap", () => {
-  it("keeps app areas out of search engines and lists only the homepage", () => {
+  it("keeps app areas out of search engines and lists homepage + legal pages", () => {
     const rules = robots().rules;
     const rule = Array.isArray(rules) ? rules[0] : rules;
     expect(rule.allow).toBe("/");
@@ -37,7 +37,12 @@ describe("robots and sitemap", () => {
         "/verification",
       ]),
     );
-    expect(sitemap()).toEqual([{ url: "https://mon-enfant.vercel.app/" }]);
+    expect(sitemap()).toEqual([
+      { url: "https://mon-enfant.vercel.app/" },
+      { url: "https://mon-enfant.vercel.app/conditions" },
+      { url: "https://mon-enfant.vercel.app/confidentialite" },
+      { url: "https://mon-enfant.vercel.app/mentions-legales" },
+    ]);
   });
 });
 

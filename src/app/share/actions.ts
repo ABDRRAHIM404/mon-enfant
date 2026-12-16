@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
+import { recordConsent } from "@/lib/consent";
 import { supabaseConfig } from "@/lib/supabase/config";
 import {
   shareLabels,
@@ -51,6 +52,7 @@ export async function issueParentShare(
   );
   if (base.protocol !== "https:" && process.env.NODE_ENV !== "development")
     return { error: "Partage momentanément indisponible." };
+  await recordConsent(supabase, "qr_share", { child_id: child, scope });
   revalidatePath(`/parent/children/${child}/vaccinations`);
   return {
     share: { ...share, url: `${base.origin}/share#share=${share.token}` },

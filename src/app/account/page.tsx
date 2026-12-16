@@ -5,6 +5,8 @@ import {
 } from "@/components/verification/admin-nav";
 import Link from "next/link";
 import { ClinicianAccountWorkspace } from "@/components/clinician/account/workspace";
+import { DeleteAccountSection } from "@/components/delete-account";
+import { LegalLinks } from "@/components/legal-links";
 import { registeredAccountName } from "@/lib/clinical/account-display-name";
 import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
 import "./clinician-account.css";
@@ -157,6 +159,8 @@ export default async function Account() {
           <p className="fine">
             Bêta de test · Données et documents fictifs uniquement
           </p>
+          <LegalLinks className="account-legal-links" />
+          <DeleteAccountSection role="clinician" />
         </section>
       </section>
     </main>

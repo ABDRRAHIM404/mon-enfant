@@ -92,6 +92,21 @@ export function AuthForm({
           <RevealIcon size={19} aria-hidden="true" />
         </button>
       </div>
+      {mode === "signup" && (
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            name="terms"
+            required
+            disabled={!configured}
+          />
+          <span>
+            J’accepte les{" "}
+            <Link href="/conditions">conditions d’utilisation</Link> et la{" "}
+            <Link href="/confidentialite">politique de confidentialité</Link>.
+          </span>
+        </label>
+      )}
       {mode === "login" && (
         <div className="auth-options">
           <label className="remember-option">

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {
   useActionState,
   useEffect,
@@ -56,6 +57,18 @@ export function AddChildDraftForm({
           max={today}
           required
         />
+      </label>
+      <label className="checkbox-label">
+        <input name="consent" type="checkbox" required />
+        <span>
+          Je suis le parent ou le tuteur légal de cet enfant. J’autorise Mon
+          Enfant à créer son carnet de santé numérique et à y enregistrer les
+          informations de suivi (consultations, vaccinations, croissance,
+          rendez-vous) saisies par les soignants que j’autorise. J’ai lu la{" "}
+          <Link href="/confidentialite">politique de confidentialité</Link>.
+          Je sais que je peux consulter et exporter ce carnet, demander une
+          correction et révoquer les accès à tout moment.
+        </span>
       </label>
       {state.error && (
         <p id={errorId} role="alert" className="form-error">

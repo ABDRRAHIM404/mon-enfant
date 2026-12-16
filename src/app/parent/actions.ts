@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
+import { recordConsent } from "@/lib/consent";
 import { reportOperationalEvent } from "@/lib/operational-events";
 import { randomBytes, createHash } from "node:crypto";
 import { requireApprovedDoctor } from "@/lib/auth";
@@ -27,6 +28,11 @@ export async function addParentChildDraft(
     !/^\d{4}-\d{2}-\d{2}$/.test(birth)
   )
     return { error: "Vérifiez le prénom, le nom et la date de naissance." };
+  if (form.get("consent") !== "on")
+    return {
+      error:
+        "Confirmez que vous êtes le parent ou le tuteur légal et que vous autorisez la création du carnet.",
+    };
   const { data, error } = await supabase.rpc("add_parent_child_draft", {
     p_operation_id: operation,
     p_given_name: given,
@@ -41,6 +47,7 @@ export async function addParentChildDraft(
     return { error: "Saisissez une date de naissance valide." };
   if (error || typeof data !== "string" || !uuid.test(data))
     return failure(error?.code);
+  await recordConsent(supabase, "child_record", { draft_id: data });
   revalidatePath("/parent");
   revalidatePath("/parent/add-child");
   redirect(`/parent/add-child?added=${data}#fiche-${data}`);
@@ -63,6 +70,10 @@ export async function issueParentChildDraft(
     p_consent: true,
   });
   if (error || !data?.token || !data.expires_at) return failure(error?.code);
+  await recordConsent(supabase, "qr_share", {
+    draft_id: draftId,
+    via: "parent_child_draft_qr",
+  });
   return {
     url: `${base.origin}/share#draft=${data.token}`,
     expiresAt: data.expires_at,
@@ -183,6 +194,7 @@ export async function claimGuardianInvitation(
       };
     return failure(error.code);
   }
+  await recordConsent(supabase, "guardian_link", { relationship });
   revalidatePath("/parent");
   revalidatePath("/parent/invitation");
   return { success: true };
