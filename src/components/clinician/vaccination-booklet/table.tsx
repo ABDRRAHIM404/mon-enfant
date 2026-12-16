@@ -295,7 +295,7 @@ export function VaccinationBooklet({
           <p className="booklet-note">
             La saisie exige une{" "}
             <Link href="/account/clinical-permissions">
-              habilitation de vaccination
+              autorisation de vaccination
             </Link>
             .
           </p>

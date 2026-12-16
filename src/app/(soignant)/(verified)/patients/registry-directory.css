@@ -646,3 +646,17 @@
     transform: none;
   }
 }
+
+/* Phase 3 editorial: tight heading, denser rows, token chips */
+.registry-directory-heading { min-block-size: 0; margin-block: 4px 14px; }
+.registry-directory-heading > div { border-inline-start: 0; padding-inline-start: 0; }
+.registry-directory-heading span {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--jade-strong);
+}
+.registry-directory-heading h1 { font-weight: 700; letter-spacing: -0.03em; color: var(--ocean-ink); }
+.registry-directory-heading img { display: none; }
+.registry-directory-card { box-shadow: none; border: 1px solid var(--line); border-radius: 14px; padding-block: 10px; }
+.registry-directory-card:hover { border-color: var(--jade); }
+.registry-directory-badge { border-radius: var(--radius-pill); font-weight: 700; }
+.registry-directory-toolbar { margin-block-end: 12px; }

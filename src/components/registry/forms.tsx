@@ -23,7 +23,7 @@ function ActionForm({
 }) {
   const [state, action, pending] = useActionState(registryAction, {});
   return (
-    <form
+    <form aria-describedby={state.error ? "registry-form-error" : undefined}
       action={action}
       className={registration ? "auth-form registration-form" : "auth-form"}
       onReset={
@@ -74,7 +74,7 @@ function ActionForm({
           )}
       </fieldset>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id="registry-form-error" className="form-error" role="alert">
           {state.error}
         </p>
       )}

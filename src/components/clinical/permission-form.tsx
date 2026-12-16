@@ -25,7 +25,7 @@ export function PermissionForm({
   const allSelected = selected.length === clinicalCapabilities.length;
   const disabled = pending || state.success;
   return (
-    <form action={action} className="auth-form">
+    <form aria-describedby={state.error ? "permission-form-error" : undefined} action={action} className="auth-form">
       <input type="hidden" name="professionalId" value={professionalId} />
       <input type="hidden" name="operationId" value={operationId} />
       <fieldset disabled={disabled}>
@@ -42,7 +42,7 @@ export function PermissionForm({
         </label>
         {granting ? (
           <fieldset className="admin-capability-picker">
-            <legend>Habilitations à accorder</legend>
+            <legend>Autorisations à accorder</legend>
             <label className="checkbox-label admin-capability-all">
               <input
                 type="checkbox"
@@ -84,13 +84,13 @@ export function PermissionForm({
             </div>
             <p className="fine">
               L’échéance saisie remplace l’échéance actuelle de chaque
-              habilitation cochée. Sans date, elles seront accordées sans
+              autorisation cochée. Sans date, elles seront accordées sans
               échéance.
             </p>
           </fieldset>
         ) : (
           <label>
-            Habilitation à révoquer
+            Autorisation à révoquer
             <select
               name="capability"
               value={revocation}
@@ -156,7 +156,7 @@ export function PermissionForm({
         )}
       </fieldset>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id="permission-form-error" className="form-error" role="alert">
           {state.error}
         </p>
       )}

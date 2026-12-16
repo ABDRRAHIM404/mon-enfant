@@ -234,7 +234,7 @@ export default async function PatientProfile({
         </div>
         <div className="overview-grid">
           <OverviewDetails
-            title="Identité et provenance"
+            title="Identité"
             icon={<UserRound size={23} aria-hidden="true" />}
           >
             <dl className="overview-facts">
@@ -278,7 +278,7 @@ export default async function PatientProfile({
               )}
               {child.provenance_note && (
                 <div>
-                  <dt>Provenance et limites</dt>
+                  <dt>Origine des informations</dt>
                   <dd>{child.provenance_note}</dd>
                 </div>
               )}

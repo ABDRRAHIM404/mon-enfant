@@ -93,7 +93,7 @@ export default async function Records({
           <button className="button secondary">Filtrer</button>
         </form>
         <p className="fine">
-          {result.total} saisie(s) · page {page} · 30 par page
+          {result.total} saisie(s)
         </p>
       </ChildPanel>
       {result.items.length ? (

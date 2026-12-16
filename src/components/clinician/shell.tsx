@@ -74,7 +74,7 @@ export function ClinicianShell({
     },
     {
       key: "registry",
-      label: "Revues d’inscription",
+      label: "Inscriptions à vérifier",
       href: "/registration-reviews",
       icon: ClipboardList,
     },
@@ -86,7 +86,7 @@ export function ClinicianShell({
     },
     {
       key: "permissions",
-      label: "Mes habilitations",
+      label: "Mes autorisations",
       href: "/account/clinical-permissions",
       icon: KeyRound,
     },
@@ -110,9 +110,9 @@ export function ClinicianShell({
               <span className="rail-label">{label}</span>
             </ClinicianNavLink>
           ))}
-        <ClinicianNavLink href="/vaccines" tool title="Référentiel vaccinal">
+        <ClinicianNavLink href="/vaccines" tool title="Catalogue vaccinal">
           <BookOpen size={18} aria-hidden="true" />
-          <span className="rail-label">Référentiel vaccinal</span>
+          <span className="rail-label">Catalogue vaccinal</span>
         </ClinicianNavLink>
         {!desktop && (
           <>
@@ -202,7 +202,7 @@ export function ClinicianShell({
                 {!provisional && (
                   <Link href="/account/clinical-permissions">
                     <KeyRound size={18} aria-hidden="true" />
-                    Mes habilitations
+                    Mes autorisations
                   </Link>
                 )}
               </nav>

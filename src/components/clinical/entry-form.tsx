@@ -52,7 +52,7 @@ export function ClinicalForm({
     );
   }
   return (
-    <form
+    <form aria-describedby={state.error ? "entry-form-error" : undefined}
       action={action}
       className="auth-form"
       // React resets uncontrolled fields after an action returns. Keep the entered
@@ -314,7 +314,7 @@ export function ClinicalForm({
         </section>
       )}
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id="entry-form-error" className="form-error" role="alert">
           {state.error}
         </p>
       )}

@@ -42,7 +42,7 @@ export default async function SharePage() {
           <ShieldCheck size={26} aria-hidden="true" />
           <div>
             <strong>Soignant vérifié</strong>
-            <p>Partage sécurisé, selon vos habilitations.</p>
+            <p>Partage sécurisé, selon vos autorisations.</p>
           </div>
         </div>
       )}

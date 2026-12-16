@@ -248,7 +248,7 @@ export default async function Vaccinations({
             {items.map((item) => (
               <li key={item.id}>
                 <Link href={`/patients/${id}/vaccinations/${item.id}`}>
-                  {item.dose_code} · {item.version_label}
+                  {item.dose_code}
                 </Link>{" "}
                 · {catalogStatus[item.version_status]} ·{" "}
                 {ageLabel(item.rule.age)}

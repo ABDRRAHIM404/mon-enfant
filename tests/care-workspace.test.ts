@@ -70,7 +70,7 @@ describe("child workflows and visible capability boundaries", () => {
     const html = renderToStaticMarkup(
       ChildCareActions({ childId: child.id, allowed: [] }),
     );
-    expect(html).toContain("Habilitation non active");
+    expect(html).toContain("Autorisation non active");
     expect(html).not.toContain(`/patients/${child.id}/records/new`);
     expect(html).not.toContain(`/patients/${child.id}/appointments/new`);
   });

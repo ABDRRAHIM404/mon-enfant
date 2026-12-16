@@ -390,7 +390,7 @@ export default async function Calendar({
                     ) : !rights.includes("appointment") ||
                       (proposal.requires_assignment &&
                         !rights.includes("vaccination")) ? (
-                      "Une habilitation supplémentaire est nécessaire pour confirmer."
+                      "Une autorisation supplémentaire est nécessaire pour confirmer."
                     ) : (
                       <>
                         Déclarez un{" "}

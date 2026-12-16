@@ -62,7 +62,7 @@ export function AppointmentForm({
     );
   }
   return (
-    <form
+    <form aria-describedby={state.error ? "appointment-form-error" : undefined}
       action={action}
       className="auth-form"
       onReset={(event) => event.preventDefault()}
@@ -217,7 +217,7 @@ export function AppointmentForm({
         </label>
       </fieldset>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id="appointment-form-error" className="form-error" role="alert">
           {state.error}
         </p>
       )}

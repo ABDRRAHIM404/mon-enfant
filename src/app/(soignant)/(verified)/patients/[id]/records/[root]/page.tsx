@@ -77,13 +77,13 @@ export default async function ClinicalHistory({
         </h1>
         <p className="muted">
           L’original et chaque correction restent attribués à leur auteur.
-          Dernière version : {latest.revision}.
+          
         </p>
       </div>
       <Link className="text-link" href={`/patients/${id}/records`}>
         Retour au dossier clinique
       </Link>
-      <h2>Versions conservées</h2>
+      <h2>Historique</h2>
       {entries.map((entry) => {
         const age = vaccinationChild
           ? ageAtVaccination(vaccinationChild, entry)
@@ -119,7 +119,7 @@ export default async function ClinicalHistory({
         ) : (
           <p className="notice">
             {canCorrect
-              ? "Une habilitation active pour ce type de soin et un lieu d’exercice déclaré sont nécessaires pour ajouter une révision."
+              ? "Une autorisation active pour ce type de soin et un lieu d’exercice déclaré sont nécessaires pour ajouter une correction."
               : "Avec le QR de visite, vous pouvez ajouter des soins et corriger vos propres saisies."}
           </p>
         )}

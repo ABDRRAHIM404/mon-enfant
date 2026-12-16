@@ -50,13 +50,12 @@ export function ClinicianToolMenu({
   heading: ReactNode;
   desktop?: boolean;
 }) {
-  const { tool } = useContext(SelectionContext);
-  if (desktop && !tool) return null;
+  void desktop;
   return (
-    <details className="soignant-tools" key={tool} open={Boolean(tool)}>
-      <summary>{heading}</summary>
+    <section className="soignant-tools">
+      <p className="soignant-tools-heading">{heading}</p>
       <nav aria-label="Outils du suivi clinique">{children}</nav>
-    </details>
+    </section>
   );
 }
 export function useClinicianSelection() {

@@ -988,3 +988,157 @@
 .care-day-actions > .care-action:not(.care-action--coral) {
   border-color: color-mix(in srgb, var(--jade) 35%, white);
 }
+
+/* ===== Phase 3 — doctor restyle, homepage editorial system =====
+   Flat bars, deep teal/jade/coral tokens, mono kickers, bold headlines,
+   pill buttons, tight sections. No pastel cartoon, no notebook panels. */
+.soignant-workspace--shared {
+  --paper: var(--porcelain);
+  --teal: var(--jade-strong);
+  --pale: #e8f4ef;
+  --care-line: var(--line);
+  background: var(--porcelain);
+}
+/* Sidebar: flat deep-teal bar, illustration removed */
+.soignant-workspace--shared .soignant-sidebar {
+  background: var(--ocean-ink);
+  border-color: var(--ocean-ink);
+  box-shadow: none;
+  color: var(--white);
+}
+.soignant-workspace--shared .soignant-sidebar::before { display: none; }
+.soignant-workspace--shared .soignant-sidebar .brand { color: var(--white); }
+.soignant-workspace--shared .soignant-sidebar .brand-sub {
+  color: var(--seafoam);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.soignant-workspace--shared .soignant-sidebar nav > a,
+.soignant-workspace--shared .soignant-tools nav > a {
+  color: rgb(255 255 255 / 86%);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+.soignant-workspace--shared .soignant-sidebar nav > a svg,
+.soignant-workspace--shared .soignant-tools nav > a svg { color: var(--seafoam); }
+.soignant-workspace--shared .soignant-sidebar nav > a:hover,
+.soignant-workspace--shared .soignant-tools nav > a:hover {
+  background: rgb(255 255 255 / 10%);
+  color: var(--white);
+}
+.soignant-workspace--shared .soignant-sidebar nav > a[aria-current],
+.soignant-workspace--shared .soignant-tools nav > a[aria-current] {
+  background: var(--seafoam);
+  border-inline-start-color: var(--coral);
+  box-shadow: none;
+  color: var(--ocean-ink);
+  font-weight: 700;
+}
+.soignant-workspace--shared .soignant-sidebar nav > a[aria-current] svg,
+.soignant-workspace--shared .soignant-tools nav > a[aria-current] svg { color: var(--jade-strong); }
+.soignant-tools-heading {
+  display: flex; align-items: center; gap: 8px;
+  margin: 18px 13px 6px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--seafoam);
+}
+.soignant-workspace--shared .soignant-tools { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+.soignant-workspace--shared .soignant-tools nav { display: grid; gap: 3px; }
+.soignant-workspace--shared .soignant-tools nav > a {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 42px; padding: 8px 13px; text-decoration: none; font-size: 14px;
+}
+.soignant-workspace--shared .soignant-sidebar-footer { border-top: 1px solid rgb(255 255 255 / 16%); }
+.soignant-workspace--shared .soignant-logout { color: rgb(255 255 255 / 86%); }
+/* Header: flat white bar */
+.soignant-workspace--shared .soignant-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.soignant-workspace--shared .soignant-search {
+  background: var(--porcelain); border: 1px solid var(--line); box-shadow: none;
+}
+.soignant-workspace--shared .soignant-search:focus-within { border-color: var(--jade); }
+.care-account-icon { background: var(--pale); color: var(--jade-strong); box-shadow: none; }
+/* Page heading: tight, no 158px pastel panel */
+.soignant-workspace--shared .dashboard-page-heading {
+  min-height: 0; margin: 0 0 18px; padding: 6px 0 16px;
+  border: 0; border-bottom: 2px solid var(--ocean-ink);
+  border-radius: 0; background: transparent;
+}
+.soignant-workspace--shared .dashboard-page-heading h1 {
+  font-size: clamp(30px, 3.4vw, 44px); font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.04; color: var(--ocean-ink);
+}
+.soignant-workspace--shared .dashboard-page-heading p { color: var(--secondary); }
+.soignant-workspace--shared h2 { letter-spacing: -0.02em; }
+/* Dashboard hero band: deep teal, no cartoon art */
+.care-day {
+  min-height: 0; padding: 22px clamp(18px, 2.5vw, 34px);
+  border-radius: 20px; background: var(--ocean-ink); box-shadow: none;
+}
+.care-day .care-day-date {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--seafoam);
+}
+.care-day h1 { font-size: clamp(32px, 3.6vw, 48px); font-weight: 700; letter-spacing: -0.03em; }
+.care-action { box-shadow: none; border-color: transparent; color: var(--jade-strong); }
+.care-action--coral { background: var(--coral); border-color: var(--coral); color: var(--ocean-ink); }
+.care-action--coral:hover { background: var(--apricot); }
+.care-action:hover { background: var(--seafoam); box-shadow: none; }
+/* Cards, panels, metrics: tight, flat, tokens */
+.care-card, .care-panel, .care-tools {
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: none; background: var(--white);
+}
+.care-card:hover { transform: none; box-shadow: none; border-color: var(--jade); }
+.care-icon, .care-avatar { background: var(--pale); color: var(--jade-strong); border-radius: 50%; }
+.care-metrics strong { font-weight: 700; letter-spacing: -0.03em; color: var(--ocean-ink); }
+.care-metrics [data-review] { background: var(--review-surface); border-color: var(--review-surface); }
+.care-panel { min-height: 0; }
+.care-panel > header { background: var(--white); border-inline-start: 0; border-bottom: 1px solid var(--line); }
+.care-tools > summary { background: var(--white); cursor: pointer; }
+.care-start-heading a { color: var(--jade-strong); }
+.care-time { background: var(--pale); color: var(--jade-strong); font-family: var(--font-mono); }
+.care-status { border-radius: var(--radius-pill); font-weight: 700; }
+/* Buttons + inputs everywhere in doctor workspace */
+.soignant-workspace--shared .button,
+.soignant-workspace--shared button.button {
+  border-radius: var(--radius-pill); font-weight: 700; box-shadow: none;
+}
+.soignant-workspace--shared :is(input, select, textarea) {
+  border-radius: 12px; border-color: var(--control-border);
+}
+.soignant-workspace--shared :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--jade); outline-offset: 1px; border-color: var(--jade);
+}
+/* Required-field marker (forms) */
+.soignant-workspace--shared label:has(> :is(input, select, textarea)[required])::before,
+.soignant-workspace--shared label:has(> * > :is(input, select, textarea)[required])::before {
+  content: "* "; color: var(--coral-ink); font-weight: 700;
+}
+.soignant-workspace--shared .form-error {
+  background: var(--danger-surface); color: var(--danger-ink);
+  border-radius: 12px; padding: 10px 14px; font-weight: 600;
+}
+/* Fine print: readable size, not notebook microtype */
+.soignant-workspace--shared .fine { font-size: 13px; color: var(--muted); }
+/* Tables denser */
+.soignant-workspace--shared table { font-size: 14px; }
+.soignant-workspace--shared :is(th, td) { padding-block: 8px; }
+.soignant-workspace--shared thead th {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--secondary);
+}
+/* Mobile bottom nav: flat bar, coral active */
+.care-mobile-navigation nav {
+  background: var(--white); border-top: 1px solid var(--line); box-shadow: none;
+}
+.care-mobile-navigation nav > a[aria-current] { color: var(--jade-strong); }
+.care-mobile-navigation nav > a[aria-current] svg { color: var(--coral-ink); }
+@media (max-width: 700px) {
+  .care-day { padding: 18px; }
+  .soignant-workspace--shared .dashboard-page-heading h1 { font-size: 30px; }
+}

@@ -51,7 +51,7 @@ export function RoutineBooking({
           <Pencil size={18} /> Modifier
         </button>
       </div>
-      <form
+      <form aria-describedby={state.error ? "routine-booking-error" : undefined}
         hidden={!mode}
         action={action}
         className="auth-form routine-form"
@@ -137,7 +137,7 @@ export function RoutineBooking({
           </label>
         </fieldset>
         {state.error && (
-          <p role="alert" className="form-error">
+          <p id="routine-booking-error" className="form-error" role="alert">
             {state.error}
           </p>
         )}

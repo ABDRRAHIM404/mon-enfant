@@ -33,7 +33,7 @@ export function clinicianMainNavigation(provisional: boolean) {
       ? [
           {
             key: "sharing",
-            label: "Scanner un QR partagé",
+            label: "Lire un partage QR",
             href: "/share",
             icon: QrCode,
           } as const,

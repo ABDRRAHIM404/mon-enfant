@@ -96,7 +96,7 @@ const clinician: Step[] = [
     title: "Documenter une consultation",
     steps: [
       "Depuis Enfants, ouvrez un dossier autorisé puis Consultations.",
-      "Saisissez le motif, la date et la source, puis enregistrez si votre compte dispose de l’habilitation.",
+      "Saisissez le motif, la date et la source, puis enregistrez si votre compte dispose de l’autorisation.",
     ],
     href: "/patients?open=consultations",
     action: "Ouvrir les consultations",
@@ -118,7 +118,7 @@ const clinician: Step[] = [
     title: "Ouvrir l’agenda et planifier",
     steps: [
       "Choisissez une date dans Rendez-vous pour afficher les créneaux.",
-      "Avec l’habilitation, utilisez Planifier un rendez-vous. Vérifiez le dossier, le lieu et l’horaire avant la confirmation.",
+      "Avec l’autorisation, utilisez Planifier un rendez-vous. Vérifiez le dossier, le lieu et l’horaire avant la confirmation.",
     ],
     href: "/appointments",
     action: "Ouvrir le calendrier",
@@ -129,7 +129,7 @@ const clinician: Step[] = [
     title: "Enregistrer et vérifier les mesures",
     steps: [
       "Ouvrez le dossier de l’enfant, puis l’onglet Croissance.",
-      "Avec l’habilitation, enregistrez la date et les valeurs mesurées, puis consultez la courbe.",
+      "Avec l’autorisation, enregistrez la date et les valeurs mesurées, puis consultez la courbe.",
     ],
     href: "/patients?open=growth",
     action: "Ouvrir la croissance",
@@ -148,14 +148,14 @@ const clinician: Step[] = [
     demo: "guide-clinician-qr",
   },
   {
-    id: "habilitations",
-    title: "Vérifier mes habilitations",
+    id: "autorisations",
+    title: "Vérifier mes autorisations",
     steps: [
-      "Dans Mon compte soignant, vérifiez le statut du compte et ouvrez Mes habilitations.",
-      "Si une action de saisie est indisponible, vérifiez l’habilitation associée avant de demander son examen.",
+      "Dans Mon compte soignant, vérifiez le statut du compte et ouvrez Mes autorisations.",
+      "Si une action de saisie est indisponible, vérifiez l’autorisation associée avant de demander son examen.",
     ],
     href: "/account/clinical-permissions",
-    action: "Voir mes habilitations",
+    action: "Voir mes autorisations",
   },
 ];
 

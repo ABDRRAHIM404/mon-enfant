@@ -15,7 +15,7 @@ export function Brand({ clinician = false }: { clinician?: boolean }) {
           />
         </span>
         <span>
-          {clinician ? "Mon Enfant" : "mon enfant"}
+          mon enfant
           <span className="brand-sub">
             {clinician ? "Espace soignant" : "Le carnet qui grandit avec lui"}
           </span>

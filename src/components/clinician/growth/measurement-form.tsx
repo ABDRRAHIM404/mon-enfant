@@ -23,7 +23,7 @@ export function MeasurementForm({
   const [source, setSource] = useState("observed");
 
   return (
-    <form
+    <form aria-describedby={state.error ? "growth-form-error" : undefined}
       action={action}
       className="growth-form"
       onReset={(event) => event.preventDefault()}
@@ -156,7 +156,7 @@ export function MeasurementForm({
         </label>
       </fieldset>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id="growth-form-error" className="form-error" role="alert">
           {state.error}
         </p>
       )}

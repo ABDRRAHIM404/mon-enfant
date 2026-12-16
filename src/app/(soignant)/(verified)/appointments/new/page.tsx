@@ -80,13 +80,13 @@ export default async function NewAppointment({
         </section>
       ) : (
         <section className="soignant-attention">
-          <h2>Habilitation nécessaire</h2>
+          <h2>Autorisation nécessaire</h2>
           <p>
-            La planification nécessite une habilitation explicite à la gestion
+            La planification nécessite une autorisation explicite à la gestion
             des rendez-vous.
           </p>
           <Link href="/account/clinical-permissions">
-            Consulter mes habilitations
+            Consulter mes autorisations
           </Link>
         </section>
       )}

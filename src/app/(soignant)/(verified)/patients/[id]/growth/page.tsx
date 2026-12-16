@@ -96,7 +96,7 @@ export default async function Growth({
               className="button secondary child-button"
               href="/account/clinical-permissions"
             >
-              Mes habilitations
+              Mes autorisations
             </Link>
           )
         }

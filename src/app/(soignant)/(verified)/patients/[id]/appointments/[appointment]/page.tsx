@@ -12,6 +12,7 @@ import {
 } from "@/lib/appointments/calendar";
 import type { AppointmentHistory } from "@/lib/appointments/types";
 import { uuidPattern } from "@/lib/registry/types";
+import { formatDateTimeFr } from "@/lib/dates";
 export const dynamic = "force-dynamic";
 const actions: Record<string, string> = {
   created: "Planification",
@@ -83,7 +84,7 @@ export default async function History({
       {data.events.map((event) => (
         <article className="panel" key={event.id}>
           <h2>
-            Révision {event.revision} — {actions[event.action] || event.action}
+            Modification — {actions[event.action] || event.action}
           </h2>
           {event.previous_starts_at && (
             <p>
@@ -98,7 +99,7 @@ export default async function History({
           <p>{event.reason}</p>
           <p className="fine">
             {clinicianName(attributions, event.professional_id)} · décision
-            enregistrée le {event.recorded_at}
+            enregistrée le {formatDateTimeFr(event.recorded_at)}
           </p>
         </article>
       ))}
@@ -112,7 +113,7 @@ export default async function History({
           />
         ) : (
           <p className="notice">
-            Seul le soignant responsable, avec une habilitation active, peut
+            Seul le soignant responsable, avec une autorisation active, peut
             modifier ce rendez-vous. Un autre soignant autorisé peut documenter
             les soins dans le dossier clinique.
           </p>

@@ -199,7 +199,7 @@ export function ChildCareActions({
           {!compact && <p>Choisissez l’information à enregistrer.</p>}
         </div>
         <Link href="/account/clinical-permissions" className="text-link">
-          Mes habilitations
+          Mes autorisations
         </Link>
       </div>
       <div className="care-action-grid">
@@ -224,7 +224,7 @@ export function ChildCareActions({
             <div className="care-action-card is-unavailable" key={kind}>
               <Icon size={23} aria-hidden="true" />
               <strong>{title}</strong>
-              <span>Habilitation non active pour ce compte.</span>
+              <span>Autorisation non active pour ce compte.</span>
             </div>
           ),
         )}

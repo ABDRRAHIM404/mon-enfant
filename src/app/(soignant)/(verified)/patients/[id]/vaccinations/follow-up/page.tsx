@@ -20,7 +20,7 @@ export default async function VaccinationFollowup({
     supabase.rpc("my_clinical_capabilities"),
   ]);
   if (capabilities.error)
-    throw Error("Impossible de charger les habilitations.");
+    throw Error("Impossible de charger les autorisations.");
   return (
     <RoutineVaccinationFollowup
       child={child}

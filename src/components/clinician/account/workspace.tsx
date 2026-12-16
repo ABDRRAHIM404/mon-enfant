@@ -28,7 +28,7 @@ import { DisplayNameForm, ProfessionalIdCopy } from "./controls";
 
 const verificationCopy = {
   approved:
-    "Votre identité professionnelle est vérifiée. Chaque activité clinique dépend de ses propres habilitations.",
+    "Votre identité professionnelle est vérifiée. Chaque activité clinique dépend de ses propres autorisations.",
   under_review: "Vos justificatifs sont en cours d’examen.",
   unverified:
     "Soumettez vos justificatifs pour demander la vérification de votre compte.",
@@ -247,10 +247,10 @@ export function ClinicianAccountWorkspace({
           <div className="clinician-account-clinical">
             <div>
               <h3>
-                <Stethoscope aria-hidden="true" /> Mes habilitations cliniques
+                <Stethoscope aria-hidden="true" /> Mes autorisations cliniques
               </h3>
               <p>
-                La vérification professionnelle et les habilitations cliniques
+                La vérification professionnelle et les autorisations cliniques
                 sont examinées séparément.
               </p>
             </div>
@@ -260,7 +260,7 @@ export function ClinicianAccountWorkspace({
                   className="clinician-account-button"
                   href="/account/clinical-permissions"
                 >
-                  Voir mes habilitations{" "}
+                  Voir mes autorisations{" "}
                   <ChevronRight size={16} aria-hidden="true" />
                 </Link>
               )}

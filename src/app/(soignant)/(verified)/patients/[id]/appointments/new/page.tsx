@@ -56,7 +56,7 @@ export default async function NewAppointment({
       <section className="panel">
         {!allowed ? (
           <p className="notice">
-            Une habilitation explicite à la gestion des rendez-vous est
+            Une autorisation explicite à la gestion des rendez-vous est
             nécessaire.
           </p>
         ) : options.error?.code === "54000" ? (

@@ -124,7 +124,7 @@ export default async function FollowUp({
               </h2>
               <p>{vaccineFollowupStates[item.followup_state]}</p>
               <p>
-                {historyLabels[item.history_status]} · {item.version_label}
+                {historyLabels[item.history_status]}
               </p>
               {item.reference.start_on && (
                 <p>

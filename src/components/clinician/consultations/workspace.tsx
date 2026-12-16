@@ -164,7 +164,7 @@ export function ConsultationsWorkspace({
               className="button secondary child-button"
               href="/account/clinical-permissions"
             >
-              <ShieldCheck size={18} aria-hidden="true" /> Mes habilitations
+              <ShieldCheck size={18} aria-hidden="true" /> Mes autorisations
             </Link>
           )
         }

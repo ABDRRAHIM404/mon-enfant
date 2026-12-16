@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import { redirect, notFound } from "next/navigation";
 import { getProfessional } from "@/lib/auth";
 import { ProvisionalEntryForm } from "@/components/provisional/forms";
+import { formatDateFr, formatDateTimeFr } from "@/lib/dates";
 import {
   provisionalKinds,
   type ProvisionalChild,
@@ -126,7 +127,7 @@ export default async function ProvisionalBooklet({
             </p>
             <p>
               Auteur : {e.owner_id} ({e.author_role}), compte {e.account_status}{" "}
-              · {e.recorded_at}
+              · {formatDateTimeFr(e.recorded_at)}
             </p>
             {e.reason && <p>Motif : {e.reason}</p>}
             <Link href={`?edit=${e.root_id}`}>Corriger / changer l’état</Link>
@@ -156,7 +157,7 @@ export default async function ProvisionalBooklet({
           {result.child.identity.sex}
         </p>
         <p>
-          Créé le {result.child.created_at} depuis votre compte professionnel.
+          Créé le {formatDateFr(result.child.created_at)} depuis votre compte.
           Dossier toujours non vérifié.
         </p>
         <p>

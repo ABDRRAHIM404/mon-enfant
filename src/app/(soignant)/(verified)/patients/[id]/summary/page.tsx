@@ -19,6 +19,7 @@ import { EntryCard } from "@/components/clinical/entry-card";
 import { PrintButton } from "@/components/clinical/print-button";
 import type { VaccineItemExport } from "@/lib/vaccines/patient-types";
 import type { ClinicalEntry } from "@/lib/clinical/types";
+import { formatDateTimeFr } from "@/lib/dates";
 import {
   uuidPattern,
   patientName,
@@ -144,7 +145,7 @@ export default async function Summary({
         {vaccineItems.map((item) => (
           <article className="child-print-entry" key={item.id}>
             <h3>
-              {item.dose_code} · {item.version_label}
+              {item.dose_code}
             </h3>
             <ul>
               {item.changes.map((change) => (
@@ -180,7 +181,7 @@ export default async function Summary({
                     : ""}{" "}
                   · {event.reason} ·{" "}
                   {clinicianName(attributions, event.professional_id)} ·{" "}
-                  {event.recorded_at}
+                  {formatDateTimeFr(event.recorded_at)}
                 </li>
               ))}
             </ul>

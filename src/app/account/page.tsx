@@ -74,7 +74,7 @@ export default async function Account() {
               <strong>{canReview ? "Autorisée" : "Non accordée"}</strong>
             </div>
             <div className="admin-capability">
-              <span>Gestion des habilitations</span>
+              <span>Gestion des autorisations</span>
               <strong>
                 {canManageClinical ? "Autorisée" : "Non accordée"}
               </strong>

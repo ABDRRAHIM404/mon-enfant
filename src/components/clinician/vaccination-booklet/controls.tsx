@@ -159,7 +159,7 @@ export function BookletReviewForm({
               <X size={20} aria-hidden="true" />
             </button>
           </div>
-          <form
+          <form aria-describedby={state.error ? "vaccination-form-error" : undefined}
             action={action}
             aria-busy={pending}
             onReset={(event) => event.preventDefault()}
@@ -238,7 +238,7 @@ export function BookletReviewForm({
               )}
             </fieldset>
             {state.error && (
-              <p role="alert" className="form-error">
+              <p id="vaccination-form-error" className="form-error" role="alert">
                 {state.error}
               </p>
             )}

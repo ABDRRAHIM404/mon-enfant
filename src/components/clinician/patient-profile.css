@@ -538,3 +538,27 @@
     line-height: 1.16;
   }
 }
+
+/* Phase 3 editorial: flat identity, pill tabs scrollable, bold heading */
+.child-profile { --child-border: var(--line); --child-shadow: none; }
+.child-profile .care-child-context {
+  border: 1px solid var(--line); border-inline-start: 4px solid var(--coral);
+  border-radius: 16px; box-shadow: none;
+}
+.child-profile .care-child-context strong { font-weight: 700; letter-spacing: -0.02em; color: var(--ocean-ink); }
+.child-profile .care-child-context .care-context-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; border-radius: var(--radius-pill);
+}
+.child-profile .care-patient-nav {
+  box-shadow: none; border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--white); padding: 4px; scrollbar-width: none;
+}
+.child-profile .care-patient-nav > a { border-radius: var(--radius-pill); color: var(--secondary); font-weight: 600; }
+.child-profile .care-patient-nav > a[aria-current="page"] {
+  background: var(--ocean-ink); color: var(--white); box-shadow: none;
+}
+.child-profile .care-patient-nav > a[aria-current="page"] .child-tab-icon { color: var(--coral); }
+.child-page-heading { border-inline-start: 0; padding-inline-start: 0; margin: 14px 0 12px; }
+.child-page-heading h1 { font-weight: 700; letter-spacing: -0.03em; color: var(--ocean-ink); }
+.child-profile .child-button { border-radius: var(--radius-pill); font-weight: 700; }

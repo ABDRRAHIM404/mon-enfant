@@ -74,7 +74,7 @@ function AppointmentRows({
             {(row.dose_codes?.length || row.dose_code) && (
               <p className="fine">
                 Doses prévues · {row.dose_codes?.join(", ") || row.dose_code}
-                {row.version_label ? ` · ${row.version_label}` : ""}
+                
               </p>
             )}
             {row.recommended_on && (
@@ -196,7 +196,7 @@ export default async function PatientAppointments({
                 className="button secondary child-button"
                 href="/account/clinical-permissions"
               >
-                Mes habilitations
+                Mes autorisations
               </Link>
             )}
             <Link
@@ -210,7 +210,7 @@ export default async function PatientAppointments({
       />
       {!canBook && (
         <p className="notice">
-          Une habilitation est nécessaire pour planifier un rendez-vous.
+          Une autorisation est nécessaire pour planifier un rendez-vous.
         </p>
       )}
       {q.saved === "1" && (
@@ -282,7 +282,7 @@ export default async function PatientAppointments({
                     ) : !canBook ||
                       (proposal.requires_assignment &&
                         !rights.includes("vaccination")) ? (
-                      "Une habilitation supplémentaire est nécessaire pour confirmer."
+                      "Une autorisation supplémentaire est nécessaire pour confirmer."
                     ) : (
                       <>
                         Déclarez un{" "}

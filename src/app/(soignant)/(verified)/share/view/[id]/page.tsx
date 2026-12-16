@@ -140,7 +140,7 @@ export default async function SharedBooklet({
                     today={todayCasablanca()}
                   />
                   <p className="fine">
-                    {item.version_label} · {catalogStatus[item.version_status]}{" "}
+                    {catalogStatus[item.version_status]}{" "}
                     · Âge configuré : {ageLabel(item.age)} · Source :{" "}
                     {ageLabel(item.source_age)} · Décision de{" "}
                     {clinicianName(attributions, item.professional_id)},

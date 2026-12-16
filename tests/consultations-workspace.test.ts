@@ -155,7 +155,7 @@ describe("Consultations workspace", () => {
     expect(restricted).toContain(
       "Aucune consultation documentée pour cet enfant.",
     );
-    expect(restricted).toContain("Mes habilitations");
+    expect(restricted).toContain("Mes autorisations");
     expect(restricted).not.toContain("/records/new");
     expect(await show()).toContain("/records/new?kind=consultation");
   });

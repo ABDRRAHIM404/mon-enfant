@@ -7,6 +7,7 @@ import { requireApprovedDoctor } from "@/lib/auth";
 import { VaccineItemForm } from "@/components/vaccines/item-form";
 import { uuidPattern, type Facility } from "@/lib/registry/types";
 import type { VaccineItemChange } from "@/lib/vaccines/patient-types";
+import { formatDateFr } from "@/lib/dates";
 export const dynamic = "force-dynamic";
 export default async function ItemHistory({
   params,
@@ -39,10 +40,10 @@ export default async function ItemHistory({
     <>
       <div className="page-heading">
         <h1 id="main-content" tabIndex={-1}>
-          Historique de la référence vaccinale
+          Historique vaccinal
         </h1>
         <p className="fine">
-          Référence {item}. Les décisions ne modifient aucune administration.
+          Les décisions ne modifient aucune administration.
         </p>
       </div>
       <Link className="text-link" href={`/patients/${id}/vaccinations`}>
@@ -51,13 +52,12 @@ export default async function ItemHistory({
       {changes.map((change) => (
         <article className="panel" key={change.id}>
           <h2>
-            Version {change.revision} —{" "}
-            {change.state === "active" ? "Active" : "Retirée"}
+            {change.state === "active" ? "En vigueur" : "Retirée"}
           </h2>
           <p>{change.reason}</p>
           <p className="fine">
             {clinicianName(attributions, change.professional_id)} · lieu{" "}
-            {change.facility_id} · {change.created_at}
+            {formatDateFr(change.created_at)}
           </p>
         </article>
       ))}

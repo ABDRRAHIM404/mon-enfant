@@ -183,7 +183,7 @@ export function ShareEntry({ verified }: { verified: boolean }) {
         <Info size={21} aria-hidden="true" />
         <span>
           Le code est à usage unique et expire après 5 minutes. Le partage
-          s’ouvre avec un compte soignant vérifié, selon vos habilitations.
+          s’ouvre avec un compte soignant vérifié, selon vos autorisations.
         </span>
       </p>
       <section
@@ -200,7 +200,7 @@ export function ShareEntry({ verified }: { verified: boolean }) {
           </li>
           <li>
             <Check aria-hidden="true" /> Documenter une visite si le parent l’a
-            autorisée et si vos habilitations le permettent.
+            autorisée et si vos autorisations le permettent.
           </li>
           <li>
             <Check aria-hidden="true" /> Préremplir une nouvelle inscription

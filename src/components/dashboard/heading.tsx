@@ -17,7 +17,7 @@ export function DashboardHeading({
         <span className="eyebrow ds-kicker">
           {clinician ? "Espace soignant" : "Espace parent"}
         </span>
-        <h1 id="main-content" tabIndex={-1}>
+        <h1 id="main-content" tabIndex={-1} className="ds-headline">
           {title}
         </h1>
         <p className="muted">{description}</p>

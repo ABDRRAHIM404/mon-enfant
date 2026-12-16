@@ -15,7 +15,7 @@ export function DisplayNameForm({ name }: { name: string | null }) {
       <summary className="clinician-account-button clinician-account-emphasis">
         <Pencil size={17} aria-hidden="true" /> Modifier mes informations
       </summary>
-      <form
+      <form aria-describedby={state.error ? "account-form-error" : undefined}
         action={action}
         className="clinician-name-form"
         onReset={(event) => event.preventDefault()}
@@ -38,7 +38,7 @@ export function DisplayNameForm({ name }: { name: string | null }) {
           </p>
         </fieldset>
         {state.error && (
-          <p className="form-error" role="alert">
+          <p id="account-form-error" className="form-error" role="alert">
             {state.error}
           </p>
         )}

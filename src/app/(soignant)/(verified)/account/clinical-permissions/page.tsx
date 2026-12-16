@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireApprovedDoctor } from "@/lib/auth";
 import { ClinicalWorkspace } from "@/components/clinician/care-workspace";
 import { clinicalLabels, type ClinicalKind } from "@/lib/clinical/types";
+import { formatDateFr } from "@/lib/dates";
 export const dynamic = "force-dynamic";
 export default async function MyClinicalPermissions() {
   const { user, supabase } = await requireApprovedDoctor();
@@ -10,7 +11,7 @@ export default async function MyClinicalPermissions() {
     supabase.rpc("clinical_capability_history", { p_professional_id: user.id }),
   ]);
   if (caps.error || history.error)
-    throw new Error("Impossible de charger vos habilitations.");
+    throw new Error("Impossible de charger vos autorisations.");
   const active = caps.data as string[];
   const changes = history.data as {
     id: string;
@@ -24,17 +25,17 @@ export default async function MyClinicalPermissions() {
   function label(kind: string) {
     return kind === "appointment"
       ? "Gestion des rendez-vous"
-      : clinicalLabels[kind as ClinicalKind] || "Habilitation inconnue";
+      : clinicalLabels[kind as ClinicalKind] || "Autorisation inconnue";
   }
   return (
     <ClinicalWorkspace active="tools">
       <div className="page-heading">
         <h1 id="main-content" tabIndex={-1}>
-          Mes habilitations cliniques
+          Mes autorisations cliniques
         </h1>
         <p className="muted">
           L’approbation du compte et l’autorisation de chaque activité sont
-          distinctes. Une habilitation ne donne pas accès à un enfant sans
+          distinctes. Une autorisation ne donne pas accès à un enfant sans
           autorisation de dossier.
         </p>
       </div>
@@ -48,9 +49,8 @@ export default async function MyClinicalPermissions() {
           </ul>
         ) : (
           <p>
-            Aucune habilitation clinique active. Vous pouvez consulter vos
-            dossiers autorisés ; contactez le responsable habilité pour un
-            contrôle de qualification.
+            Aucune autorisation clinique active. Vous pouvez consulter vos
+            dossiers autorisés ; contactez le responsable pour un contrôle.
           </p>
         )}
         <Link className="text-link" href="/account">
@@ -68,8 +68,8 @@ export default async function MyClinicalPermissions() {
               <p>{c.reason}</p>
               <p>Source du contrôle : {c.evidence_reference}</p>
               <p className="fine">
-                {c.created_at}
-                {c.expires_at ? ` · échéance ${c.expires_at}` : ""}
+                {formatDateFr(c.created_at)}
+                {c.expires_at ? ` · échéance le ${formatDateFr(c.expires_at)}` : ""}
               </p>
             </article>
           ))}

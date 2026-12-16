@@ -22,7 +22,7 @@ export function ChildInformationForm({
 }) {
   const [state, action, pending] = useActionState(updateChildInformation, {});
   return (
-    <form
+    <form aria-describedby={state.error ? "child-information-error" : undefined}
       action={action}
       className="auth-form registration-form"
       aria-busy={pending}
@@ -218,7 +218,7 @@ export function ChildInformationForm({
         </fieldset>
       </fieldset>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id="child-information-error" className="form-error" role="alert">
           {state.error}
         </p>
       )}

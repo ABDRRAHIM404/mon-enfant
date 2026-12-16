@@ -92,7 +92,7 @@ const toolGroups = [
         Icon: CalendarDays,
       },
       {
-        label: "Référentiel vaccinal et versions",
+        label: "Catalogue vaccinal",
         href: "/vaccines",
         Icon: BookOpen,
       },
@@ -244,7 +244,7 @@ export default async function Dashboard() {
         <div className="care-start-heading">
           <h2 id="clinical-start-heading">Démarrer un soin</h2>
           <Link href="/account/clinical-permissions">
-            Mes habilitations <ArrowRight size={18} aria-hidden="true" />
+            Mes autorisations <ArrowRight size={18} aria-hidden="true" />
             <NavigationFeedback />
           </Link>
         </div>
@@ -272,7 +272,7 @@ export default async function Dashboard() {
           </ul>
         ) : (
           <p className="empty-state">
-            La saisie des soins dépend de vos habilitations cliniques.
+            La saisie des soins dépend de vos autorisations cliniques.
           </p>
         )}
       </section>

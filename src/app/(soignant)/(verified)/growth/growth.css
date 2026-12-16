@@ -522,3 +522,14 @@
     padding: 7px;
   }
 }
+
+
+/* Phase 3 editorial: flat, token lines, no pastel shadow */
+.growth-workspace {
+  --booklet-line: var(--line); --booklet-mint: var(--pale); --booklet-shadow: none;
+  --consultation-line: var(--line); --consultation-shadow: none;
+  --growth-line: var(--line); --overview-line: var(--line); --overview-shadow: none;
+  --rdv-line: var(--line); --rdv-shadow: none;
+}
+.growth-workspace :is(h1, h2) { font-weight: 700; letter-spacing: -0.02em; color: var(--ocean-ink); }
+.growth-workspace :is(.button, button.button) { border-radius: var(--radius-pill); font-weight: 700; }

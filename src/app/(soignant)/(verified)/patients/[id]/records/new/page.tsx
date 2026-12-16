@@ -89,8 +89,7 @@ export default async function NewEntry({
                   : "Documenter un risque ou une allergie"}
         </h1>
         <p className="muted">
-          L’auteur, le lieu, la provenance et les dates seront conservés. Aucune
-          écriture ne remplace silencieusement un soin.
+          Chaque saisie garde son auteur et sa date.
         </p>
       </div>
       <Link
@@ -104,7 +103,7 @@ export default async function NewEntry({
       <section className="panel">
         {!allowed ? (
           <p className="notice">
-            L’habilitation {clinicalLabels[kind].toLowerCase()} n’est pas active
+            L’autorisation {clinicalLabels[kind].toLowerCase()} n’est pas active
             pour votre compte.
           </p>
         ) : places.length ? (
