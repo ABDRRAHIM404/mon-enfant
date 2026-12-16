@@ -66,7 +66,7 @@ const questions = [
   {
     question: "Qui décide qui voit le carnet ?",
     answer:
-      "Le parent. Il peut ouvrir un partage temporaire par QR pour un professionnel identifié, et le fermer à tout moment depuis « Partage & accès ».",
+      "Le parent. Il peut ouvrir un partage temporaire par QR pour un professionnel identifié, et le fermer à tout moment depuis l’onglet « Partage ».",
   },
   {
     question: "C’est déjà en service ?",

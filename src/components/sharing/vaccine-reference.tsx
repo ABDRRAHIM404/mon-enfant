@@ -1,15 +1,15 @@
 import { routineReference } from "@/lib/vaccines/calendar";
 import type { PatientVaccineItem } from "@/lib/vaccines/patient-types";
 import type { ParentChild } from "@/lib/parents/types";
+import { formatDateFr } from "@/lib/dates";
 const unavailable: Record<string, string> = {
-  unreviewed_version:
-    "Version non approuvée ou retirée : nouvelle date non calculée.",
+  unreviewed_version: "Date de routine non calculée pour le moment.",
   disabled_reference_only:
-    "Calcul automatique désactivé : décision du professionnel nécessaire.",
-  birth_date_uncertain: "Naissance incertaine : date non calculée.",
-  eligibility_unknown: "Éligibilité inconnue : date non calculée.",
-  ineligible:
-    "Éligibilité non établie : réexamen par le professionnel nécessaire.",
+    "Le soignant décide de la date pour cette dose.",
+  birth_date_uncertain:
+    "Date de naissance incertaine : date de routine non calculée.",
+  eligibility_unknown: "Le soignant vérifiera si cette dose concerne votre enfant.",
+  ineligible: "Le soignant vérifiera si cette dose concerne votre enfant.",
 };
 export function VaccineRoutineReference({
   item,
@@ -21,7 +21,7 @@ export function VaccineRoutineReference({
   today: string;
 }) {
   if (item.state === "withdrawn")
-    return <p>Référence retirée : aucune nouvelle date calculée.</p>;
+    return <p>Référence retirée par le soignant.</p>;
   const reference = routineReference(
     {
       doseCode: item.dose_code,
@@ -44,15 +44,14 @@ export function VaccineRoutineReference({
     <>
       <p>
         {reference.isWindow
-          ? `Fenêtre de routine : ${reference.startOn} au ${reference.endOn} inclus`
-          : `Date de référence de routine : ${reference.startOn}`}
+          ? `Période de routine : du ${formatDateFr(reference.startOn)} au ${formatDateFr(reference.endOn)}`
+          : `Date de routine : ${formatDateFr(reference.startOn)}`}
       </p>
       {reference.endOn &&
         reference.endOn >= today &&
         !item.documented_entries.length && (
           <p className="notice">
-            Référence à venir ou en cours. Le professionnel confirme les soins
-            et le rendez-vous à prévoir.
+            À prévoir : le soignant confirmera le rendez-vous.
           </p>
         )}
     </>

@@ -31,14 +31,12 @@ export function CorrectionList({
               .join(" ") || "Identité inconnue"}{" "}
           </p>
           <p className="fine">
-            Soumise le {formatDateTimeFr(request.created_at)}{" "}
+            Envoyée le {formatDateTimeFr(request.created_at)}{" "}
             {!parent && `par ${request.guardian_display_name}`}
           </p>
           <p className="clinical-text">{request.message}</p>
           {request.entry_revision && (
-            <p className="fine">
-              Cette demande concerne une entrée clinique du carnet.
-            </p>
+            <p className="muted">Concerne un soin du carnet.</p>
           )}
           {!parent && (
             <Link
@@ -62,9 +60,8 @@ export function CorrectionList({
                   ` · ${clinicianName(attributions ?? {}, request.response.professional_id)}`}
               </p>
               {request.response.correction_entry_id && (
-                <p className="fine">
-                  Une nouvelle révision a été référencée. L’entrée initiale
-                  reste conservée dans l’historique.
+                <p className="muted">
+                  Le carnet a été corrigé par le professionnel.
                 </p>
               )}
             </div>
@@ -82,7 +79,16 @@ export function CorrectionList({
           )}
         </article>
       ))}
-      {!data.items.length && <p>Aucune demande sur cette page.</p>}
+      {!data.items.length && (
+        <section className="workspace-surface parent-empty-state">
+          <h2>Aucune demande</h2>
+          <p>
+            {parent
+              ? "Vos questions et demandes de correction apparaîtront ici."
+              : "Aucune demande des parents pour le moment."}
+          </p>
+        </section>
+      )}
     </div>
   );
 }

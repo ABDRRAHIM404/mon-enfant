@@ -268,7 +268,7 @@ export async function saveParentSettings(
     p_reminder_days: days,
   });
   if (error) return failure(error.code);
-  revalidatePath("/parent/settings");
+  revalidatePath("/parent/account");
   return { success: true };
 }
 export async function requestParentCorrection(

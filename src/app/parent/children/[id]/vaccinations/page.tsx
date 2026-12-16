@@ -1,15 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { UsersRound, ShieldCheck, ChevronDown } from "lucide-react";
+import { ShieldCheck, ChevronDown } from "lucide-react";
 import { ParentWorkflow } from "@/components/parents/workflow";
 import { EntryCard } from "@/components/clinical/entry-card";
 import type { ClinicalEntry } from "@/lib/clinical/types";
 import { requireUser } from "@/lib/auth";
-import { uuidPattern, patientName, historyLabels } from "@/lib/registry/types";
+import { uuidPattern } from "@/lib/registry/types";
 import { VaccineRoutineReference } from "@/components/sharing/vaccine-reference";
-import { ParentSharePanel } from "@/components/sharing/parent-share-panel";
-import type { ShareList } from "@/lib/sharing/types";
-import { ageLabel, catalogStatus } from "@/lib/vaccines/types";
 import type { PatientVaccineItem } from "@/lib/vaccines/patient-types";
 import type { ParentChild } from "@/lib/parents/types";
 import { todayCasablanca } from "@/lib/appointments/calendar";
@@ -39,18 +36,14 @@ export default async function ParentVaccinations({
     historyPage > 10000
   )
     notFound();
-  const [references, history, shares] = await Promise.all([
+  const [references, history] = await Promise.all([
     supabase.rpc("parent_vaccine_items", { p_child_id: id, p_page: page }),
     supabase.rpc("parent_vaccination_history", {
       p_child_id: id,
       p_page: historyPage,
     }),
-    supabase.rpc("list_clinician_shares", { p_child_id: id }),
   ]);
   const { data, error } = references;
-  if (shares.error?.code === "42501") notFound();
-  if (shares.error)
-    throw new Error("Impossible de charger les partages autorisés.");
   if (history.error?.code === "42501") notFound();
   if (history.error)
     throw new Error("Impossible de charger l’historique vaccinal.");
@@ -67,7 +60,6 @@ export default async function ParentVaccinations({
     supabase,
     [
       ...recorded.items.map((entry) => entry.professional_id),
-      ...(shares.data as ShareList).items.map((item) => item.professional_id),
       ...view.items.flatMap((item) => [
         item.professional_id,
         ...item.documented_entries.map((entry) => entry.professional_id),
@@ -78,50 +70,19 @@ export default async function ParentVaccinations({
   const today = todayCasablanca();
   return (
     <ParentWorkflow
-      active="vaccinations"
       childId={id}
       childSection="vaccinations"
       child={view.child}
     >
-      <Link className="workspace-breadcrumb" href={`/parent/children/${id}`}>
-        ← Mes enfants / {patientName(view.child)} / Vaccinations
-      </Link>
-      <section className="workspace-heading workspace-child-heading">
-        <UsersRound className="workspace-avatar" size={54} aria-hidden="true" />
-        <div>
-          <h1 id="main-content" tabIndex={-1}>
-            {patientName(view.child)} · Vaccinations
-          </h1>
-          <p className="muted">
-            {historyLabels[view.child.history_status]} · Carnet de vaccination
-            numérique
-          </p>
-        </div>
-      </section>
+      <h1 id="main-content" tabIndex={-1} className="ds-headline">
+        Vaccinations
+      </h1>
+      <p className="muted">
+        Les doses documentées et les dates de routine. Une information absente
+        ne prouve pas une dose manquée.
+      </p>
       <div className="workspace-vaccine-grid">
         <div>
-          <section className="workspace-surface workspace-vaccine-summary">
-            <div className="workspace-section-heading">
-              <h2>Suivi vaccinal</h2>
-              <span className="workspace-chip">Historique</span>
-            </div>
-            <p className="muted">
-              Consultez les entrées enregistrées et leur provenance.
-            </p>
-            <p className="workspace-secondary">
-              <strong>
-                {recorded.total} entrée{recorded.total > 1 ? "s" : ""} vaccinale
-                {recorded.total > 1 ? "s" : ""} active
-                {recorded.total > 1 ? "s" : ""}
-              </strong>{" "}
-              · {view.total} référence{view.total > 1 ? "s" : ""} assignée
-              {view.total > 1 ? "s" : ""}
-            </p>
-            <p className="fine">
-              Ces nombres ne mesurent pas la couverture vaccinale. Une
-              information absente ne prouve pas une dose manquée.
-            </p>
-          </section>
           <section className="workspace-surface workspace-vaccine-history">
             <h2>Historique des vaccinations</h2>
             {recorded.items.length ? (
@@ -143,7 +104,7 @@ export default async function ParentVaccinations({
                           : "Date incertaine"}
                       </p>
                     </div>
-                    <span className="workspace-chip">Entrée enregistrée</span>
+                    <span className="workspace-chip">Dose documentée</span>
                     <ChevronDown size={17} aria-hidden="true" />
                   </summary>
                   <EntryCard entry={entry} link={false} attributions={attributions} />
@@ -151,8 +112,8 @@ export default async function ParentVaccinations({
               ))
             ) : (
               <p className="workspace-empty">
-                Aucune entrée vaccinale active enregistrée. Les informations
-                historiques manquantes restent inconnues.
+                Aucune dose documentée pour le moment. Demandez au soignant si
+                un vaccin a déjà été fait ailleurs.
               </p>
             )}
             <nav
@@ -173,12 +134,11 @@ export default async function ParentVaccinations({
             </nav>
           </section>
           <section className="workspace-surface workspace-secondary">
-            <h2>Références du carnet ({view.total})</h2>
+            <h2>Calendrier de routine</h2>
             {!view.items.length && (
               <p>
-                Aucune référence assignée. Les administrations déjà enregistrées
-                restent visibles dans le carnet. La source initiale du
-                calendrier reste brouillon jusqu’à sa revue qualifiée.
+                Aucune référence de routine pour le moment. Les doses déjà
+                documentées restent visibles ci-dessus.
               </p>
             )}
             {view.items.map((item) => (
@@ -190,21 +150,16 @@ export default async function ParentVaccinations({
                   {item.state === "withdrawn"
                     ? "Référence retirée"
                     : item.documented_entries.length
-                      ? "Administration documentée et rapprochée"
-                      : "Administration non confirmée"}
+                      ? "Dose documentée"
+                      : "Dose non documentée ici"}
                 </p>
                 <VaccineRoutineReference
                   item={item}
                   child={view.child}
                   today={today}
                 />
-                <p className="fine">
-                  {item.version_label} · {catalogStatus[item.version_status]} ·
-                  Âge configuré : {ageLabel(item.age)} · Source conservée :{" "}
-                  {ageLabel(item.source_age)}
-                </p>
-                <p className="fine">
-                  Référence assignée par{" "}
+                <p className="muted">
+                  Référence du calendrier de routine, suivie par{" "}
                   {clinicianName(attributions, item.professional_id)}.
                 </p>
                 {item.documented_entries.map((entry) => (
@@ -234,20 +189,24 @@ export default async function ParentVaccinations({
           <section className="workspace-surface workspace-attention">
             <h2>À retenir</h2>
             <p className="muted">
-              Votre soignant confirme les rendez-vous et les procédures de
-              rattrapage. Les dates affichées sont des références de routine.
+              Votre soignant confirme les rendez-vous et les rattrapages. Les
+              dates affichées sont des références de routine.
             </p>
+            <Link
+              className="button secondary"
+              href={`/parent/children/${id}/privacy`}
+            >
+              Partager le carnet par QR
+            </Link>
           </section>
-          <ParentSharePanel
-            childId={id}
-            list={shares.data as ShareList}
-            attributions={attributions}
-          />
         </aside>
       </div>
       <div className="actions">
-        <Link className="button secondary" href={`/parent/children/${id}`}>
-          Voir les soins documentés et leur provenance
+        <Link
+          className="button secondary"
+          href={`/parent/children/${id}/consultations`}
+        >
+          Voir l’historique des soins
         </Link>
         <Link
           className="button secondary"

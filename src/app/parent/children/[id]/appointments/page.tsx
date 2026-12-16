@@ -17,6 +17,7 @@ import {
 import type { ParentChild } from "@/lib/parents/types";
 import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
 import { clinicianName } from "@/lib/clinical/attribution";
+import { formatDateFr } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 type CalendarData = {
@@ -80,18 +81,11 @@ export default async function ParentCalendar({
       childSection="appointments"
       child={calendar.child}
     >
-      <Link href={`/parent/children/${id}`}>← Carnet de mon enfant</Link>
       <DashboardHeading
-        title="Rendez-vous de mon enfant"
-        description="Les créneaux enregistrés par les professionnels, en heure de Casablanca."
+        title="Rendez-vous"
+        description="Les rendez-vous enregistrés par les professionnels (heure de Casablanca)."
         section="appointments"
       />
-      <section className="parent-context-note">
-        <p>
-          Rendez-vous enregistrés par les professionnels. Horaires de
-          Casablanca.
-        </p>
-      </section>
       <section className="panel">
         <form className="registry-filters">
           <label>
@@ -122,7 +116,7 @@ export default async function ParentCalendar({
         <nav className="pagination" aria-label="Périodes du calendrier">
           <Link href={href(range.previous)}>Période précédente</Link>
           <span>
-            {range.from} au {range.to}
+            {formatDateFr(range.from)} au {formatDateFr(range.to)}
           </span>
           <Link href={href(range.next)}>Période suivante</Link>
         </nav>
@@ -139,6 +133,7 @@ export default async function ParentCalendar({
             <Link
               key={day}
               href={href(day, "day")}
+              aria-label={`${formatDateFr(day)} : ${counts.get(day) ?? 0} rendez-vous`}
               className={
                 view === "month" && day.slice(0, 7) !== anchor.slice(0, 7)
                   ? "muted"
@@ -153,7 +148,7 @@ export default async function ParentCalendar({
         </div>
       </section>
       <section className="panel">
-        <h2>Rendez-vous de la période ({calendar.total})</h2>
+        <h2>Rendez-vous de la période</h2>
         <div className="record-list">
           {calendar.items.map((row) => (
             <article key={row.id}>
@@ -166,28 +161,15 @@ export default async function ParentCalendar({
               <p>
                 {row.facility_name} · {clinicianName(attributions, row.professional_id)}
               </p>
-              {row.dose_code && (
-                <p>
-                  Référence vaccinale : {row.dose_code} · {row.version_label}
-                </p>
-              )}
-              {row.was_missed && (
-                <p className="fine">
-                  Un rendez-vous manqué antérieur reste conservé dans
-                  l’historique.
-                </p>
-              )}
-              {row.recorded_by_other && (
-                <p className="fine">
-                  La dose associée a été documentée par un autre professionnel
-                  autorisé.
-                </p>
-              )}
+              {row.dose_code && <p>Vaccin prévu : {row.dose_code}</p>}
             </article>
           ))}
         </div>
         {!calendar.items.length && (
-          <p>Aucun rendez-vous pour cette période et ce filtre.</p>
+          <p>
+            Aucun rendez-vous pour cette période. Essayez une autre période ou
+            un autre filtre.
+          </p>
         )}
         <nav className="pagination" aria-label="Pages des rendez-vous">
           {page > 1 && (
@@ -199,10 +181,7 @@ export default async function ParentCalendar({
         </nav>
       </section>
       <p className="notice">
-        Un rendez-vous passé ne prouve pas une vaccination manquée. Pour
-        confirmer, annuler ou déplacer un rendez-vous, contactez le
-        professionnel ; aucune modification de soin n’est effectuée depuis ce
-        calendrier.
+        Pour confirmer ou déplacer un rendez-vous, contactez le professionnel.
       </p>
       <Link
         className="button secondary"

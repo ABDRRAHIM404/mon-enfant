@@ -1,6 +1,5 @@
 import { DashboardHeading } from "@/components/dashboard/heading";
 import { ParentWorkflow } from "@/components/parents/workflow";
-import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import {
   CorrectionList,
@@ -30,18 +29,11 @@ export default async function Requests({
   );
   return (
     <ParentWorkflow active="requests">
-      <Link href="/parent">← Mon espace parent</Link>
       <DashboardHeading
         title="Mes demandes et réponses"
-        description="Suivez les vérifications et corrections demandées pour les carnets auxquels vous avez accès."
+        description="Suivez vos questions et demandes de correction, et les réponses du professionnel."
         section="access"
       />
-      <section className="parent-context-note">
-        <p>
-          Vos demandes pour les carnets auxquels vous avez actuellement accès.
-          Elles ne modifient pas les soins enregistrés.
-        </p>
-      </section>
       <CorrectionList data={view} parent attributions={attributions} />
       <RequestPagination total={view.total} page={page} />
     </ParentWorkflow>

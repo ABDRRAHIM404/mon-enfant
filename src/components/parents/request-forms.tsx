@@ -25,10 +25,7 @@ export function CorrectionRequestForm({
       {entryId ? (
         <>
           <input type="hidden" name="category" value="clinical" />
-          <p className="fine">
-            Cette demande concerne une entrée du carnet. La version
-            d’origine restera conservée.
-          </p>
+          <p className="muted">Cette demande concerne un soin du carnet.</p>
         </>
       ) : (
         <label>
@@ -45,13 +42,12 @@ export function CorrectionRequestForm({
         </label>
       )}
       <label>
-        Votre question ou correction demandée
+        Votre question ou correction demandée (20 caractères minimum)
         <textarea name="message" minLength={20} maxLength={2000} required />
       </label>
-      <p className="fine">
-        Décrivez le point à vérifier sans joindre de pièce d’identité. Une
-        demande ne modifie pas le dossier. Pour un soin précis, utilisez son
-        lien « Demander une correction » dans le carnet.
+      <p className="muted">
+        Expliquez simplement ce qui semble faux, sans joindre de pièce
+        d’identité.
       </p>
       <p className="notice">
         Ce formulaire n’est pas un service d’urgence. Pour une question médicale
@@ -64,7 +60,7 @@ export function CorrectionRequestForm({
       )}
       {state.success && (
         <p role="status" className="notice">
-          Demande enregistrée. Elle sera visible au professionnel autorisé.
+          Demande envoyée. Le professionnel la verra et vous répondra ici.
         </p>
       )}
       <button className="button primary" disabled={pending || state.success}>

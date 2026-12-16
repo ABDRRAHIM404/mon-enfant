@@ -89,10 +89,9 @@ export default async function ParentAddChild({
                 )}
                 {(item.status === "draft" || item.status === "with_doctor") && (
                   <>
-                    <p className="fine">
-                      En affichant le QR, vous autorisez le médecin à consulter
-                      ces informations et à traiter votre demande d’accès au
-                      carnet. Un nouveau code remplace le précédent.
+                    <p className="muted">
+                      Cochez l’autorisation, puis montrez le QR au médecin. Un
+                      nouveau code remplace le précédent.
                     </p>
                     <ChildDraftQr draftId={item.id} />
                   </>

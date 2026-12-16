@@ -33,22 +33,16 @@ export default async function Notifications({
   const view = data as ParentUpdates;
   return (
     <ParentWorkflow active="notifications" unread={view.unread_total}>
-      <Link href="/parent">← Mon espace parent</Link>
       <DashboardHeading
         title="Mes notifications"
         description="Les dernières informations sur vos carnets et vos demandes."
         section="access"
       />
-      <section className="parent-context-note">
-        <p>
-          {view.unread_total} non consultées · {view.total} événements.
-        </p>
-        <p className="fine">
-          Actualités des carnets auxquels vous avez accès et statut de vos
-          demandes. Les notifications ne constituent pas des conseils médicaux
-          ni un envoi automatique de rappels par e-mail.
-        </p>
-      </section>
+      <p className="muted">
+        {view.unread_total
+          ? `${view.unread_total} nouvelle${view.unread_total > 1 ? "s" : ""} information${view.unread_total > 1 ? "s" : ""} à lire.`
+          : "Tout est à jour."}
+      </p>
       {view.unread_total > 0 && <MarkUpdatesRead through={view.generated_at} />}
       <div className="record-list">
         {view.items.map((event) => (
@@ -91,7 +85,12 @@ export default async function Notifications({
           </article>
         ))}
       </div>
-      {!view.items.length && <p>Aucune notification pour le moment.</p>}
+      {!view.items.length && (
+        <section className="workspace-surface parent-empty-state">
+          <h2>Aucune notification</h2>
+          <p>Les nouvelles informations du carnet apparaîtront ici.</p>
+        </section>
+      )}
       <nav className="actions" aria-label="Pages des notifications">
         {page > 1 && (
           <Link className="button secondary" href={`?page=${page - 1}`}>

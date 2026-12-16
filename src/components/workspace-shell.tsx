@@ -23,6 +23,7 @@ import {
 import { SidebarToggle } from "./sidebar-toggle";
 import { Brand } from "./brand";
 import { signOut } from "@/app/auth/actions";
+import { ParentNavLinks } from "./parents/parent-nav";
 
 type Area = "parent" | "provisional" | "clinician";
 const icons = {
@@ -62,43 +63,7 @@ export function WorkspaceShell({
   const parent = area === "parent",
     provisional = area === "provisional";
   const items: Item[] = parent
-    ? [
-        { key: "home", label: "Tableau de bord", href: "/parent" },
-        {
-          key: "children",
-          label: "Mes enfants",
-          href: "/parent?view=children",
-        },
-        {
-          key: "vaccinations",
-          label: "Vaccinations",
-          href: "/parent?view=vaccinations",
-        },
-        { key: "growth", label: "Croissance", href: "/parent?view=growth" },
-        {
-          key: "appointments",
-          label: "Rendez-vous",
-          href: "/parent?view=appointments",
-        },
-        {
-          key: "access",
-          label: "Partage & accès",
-          href: "/parent?view=access",
-        },
-        { key: "guide", label: "Guide et aide", href: "/parent/guide" },
-        { key: "settings", label: "Paramètres", href: "/parent/settings" },
-        { key: "requests", label: "Mes demandes", href: "/parent/requests" },
-        {
-          key: "notifications",
-          label: "Notifications",
-          href: "/parent/notifications",
-        },
-        {
-          key: "invitation",
-          label: "Relier un carnet",
-          href: "/parent/invitation",
-        },
-      ]
+    ? []
     : provisional
       ? [
           { key: "home", label: "Tableau de bord", href: "/provisional" },
@@ -189,16 +154,18 @@ export function WorkspaceShell({
     );
   }
   return (
-    <div className="workspace-site">
+    <div className={parent ? "workspace-site parent-workspace" : "workspace-site"}>
       <header className="workspace-topbar">
         <Brand />
         <SidebarToggle controls="workspace-navigation-rail" />
+        {!parent && (
         <nav className="workspace-discovery" aria-label="Découvrir Mon Enfant">
           <Link href="/">Accueil</Link>
           <Link href="/#fonctionnalites">Fonctionnalités</Link>
           <Link href="/#securite">Sécurité</Link>
           <Link href="/#aide">Aide</Link>
         </nav>
+        )}
         <nav
           className="workspace-account"
           aria-label={parent ? "Compte parent" : "Compte soignant"}
@@ -216,7 +183,9 @@ export function WorkspaceShell({
             <Bell size={19} aria-hidden="true" />
             <span className="sr-only">
               {parent
-                ? "Notifications"
+                ? unread
+                  ? `Notifications, ${unread} non lue${unread > 1 ? "s" : ""}`
+                  : "Notifications"
                 : provisional
                   ? "Rendez-vous"
                   : "Suivis"}
@@ -249,27 +218,37 @@ export function WorkspaceShell({
               : "Toutes les rubriques soignant"
           }
         >
-          {items.map(navigationItem)}
-          {!parent && !provisional && (
-            <Link href="/share">
-              Lire un partage parent
-              <NavigationFeedback />
-            </Link>
-          )}
-          <form action={signOut}>
+          {parent ? (
+            <ParentNavLinks unread={unread} />
+          ) : (
+            <>
+              {items.map(navigationItem)}
+              {!provisional && (
+                <Link href="/share">
+                  Lire un partage parent
+                  <NavigationFeedback />
+                </Link>
+              )}
+              <form action={signOut}>
             <button
               className="text-link workspace-signout"
               title="Se déconnecter"
             >
               <LogOut size={17} aria-hidden="true" />
               <span className="rail-label">Se déconnecter</span>
-            </button>
-          </form>
+              </button>
+              </form>
+            </>
+          )}
         </nav>
       </WorkspaceMobileMenu>
       <aside id="workspace-navigation-rail" className="workspace-sidebar">
         <nav aria-label={parent ? "Navigation parent" : "Espace soignant"}>
-          {items.map(navigationItem)}
+          {parent ? (
+            <ParentNavLinks unread={unread} />
+          ) : (
+            <>
+              {items.map(navigationItem)}
           {!parent && !provisional && (
             <Link href="/share" title="Lire un partage parent">
               <ShieldCheck size={17} aria-hidden="true" />
@@ -283,8 +262,10 @@ export function WorkspaceShell({
             >
               <LogOut size={17} aria-hidden="true" />
               <span className="rail-label">Se déconnecter</span>
-            </button>
-          </form>
+              </button>
+              </form>
+            </>
+          )}
         </nav>
       </aside>
       <main className="workspace-content">

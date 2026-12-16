@@ -10,6 +10,9 @@ import { uuidPattern } from "@/lib/registry/types";
 import { readClinicalAttributions } from "@/lib/clinical/read-attribution";
 import { clinicianName } from "@/lib/clinical/attribution";
 import { formatDateTimeFr } from "@/lib/dates";
+import { QrCode } from "@/components/qr/code";
+import { clinicianLookupUrl } from "@/lib/qr/symbol";
+import { GuardianRevokeForm } from "@/components/parents/guardian-forms";
 
 export const dynamic = "force-dynamic";
 type History = {
@@ -113,26 +116,28 @@ export default async function Privacy({
       childSection="privacy"
       child={child}
     >
-      <Link href={`/parent/children/${id}`}>← Carnet de mon enfant</Link>
       <DashboardHeading
-        title="Partage et accès"
-        description="Gardez le contrôle des partages et retrouvez l’activité de consultation du carnet."
+        title="Partage"
+        description="Montrez le carnet au médecin, contrôlez les partages temporaires et votre propre accès."
         section="access"
       />
-      <section className="parent-context-note">
+      <section className="panel">
+        <h2>Présenter le carnet à un professionnel</h2>
         <p>
-          Activité de consultation et demandes enregistrées depuis le début de
-          votre accès actuel : {formatDateTimeFr(view.since)}.
+          Le professionnel se connecte, puis scanne ce QR. Il identifie le
+          carnet sans donner accès aux soins.
         </p>
-        <p className="fine">
-          Les coordonnées et l’identité des autres responsables ne sont pas
-          affichées. Cet historique de consultation ne remplace pas l’historique
-          clinique conservé avec chaque soin.
-        </p>
+        <QrCode
+          value={clinicianLookupUrl(
+            process.env.NEXT_PUBLIC_SITE_URL ?? "https://mon-enfant.vercel.app",
+            child.universal_id,
+          )}
+          label="Identification du dossier — accès professionnel vérifié à l’ouverture"
+        />
       </section>
       <section className="panel">
         <h2>Historique des accès</h2>
-        <p className="fine">{view.total} événements · 50 par page.</p>
+        
         <div className="record-list">
           {view.items.map((event) => (
             <article key={event.id}>
@@ -149,7 +154,7 @@ export default async function Privacy({
             </article>
           ))}
         </div>
-        {!view.items.length && <p>Aucun événement affiché.</p>}
+        {!view.items.length && <p>Aucune consultation du carnet pour le moment.</p>}
       </section>
       <nav className="actions" aria-label="Pages de l’historique">
         {page > 1 && (
@@ -169,13 +174,27 @@ export default async function Privacy({
         defaultScope="care_visit"
         attributions={attributions}
       />
-      <p>
-        Pour signaler une activité qui vous surprend,{" "}
-        <Link href={`/parent/children/${id}/requests`}>
-          contactez le professionnel par une demande
-        </Link>
-        . Vous pouvez retirer votre accès depuis le carnet.
-      </p>
+      <section className="panel">
+        <h2>Mon accès à ce carnet</h2>
+        <p>Autorisé jusqu’au {formatDateTimeFr(child.expires_at)}.</p>
+        <p>
+          Vous pouvez retirer votre propre accès. Les soins enregistrés et les
+          accès des autres responsables ne changent pas.
+        </p>
+        <GuardianRevokeForm
+          id={child.link_id}
+          childId={id}
+          kind="link"
+          returnToParent
+        />
+        <p>
+          Une activité vous surprend ?{" "}
+          <Link href={`/parent/children/${id}/requests`}>
+            Contactez le professionnel par une demande
+          </Link>
+          .
+        </p>
+      </section>
     </ParentWorkflow>
   );
 }

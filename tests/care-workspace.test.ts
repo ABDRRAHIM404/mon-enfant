@@ -8,6 +8,7 @@ import {
 } from "../src/components/clinician/care-workspace";
 import ChildLayout from "../src/app/(soignant)/(verified)/patients/[id]/layout";
 import { ParentWorkflow } from "../src/components/parents/workflow";
+import { ParentNavLinks } from "../src/components/parents/parent-nav";
 import type { ChildProfile } from "../src/lib/registry/types";
 vi.mock("server-only", () => ({}));
 const { rpc, guard } = vi.hoisted(() => ({ rpc: vi.fn(), guard: vi.fn() }));
@@ -126,19 +127,22 @@ describe("child workflows and visible capability boundaries", () => {
     ).rejects.toThrow("NOT_FOUND");
   });
   it("keeps parent requests, notifications and invitation reachable inside the same workspace", () => {
-    const html = renderToStaticMarkup(
-      ParentWorkflow({
-        active: "requests",
-        childId: child.id,
-        childSection: "requests",
-        children: createElement("h1", null, "Demandes et réponses"),
-      }),
-    );
+    // Shell/nav live in parent/layout.tsx now; workflow is child context.
+    const html =
+      renderToStaticMarkup(ParentNavLinks({ unread: 2 })) +
+      renderToStaticMarkup(
+        ParentWorkflow({
+          active: "requests",
+          childId: child.id,
+          childSection: "requests",
+          children: createElement("h1", null, "Demandes et réponses"),
+        }),
+      );
     expect(html).toContain('href="/parent/notifications"');
     expect(html).toContain('href="/parent/requests"');
     expect(html).toContain('href="/parent/invitation"');
     expect(html).toContain(`/parent/children/${child.id}/privacy`);
-    expect((html.match(/<main[ >]/g) ?? []).length).toBe(1);
+    expect((html.match(/<main[ >]/g) ?? []).length).toBe(0); // layout owns <main>
     expect(html).not.toContain(`/patients/${child.id}/records/new`);
   });
 });

@@ -2,7 +2,6 @@ import { clinicianMainNavigation } from "@/components/clinician/main-navigation"
 import Link from "next/link";
 import { Brand } from "@/components/brand";
 import {
-  CalendarDays,
   ChartNoAxesCombined,
   Home,
   Settings,
@@ -121,12 +120,11 @@ export function DashboardLoading({
       ? (
           [
             ["Tableau de bord", "/parent", Home],
-            ["Mes enfants", "/parent?view=children", UsersRound],
-            ["Vaccinations", "/parent?view=vaccinations", Syringe],
-            ["Croissance", "/parent?view=growth", ChartNoAxesCombined],
-            ["Rendez-vous", "/parent?view=appointments", CalendarDays],
-            ["Partage & accès", "/parent?view=access", ShieldCheck],
-            ["Paramètres", "/parent/settings", Settings],
+            ["Mes enfants", "/parent/children", UsersRound],
+            ["Notifications", "/parent/notifications", ShieldCheck],
+            ["Mes demandes", "/parent/requests", Syringe],
+            ["Guide et aide", "/parent/guide", ChartNoAxesCombined],
+            ["Mon compte", "/parent/account", Settings],
           ] as const
         ).map(([label, href, icon]) => ({ label, href, icon }))
       : clinicianMainNavigation(area === "provisional");

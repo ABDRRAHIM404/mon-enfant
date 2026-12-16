@@ -16,6 +16,9 @@ vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NOT_FOUND");
   },
+  redirect: (url: string) => {
+    throw new Error(`REDIRECT:${url}`);
+  },
   usePathname: () => "/parent",
 }));
 
@@ -69,6 +72,7 @@ describe("parent home booklet selection", () => {
       },
       error: null,
     });
+    rpc.mockResolvedValueOnce({ data: { items: [], total: 0 }, error: null });
     const html = renderToStaticMarkup(
       await ParentWorkspace({
         searchParams: Promise.resolve({ child: secondId }),
@@ -77,12 +81,13 @@ describe("parent home booklet selection", () => {
     expect(rpc.mock.calls).toEqual([
       ["parent_home_summary"],
       ["parent_child_booklet", { p_child_id: secondId, p_page: 1 }],
+      ["parent_vaccine_items", { p_child_id: secondId, p_page: 1 }],
     ]);
     expect(html).toContain('id="selected-child-heading">Second Fictif');
     expect(html).toContain(`/parent/children/${secondId}`);
     expect(html).toContain("Mesures de croissance");
     expect(html).toContain("Date inconnue");
-    expect(html).toContain("Prochain rendez-vous de la famille");
+    expect(html).toContain("Prochain rendez-vous");
     expect(html).toContain("Premier Fictif · ");
     expect(html).toContain(`/parent/children/${firstId}/appointments`);
   });
@@ -94,6 +99,18 @@ describe("parent home booklet selection", () => {
       }),
     ).rejects.toThrow("NOT_FOUND");
     expect(rpc.mock.calls).toEqual([["parent_home_summary"]]);
+  });
+
+  it("redirects legacy ?view= surfaces to canonical child tabs", async () => {
+    await expect(
+      ParentWorkspace({
+        searchParams: Promise.resolve({ view: "growth", child: secondId }),
+      }),
+    ).rejects.toThrow(`REDIRECT:/parent/children/${secondId}/growth`);
+    await expect(
+      ParentWorkspace({ searchParams: Promise.resolve({ view: "children" }) }),
+    ).rejects.toThrow("REDIRECT:/parent/children");
+    expect(rpc).not.toHaveBeenCalled();
   });
 
   it("checks authorization again when opening the selected child's history", async () => {

@@ -23,11 +23,11 @@ export function AddChildDraftForm({
       <input type="hidden" name="operationId" value={operationId} />
       <label>
         Prénom
-        <input name="givenName" maxLength={100} required />
+        <input name="givenName" maxLength={100} required autoComplete="given-name" />
       </label>
       <label>
         Nom
-        <input name="familyName" maxLength={100} required />
+        <input name="familyName" maxLength={100} required autoComplete="family-name" />
       </label>
       <label>
         Date de naissance
@@ -52,6 +52,7 @@ export function AddChildDraftForm({
 }
 
 export function ChildDraftQr({ draftId }: { draftId: string }) {
+  const [consent, setConsent] = useState(false);
   const [code, setCode] = useState<{ url: string; expiresAt: string }>();
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -72,7 +73,7 @@ export function ChildDraftQr({ draftId }: { draftId: string }) {
             label="QR de la fiche à montrer au médecin"
           />
           <p className="fine">
-            Ce QR est utilisable une fois, pendant cinq minutes.
+            Ce QR sert une seule fois, pendant cinq minutes.
           </p>
           <label>
             Lien temporaire
@@ -84,10 +85,20 @@ export function ChildDraftQr({ draftId }: { draftId: string }) {
           </label>
         </div>
       ) : (
-        <button
-          className="button secondary"
-          type="button"
-          disabled={pending}
+        <>
+          <label className="parent-consent">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(event) => setConsent(event.target.checked)}
+            />{" "}
+            J’autorise le médecin à consulter cette fiche et à traiter ma
+            demande d’accès au carnet de mon enfant.
+          </label>
+          <button
+            className="button secondary"
+            type="button"
+            disabled={pending || !consent}
           onClick={() => {
             setError("");
             startTransition(async () => {
@@ -102,8 +113,9 @@ export function ChildDraftQr({ draftId }: { draftId: string }) {
             });
           }}
         >
-          {pending ? "Préparation…" : "Afficher le QR pour le médecin"}
-        </button>
+            {pending ? "Préparation…" : "Afficher le QR pour le médecin"}
+          </button>
+        </>
       )}
       {error && (
         <p role="alert" className="form-error">

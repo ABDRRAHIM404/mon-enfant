@@ -81,10 +81,10 @@ test("mobile parent shortcuts retain guarded destinations", async ({
   ).toHaveAttribute("aria-current", "page");
   await expect(
     nav.getByRole("link", { name: "Rendez-vous", exact: true }),
-  ).toHaveAttribute("href", "/parent?view=appointments");
+  ).toHaveAttribute("href", "/parent/children");
   await expect(
     nav.getByRole("link", { name: "Vaccinations", exact: true }),
-  ).toHaveAttribute("href", "/parent?view=vaccinations");
+  ).toHaveAttribute("href", "/parent/children");
   await nav.getByRole("link", { name: "Enfants", exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(

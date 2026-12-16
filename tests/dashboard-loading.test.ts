@@ -30,8 +30,8 @@ describe("dashboard loading and public cache boundaries", () => {
   it("keeps loading navigation usable without rendering identity data", () => {
     const html = renderToStaticMarkup(DashboardLoading({ area: "parent" }));
     expect(html).toContain('id="main-content"');
-    expect(html).toContain("/parent?view=growth");
-    expect(html).toContain("/parent?view=vaccinations");
+    expect(html).toContain("/parent/children");
+    expect(html).toContain("/parent/account");
     expect(html).not.toContain("view=documents");
     expect(html).not.toContain("@");
     expect(html).not.toContain("aria-disabled");

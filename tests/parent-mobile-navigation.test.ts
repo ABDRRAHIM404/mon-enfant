@@ -1,10 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ParentMobileNav } from "../src/components/parent-mobile-nav";
-const route = vi.hoisted(() => ({ path: "/", query: "" }));
+const route = vi.hoisted(() => ({ path: "/" }));
 vi.mock("next/navigation", () => ({
   usePathname: () => route.path,
-  useSearchParams: () => new URLSearchParams(route.query),
 }));
 describe("parent mobile navigation context", () => {
   it("does not advertise private parent destinations on public or clinician/admin routes", () => {
@@ -19,33 +18,42 @@ describe("parent mobile navigation context", () => {
       expect(renderToStaticMarkup(ParentMobileNav())).toBe("");
     }
   });
-  it("retains parent home and child navigation with the current destination selected", () => {
+  it("uses canonical child tabs and selects the current destination", () => {
     route.path = "/parent/children/example-child";
-    route.query = "";
     const html = renderToStaticMarkup(ParentMobileNav());
     expect(html).toContain('aria-label="Accès rapides parent"');
     expect(html).toContain('href="/parent"');
-    const current = html.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
-    expect(current[0]).toContain('href="/parent?view=children"');
-    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
-  });
-  it("offers vaccinations instead of the removed documents tab", () => {
-    route.path = "/parent";
-    route.query = "view=vaccinations";
-    const html = renderToStaticMarkup(ParentMobileNav());
-    expect(html).toContain('href="/parent?view=vaccinations"');
-    expect(html).toContain("Vaccinations");
+    expect(html).toContain('href="/parent/children"');
+    expect(html).toContain(
+      'href="/parent/children/example-child/appointments"',
+    );
+    expect(html).toContain(
+      'href="/parent/children/example-child/vaccinations"',
+    );
+    expect(html).not.toContain("view=");
     expect(html).not.toContain("Documents");
     const current = html.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
-    expect(current[0]).toContain('href="/parent?view=vaccinations"');
-    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(current).toHaveLength(1);
+    expect(current[0]).toContain('href="/parent/children"');
   });
-  it("selects the appointments view from its query parameter", () => {
+  it("selects vaccinations and appointments on their canonical tabs", () => {
+    route.path = "/parent/children/example-child/vaccinations";
+    let html = renderToStaticMarkup(ParentMobileNav());
+    let current = html.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+    expect(current).toHaveLength(1);
+    expect(current[0]).toContain("/vaccinations");
+    route.path = "/parent/children/example-child/appointments";
+    html = renderToStaticMarkup(ParentMobileNav());
+    current = html.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
+    expect(current).toHaveLength(1);
+    expect(current[0]).toContain("/appointments");
+  });
+  it("falls back to the children list without a child context", () => {
     route.path = "/parent";
-    route.query = "view=appointments";
     const html = renderToStaticMarkup(ParentMobileNav());
+    expect(html).not.toContain("/parent/children//");
     const current = html.match(/<a[^>]*aria-current="page"[^>]*>/g) ?? [];
-    expect(current[0]).toContain('href="/parent?view=appointments"');
-    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(current).toHaveLength(1);
+    expect(current[0]).toContain('href="/parent"');
   });
 });

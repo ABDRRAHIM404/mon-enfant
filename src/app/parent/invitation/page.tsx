@@ -14,9 +14,8 @@ export default function Invitation() {
       <section className="panel">
         <h2>Votre invitation personnelle</h2>
         <p>
-          Votre invitation permet de demander le lien avec un carnet existant.
-          Aucun dossier n’est accessible avant la vérification du responsable
-          par le professionnel.
+          Collez l’invitation remise par le soignant. Le carnet s’ouvrira
+          après vérification de votre identité par le professionnel.
         </p>
         <GuardianClaimForm operationId={randomUUID()} />
       </section>

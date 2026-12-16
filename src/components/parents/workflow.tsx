@@ -1,19 +1,40 @@
 import { patientName, birthLabel } from "@/lib/registry/types";
 import type { ParentChild } from "@/lib/parents/types";
+import { childAgeLabel, sexLabel } from "@/lib/parents/overview";
+import { todayCasablanca } from "@/lib/appointments/calendar";
 import Link from "next/link";
-import { WorkspaceShell } from "@/components/workspace-shell";
 import { NavigationFeedback } from "@/components/workspace-navigation";
+
 export type ParentChildSection =
-  "booklet" | "vaccinations" | "appointments" | "requests" | "privacy";
+  | "overview"
+  | "consultations"
+  | "vaccinations"
+  | "growth"
+  | "appointments"
+  | "privacy"
+  | "summary"
+  | "requests"
+  // Legacy names kept so older callers keep compiling; mapped below.
+  | "booklet";
+
+const canonical = (section?: ParentChildSection) =>
+  section === "booklet" || !section ? "overview" : section;
+
 export function ParentChildNavigation({
   childId,
-  active = "booklet",
+  active = "overview",
 }: {
   childId: string;
   active?: ParentChildSection;
 }) {
+  const current = canonical(active);
   const items = [
-    { key: "booklet", label: "Carnet", href: `/parent/children/${childId}` },
+    { key: "overview", label: "Vue d’ensemble", href: `/parent/children/${childId}` },
+    {
+      key: "consultations",
+      label: "Consultations",
+      href: `/parent/children/${childId}/consultations`,
+    },
     {
       key: "vaccinations",
       label: "Vaccinations",
@@ -22,7 +43,7 @@ export function ParentChildNavigation({
     {
       key: "growth",
       label: "Croissance",
-      href: `/parent?view=growth&child=${childId}`,
+      href: `/parent/children/${childId}/growth`,
     },
     {
       key: "appointments",
@@ -30,14 +51,14 @@ export function ParentChildNavigation({
       href: `/parent/children/${childId}/appointments`,
     },
     {
-      key: "requests",
-      label: "Demandes et réponses",
-      href: `/parent/children/${childId}/requests`,
+      key: "privacy",
+      label: "Partage",
+      href: `/parent/children/${childId}/privacy`,
     },
     {
-      key: "privacy",
-      label: "Partage et accès",
-      href: `/parent/children/${childId}/privacy`,
+      key: "summary",
+      label: "Résumé",
+      href: `/parent/children/${childId}/summary`,
     },
   ];
   return (
@@ -49,7 +70,7 @@ export function ParentChildNavigation({
         <Link
           key={item.key}
           href={item.href}
-          aria-current={active === item.key ? "page" : undefined}
+          aria-current={current === item.key ? "page" : undefined}
         >
           {item.label}
           <NavigationFeedback />
@@ -58,12 +79,48 @@ export function ParentChildNavigation({
     </nav>
   );
 }
+
+export function ParentChildHeader({
+  child,
+  childId,
+  active,
+}: {
+  child?: ParentChild;
+  childId: string;
+  active?: ParentChildSection;
+}) {
+  const age = child ? childAgeLabel(child, todayCasablanca()) : null;
+  const sex = child ? sexLabel(child.sex) : null;
+  return (
+    <>
+      <nav className="care-breadcrumb no-print" aria-label="Fil d’Ariane">
+        <Link href="/parent/children">← Mes enfants</Link>
+      </nav>
+      {child && (
+        <div className="care-child-context parent-child-identity">
+          <span className="care-child-symbol" aria-hidden="true">
+            {patientName(child).slice(0, 1)}
+          </span>
+          <div>
+            <strong>{patientName(child)}</strong>
+            <span>
+              {[sex, age, `Né(e) le ${birthLabel(child)}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          </div>
+        </div>
+      )}
+      <ParentChildNavigation childId={childId} active={active} />
+    </>
+  );
+}
+
+/** Child-context wrapper only — the shell itself lives in parent/layout.tsx. */
 export function ParentWorkflow({
-  active = "children",
   childId,
   child,
   childSection,
-  unread,
   children,
 }: {
   active?: string;
@@ -74,32 +131,15 @@ export function ParentWorkflow({
   children: React.ReactNode;
 }) {
   return (
-    <WorkspaceShell area="parent" active={active} unread={unread}>
-      <div className="parent-workflow">
-        {childId && (
-          <>
-            <nav className="care-breadcrumb no-print" aria-label="Fil d’Ariane">
-              <Link href="/parent?view=children">← Mes enfants</Link>
-              <Link href={`/parent/children/${childId}`}>
-                Carnet de mon enfant
-              </Link>
-            </nav>
-            {child && (
-              <div className="care-child-context">
-                <span className="care-child-symbol" aria-hidden="true">
-                  {patientName(child).slice(0, 1)}
-                </span>
-                <div>
-                  <strong>{patientName(child)}</strong>
-                  <span>{birthLabel(child)}</span>
-                </div>
-              </div>
-            )}
-            <ParentChildNavigation childId={childId} active={childSection} />
-          </>
-        )}
-        {children}
-      </div>
-    </WorkspaceShell>
+    <div className="parent-workflow">
+      {childId && (
+        <ParentChildHeader
+          child={child}
+          childId={childId}
+          active={childSection}
+        />
+      )}
+      {children}
+    </div>
   );
 }

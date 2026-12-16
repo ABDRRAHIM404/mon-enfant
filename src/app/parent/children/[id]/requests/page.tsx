@@ -1,6 +1,5 @@
 import { DashboardHeading } from "@/components/dashboard/heading";
 import { ParentWorkflow } from "@/components/parents/workflow";
-import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
@@ -58,10 +57,9 @@ export default async function Requests({
       childSection="requests"
       child={child}
     >
-      <Link href={`/parent/children/${id}`}>← Carnet de mon enfant</Link>
       <DashboardHeading
         title="Demandes et réponses"
-        description="Posez une question ou signalez une information à vérifier. Le professionnel conserve la responsabilité des soins enregistrés."
+        description="Posez une question ou signalez une information à vérifier."
         section="access"
       />
       <section className="panel">
