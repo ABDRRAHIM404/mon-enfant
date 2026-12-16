@@ -24,7 +24,7 @@ export function CorrectionList({
     <div className="record-list">
       {data.items.map((request) => (
         <article key={request.id} className="panel">
-          <h2>{correctionCategories[request.category]}</h2>
+          <h2>{correctionCategories[request.category] ?? "Autre question"}</h2>
           <p>
             {[request.child_given_name, request.child_family_name]
               .filter(Boolean)

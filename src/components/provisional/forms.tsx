@@ -3,7 +3,7 @@ import {
   localAppointmentInput,
   localAppointmentOffset,
 } from "@/lib/appointments/calendar";
-import { useActionState, useState } from "react";
+import { useActionState, useState, useId } from "react";
 import { VaccineSelection } from "@/components/vaccines/selection";
 import type { VaccineChoice } from "@/lib/vaccines/choices";
 import {
@@ -17,8 +17,10 @@ import {
 } from "@/lib/provisional";
 export function ProvisionalChildForm({ operationId }: { operationId: string }) {
   const [state, action, pending] = useActionState(createProvisional, {});
+  const errorId = useId();
   return (
     <form
+      aria-describedby={state.error ? errorId : undefined}
       action={action}
       className="form-grid"
       aria-busy={pending}
@@ -74,7 +76,7 @@ export function ProvisionalChildForm({ operationId }: { operationId: string }) {
         Données entièrement fictives dans cet environnement.
       </label>
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}
@@ -101,8 +103,10 @@ export function ProvisionalEntryForm({
     entry?.kind ?? initialKind ?? "consultation",
   );
   const [state, action, pending] = useActionState(writeProvisional, {});
+  const errorId = useId();
   return (
     <form
+      aria-describedby={state.error ? errorId : undefined}
       action={action}
       className="form-grid"
       aria-busy={pending}
@@ -335,7 +339,7 @@ export function ProvisionalEntryForm({
         officiel, aucun rattrapage ni partage.
       </p>
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}

@@ -4,7 +4,7 @@ test("landing, auth navigation, and explicit unconfigured state", async ({
 }, testInfo) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Le carnet de santé de votre enfant/ }),
+    page.getByRole("heading", { name: /Son carnet de santé, en ligne\./ }),
   ).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath("home.png"),
@@ -13,8 +13,11 @@ test("landing, auth navigation, and explicit unconfigured state", async ({
   await expect(
     page.getByRole("link", { name: "Espace soignant", exact: true }).first(),
   ).toHaveAttribute("href", "/login?audience=clinician");
-  await page.getByRole("link", { name: /Accéder à mon espace/ }).click();
-  await expect(page.getByText("ESPACE PARENT", { exact: true })).toBeVisible();
+  await page
+    .getByRole("link", { name: "Espace parent", exact: true })
+    .first()
+    .click();
+  await expect(page.locator(".eyebrow")).toHaveText("Espace parent");
   await expect(
     page.getByRole("heading", { name: "Se connecter" }),
   ).toBeVisible();
@@ -36,10 +39,16 @@ test("landing, auth navigation, and explicit unconfigured state", async ({
   ).toBe(true);
 });
 test("protected routes fail closed without Supabase", async ({ page }) => {
+  // 30+ guarded routes compile on demand in the dev server.
+  test.setTimeout(420000);
   for (const path of [
     "/provisional",
     "/provisional/00000000-0000-4000-8000-000000000000",
+    "/parent",
     "/parent/account",
+    "/parent/children/00000000-0000-4000-8000-000000000000/consultations",
+    "/parent/children/00000000-0000-4000-8000-000000000000/growth",
+    "/parent/children/00000000-0000-4000-8000-000000000000/summary",
     "/appointments",
     "/follow-up",
     "/patients/00000000-0000-4000-8000-000000000000/appointments",
@@ -72,8 +81,8 @@ test("protected routes fail closed without Supabase", async ({ page }) => {
     "/admin/professionals",
     "/admin/evidence/00000000-0000-4000-8000-000000000000",
   ]) {
-    await page.goto(path);
-    await expect(page).toHaveURL(/\/login$/);
+    await page.goto(path, { waitUntil: "commit" });
+    await expect(page).toHaveURL(/\/login$/, { timeout: 30000 });
     await expect(
       page.getByRole("heading", { name: "Se connecter" }),
     ).toBeVisible();
@@ -130,9 +139,7 @@ test("clinician authentication stays separate and discoverable", async ({
   page,
 }) => {
   await page.goto("/login?audience=clinician");
-  await expect(
-    page.getByText("MÉDECIN / INFIRMIER(ÈRE)", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".eyebrow")).toHaveText("Médecin / Infirmier(ère)");
   await page
     .getByRole("link", { name: "Créer un compte soignant", exact: true })
     .click();
@@ -143,5 +150,5 @@ test("clinician authentication stays separate and discoverable", async ({
   await page
     .getByRole("link", { name: "Accéder à l’espace parent", exact: true })
     .click();
-  await expect(page.getByText("ESPACE PARENT", { exact: true })).toBeVisible();
+  await expect(page.locator(".eyebrow")).toHaveText("Espace parent");
 });

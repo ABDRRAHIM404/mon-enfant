@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useState, useId } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { signIn, signUp } from "@/app/auth/actions";
@@ -16,12 +16,14 @@ export function AuthForm({
     mode === "login" ? signIn : signUp,
     {},
   );
+  const errorId = useId();
   const [showPassword, setShowPassword] = useState(false);
   // React resets submitted forms when the action returns a result.
   const [rememberOnRetry, setRememberOnRetry] = useState(false);
   const RevealIcon = showPassword ? EyeOff : Eye;
   return (
     <form
+      aria-describedby={state.error ? errorId : undefined}
       action={action}
       className="auth-form"
       aria-busy={pending}
@@ -57,6 +59,8 @@ export function AuthForm({
         required
         maxLength={254}
         disabled={!configured}
+        aria-invalid={state.error ? true : undefined}
+        aria-describedby={state.error ? errorId : undefined}
       />
       <label htmlFor="password">Mot de passe</label>
       <div className="auth-password-field">
@@ -70,6 +74,8 @@ export function AuthForm({
           required
           placeholder="8 caractères minimum"
           disabled={!configured}
+          aria-invalid={state.error ? true : undefined}
+          aria-describedby={state.error ? errorId : undefined}
         />
         <button
           type="button"
@@ -104,7 +110,7 @@ export function AuthForm({
         </div>
       )}
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}

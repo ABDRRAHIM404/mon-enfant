@@ -1,12 +1,14 @@
 "use client";
-import { useActionState, useState, type ReactNode } from "react";
+import { useActionState, useState, type ReactNode, useId } from "react";
 import { saveParentProfile } from "@/app/parent/actions";
 import { recoverableSave } from "@/lib/recoverable-save";
 const saveProfile = recoverableSave(saveParentProfile);
 export function ParentProfileForm({ name = "" }: { name?: string }) {
   const [state, action, pending] = useActionState(saveProfile, {});
+  const errorId = useId();
   return (
     <form
+      aria-describedby={state.error ? errorId : undefined}
       action={action}
       className="auth-form"
       aria-busy={pending}
@@ -23,7 +25,7 @@ export function ParentProfileForm({ name = "" }: { name?: string }) {
         required
       />
       {state.error ? (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       ) : null}

@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { changeCatalog } from "@/app/vaccines/actions";
 import type { CatalogRule } from "@/lib/vaccines/types";
 export function CatalogForm({
@@ -16,8 +16,13 @@ export function CatalogForm({
   rule?: CatalogRule;
 }) {
   const [state, action, pending] = useActionState(changeCatalog, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form">
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+    >
       <input type="hidden" name="versionId" value={versionId} />
       <input type="hidden" name="revision" value={revision} />
       <input type="hidden" name="operationId" value={operationId} />
@@ -123,7 +128,7 @@ export function CatalogForm({
         </label>
       </fieldset>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       )}

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { QrCode } from "@/components/qr/code";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useId } from "react";
 import {
   createGuardianInvitation,
   claimGuardianInvitation,
@@ -11,8 +11,14 @@ import {
 
 export function GuardianInviteForm({ childId }: { childId: string }) {
   const [state, action, pending] = useActionState(createGuardianInvitation, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="childId" value={childId} />
       <label htmlFor="guardian-email">Adresse e-mail du responsable</label>
       <input
@@ -37,7 +43,7 @@ export function GuardianInviteForm({ childId }: { childId: string }) {
         aucun accès avant la vérification du responsable.
       </p>
       {state.error ? (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       ) : null}
@@ -84,6 +90,7 @@ export function GuardianInviteForm({ childId }: { childId: string }) {
 const pendingInvitation = "mon-enfant-parent-invitation";
 export function GuardianClaimForm({ operationId }: { operationId: string }) {
   const [state, action, pending] = useActionState(claimGuardianInvitation, {});
+  const errorId = useId();
   const tokenInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const candidate = new URLSearchParams(window.location.hash.slice(1)).get(
@@ -139,7 +146,12 @@ export function GuardianClaimForm({ operationId }: { operationId: string }) {
       </div>
     );
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="operationId" value={operationId} />
       <label htmlFor="invitation-code">Code personnel d’invitation</label>
       <input
@@ -178,7 +190,7 @@ export function GuardianClaimForm({ operationId }: { operationId: string }) {
         dossier.
       </p>
       {state.error ? (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       ) : null}
@@ -215,8 +227,14 @@ export function GuardianReviewForm({
   expiresOn: string;
 }) {
   const [state, action, pending] = useActionState(reviewGuardianClaim, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="claimId" value={claimId} />
       <input type="hidden" name="childId" value={childId} />
       <input type="hidden" name="revision" value={revision} />
@@ -278,7 +296,7 @@ export function GuardianReviewForm({
         du carnet
       </label>
       {state.error ? (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       ) : null}
@@ -306,8 +324,14 @@ export function GuardianRevokeForm({
   returnToParent?: boolean;
 }) {
   const [state, action, pending] = useActionState(revokeGuardianAccess, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="childId" value={childId} />
       <input type="hidden" name="kind" value={kind} />
@@ -317,7 +341,7 @@ export function GuardianRevokeForm({
         <textarea name="reason" minLength={10} maxLength={1000} required />
       </label>
       {state.error ? (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       ) : null}

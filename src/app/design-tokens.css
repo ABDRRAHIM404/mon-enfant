@@ -6,7 +6,7 @@
   --seafoam: #bfeadb;
   --apricot: #ffaa88;
   --coral: #ffb8aa;
-  --coral-ink: #c2543f;
+  --coral-ink: #b84a36;
   --porcelain: #f6f8f6;
   --white: #fff;
 
@@ -31,10 +31,8 @@
   --review-surface: #fff2cc;
   --neutral-ink: #46505a;
   --neutral-surface: #edf0f2;
-  --shadow-soft:
-    0 6px 14px rgb(16 45 53 / 14%), 0 2px 4px rgb(16 45 53 / 8%);
-  --shadow-raised:
-    0 9px 19px rgb(16 45 53 / 22%), 0 2px 4px rgb(16 45 53 / 9%);
+  --shadow-soft: 0 6px 14px rgb(16 45 53 / 14%), 0 2px 4px rgb(16 45 53 / 8%);
+  --shadow-raised: 0 9px 19px rgb(16 45 53 / 22%), 0 2px 4px rgb(16 45 53 / 9%);
 
   --radius-control: 8px;
   --radius-card: 12px;

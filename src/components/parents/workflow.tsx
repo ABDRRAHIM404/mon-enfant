@@ -1,8 +1,10 @@
+"use client";
 import { patientName, birthLabel } from "@/lib/registry/types";
 import type { ParentChild } from "@/lib/parents/types";
 import { childAgeLabel, sexLabel } from "@/lib/parents/overview";
 import { todayCasablanca } from "@/lib/appointments/calendar";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { NavigationFeedback } from "@/components/workspace-navigation";
 
 export type ParentChildSection =
@@ -29,7 +31,11 @@ export function ParentChildNavigation({
 }) {
   const current = canonical(active);
   const items = [
-    { key: "overview", label: "Vue d’ensemble", href: `/parent/children/${childId}` },
+    {
+      key: "overview",
+      label: "Vue d’ensemble",
+      href: `/parent/children/${childId}`,
+    },
     {
       key: "consultations",
       label: "Consultations",
@@ -61,8 +67,33 @@ export function ParentChildNavigation({
       href: `/parent/children/${childId}/summary`,
     },
   ];
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = bar.current;
+    if (!nav) return;
+    function align() {
+      const selected = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!nav || !selected || nav.scrollWidth <= nav.clientWidth) return;
+      const { left, right } = selected.getBoundingClientRect();
+      const bounds = nav.getBoundingClientRect();
+      const inset = 6;
+      if (left < bounds.left + inset)
+        nav.scrollLeft += left - bounds.left - inset;
+      if (right > bounds.right - inset)
+        nav.scrollLeft += right - bounds.right + inset;
+    }
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(nav);
+    for (const tab of nav.children) observer.observe(tab);
+    void document.fonts.ready.then(() => {
+      if (nav.isConnected) align();
+    });
+    return () => observer.disconnect();
+  }, [current]);
   return (
     <nav
+      ref={bar}
       className="care-patient-nav parent-child-navigation no-print"
       aria-label="Rubriques du carnet de cet enfant"
     >

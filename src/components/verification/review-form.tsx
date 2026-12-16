@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import {
   reviewApplication,
   setSuspension,
@@ -7,11 +7,17 @@ import {
 } from "@/app/admin/actions";
 export function ApprovalNoticeRetryForm({ requestId }: { requestId: string }) {
   const [state, action, pending] = useActionState(retryApprovalNotice, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="requestId" value={requestId} />
       {state.error ? (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       ) : null}
@@ -29,8 +35,14 @@ export function ApprovalNoticeRetryForm({ requestId }: { requestId: string }) {
 }
 export function ReviewForm({ requestId }: { requestId: string }) {
   const [state, action, pending] = useActionState(reviewApplication, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input name="requestId" value={requestId} type="hidden" />
       <label htmlFor="decision">Décision</label>
       <select id="decision" name="decision" required defaultValue="">
@@ -68,7 +80,7 @@ export function ReviewForm({ requestId }: { requestId: string }) {
         N’incluez pas de copie de pièce d’identité dans le texte.
       </p>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       )}
@@ -91,8 +103,14 @@ export function SuspensionForm({
   suspended: boolean;
 }) {
   const [state, action, pending] = useActionState(setSuspension, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="userId" value={userId} />
       <input
         type="hidden"
@@ -111,7 +129,7 @@ export function SuspensionForm({
         required
       />
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}

@@ -249,8 +249,19 @@ export default async function Calendar({
               role="group"
               aria-label={`Calendrier de ${monthLabel}`}
             >
-              {["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map((day) => (
-                <strong key={day}>{day}</strong>
+              {[
+                ["Lun", "Lundi"],
+                ["Mar", "Mardi"],
+                ["Mer", "Mercredi"],
+                ["Jeu", "Jeudi"],
+                ["Ven", "Vendredi"],
+                ["Sam", "Samedi"],
+                ["Dim", "Dimanche"],
+              ].map(([short, full]) => (
+                <strong key={short}>
+                  <span aria-hidden="true">{short}</span>
+                  <span className="sr-only">{full}</span>
+                </strong>
               ))}
               {calendar.days.map((day) => {
                 const outside = day.slice(0, 7) !== month.slice(0, 7);

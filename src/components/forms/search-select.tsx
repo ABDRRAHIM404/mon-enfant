@@ -115,7 +115,11 @@ export function SearchSelect({
           aria-activedescendant={
             open && filtered[index] ? `${id}-option-${index}` : undefined
           }
-          aria-describedby={help ? `${id}-help` : undefined}
+          aria-describedby={
+            [help ? `${id}-help` : null, invalid ? `${id}-error` : null]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
           aria-required={required}
           aria-invalid={invalid || undefined}
           onInvalid={() => setInvalid(true)}
@@ -170,7 +174,7 @@ export function SearchSelect({
       </div>
       <input type="hidden" name={name} value={selected?.value ?? ""} />
       {invalid && (
-        <p className="form-error" role="alert">
+        <p id={`${id}-error`} className="form-error" role="alert">
           Choisissez une option dans la liste.
         </p>
       )}

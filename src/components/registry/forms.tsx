@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, type ReactNode } from "react";
+import { useActionState, type ReactNode, useId } from "react";
 import { CircleHelp, Mars, Venus } from "lucide-react";
 import { FrenchDateInput } from "@/components/appointments/french-date-input";
 import {
@@ -22,8 +22,10 @@ function ActionForm({
   registration?: "quick" | "full";
 }) {
   const [state, action, pending] = useActionState(registryAction, {});
+  const errorId = useId();
   return (
-    <form aria-describedby={state.error ? "registry-form-error" : undefined}
+    <form
+      aria-describedby={state.error ? errorId : undefined}
       action={action}
       className={registration ? "auth-form registration-form" : "auth-form"}
       onReset={
@@ -74,7 +76,7 @@ function ActionForm({
           )}
       </fieldset>
       {state.error && (
-        <p id="registry-form-error" className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}
@@ -560,8 +562,14 @@ export function RegistrationReviewForm({
   revision: number;
 }) {
   const [state, action, pending] = useActionState(reviewRegistration, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="actorId" value={actorId} />
       <input type="hidden" name="operationId" value={operationId} />
       <input type="hidden" name="revision" value={revision} />
@@ -598,7 +606,7 @@ export function RegistrationReviewForm({
         <textarea name="reason" minLength={10} maxLength={1000} required />
       </label>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       )}
@@ -622,8 +630,14 @@ export function ResumeRegistrationForm({
   locked: boolean;
 }) {
   const [state, action, pending] = useActionState(resumeRegistration, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="operationId" value={operationId} />
       <label>
         Nom complet de la mère
@@ -646,7 +660,7 @@ export function ResumeRegistrationForm({
         />
       </label>
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}

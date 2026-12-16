@@ -47,11 +47,9 @@ export default async function Notifications({
       <div className="record-list">
         {view.items.map((event) => (
           <article className="panel" key={`${event.kind}:${event.id}`}>
-            <h2>{labels[event.kind]}</h2>
+            <h2>{labels[event.kind] ?? "Information du carnet"}</h2>
             {event.unread && <span className="notice">Nouveau</span>}
-            <p>
-              {formatDateTimeFr(event.occurred_at)}
-            </p>
+            <p>{formatDateTimeFr(event.occurred_at)}</p>
             {event.child_id && (
               <p>
                 {[event.given_name, event.family_name]
@@ -60,9 +58,7 @@ export default async function Notifications({
               </p>
             )}
             {event.clinical_kind && (
-              <p>
-                {clinicalLabels[event.clinical_kind as ClinicalKind]}
-              </p>
+              <p>{clinicalLabels[event.clinical_kind as ClinicalKind]}</p>
             )}
             {event.child_id ? (
               <Link

@@ -5,6 +5,7 @@ import "./site-design.css";
 import "./workspaces-2027.css";
 import { Suspense } from "react";
 import { ParentMobileNav } from "@/components/parent-mobile-nav";
+import { SkipLink } from "@/components/skip-link";
 export const metadata: Metadata = {
   metadataBase: new URL("https://mon-enfant.vercel.app"),
   title: "Mon Enfant · Le carnet de votre enfant",
@@ -27,9 +28,7 @@ export default function RootLayout({
   return (
     <html lang="fr" data-theme="light">
       <body>
-        <a className="skip-link" href="#main-content">
-          Aller au contenu principal
-        </a>
+        <SkipLink />
         {children}
         <Suspense fallback={null}>
           <ParentMobileNav />

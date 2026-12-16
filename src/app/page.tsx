@@ -94,16 +94,14 @@ export default function Home() {
           aria-labelledby="main-content"
         >
           <div className="homepage-hero-copy">
-            <p className="homepage-kicker">
-              Carnet de santé numérique · Maroc
-            </p>
+            <p className="homepage-kicker">Carnet de santé numérique · Maroc</p>
             <h1 id="main-content" tabIndex={-1}>
               Son carnet de santé, <span>en ligne.</span>
             </h1>
             <p className="homepage-intro">
               Vaccinations, croissance et rendez-vous de votre enfant, réunis
-              dans un seul carnet — chez chaque médecin, chaque infirmier,
-              sans pages perdues.
+              dans un seul carnet — chez chaque médecin, chaque infirmier, sans
+              pages perdues.
             </p>
             <div className="homepage-actions">
               <Link href="/login" className="button primary">
@@ -188,8 +186,7 @@ export default function Home() {
                   <h3 id="demos-parent">Espace parent</h3>
                   <p>
                     Consultez les vaccinations, la courbe de croissance et les
-                    rendez-vous de votre enfant, sans chercher le carnet
-                    papier.
+                    rendez-vous de votre enfant, sans chercher le carnet papier.
                   </p>
                   <Link href="/login" className="home-demo-entry">
                     Accéder à l’espace parent{" "}
@@ -264,8 +261,8 @@ export default function Home() {
                 </h2>
                 <p>
                   Un parent autorisé ouvre un partage temporaire pour un
-                  professionnel identifié, et le révoque quand il veut.
-                  Personne d’autre ne voit le dossier.
+                  professionnel identifié, et le révoque quand il veut. Personne
+                  d’autre ne voit le dossier.
                 </p>
               </header>
               <ul className="homepage-privacy-list">
@@ -322,8 +319,8 @@ export default function Home() {
               <p>
                 Originaires de Belfaa, dans la province de Chtouka-Aït Baha,
                 nous réunissons le développement et le soin autour d’une même
-                idée : aider les familles à retrouver les informations utiles
-                au suivi de leur enfant.
+                idée : aider les familles à retrouver les informations utiles au
+                suivi de leur enfant.
               </p>
             </header>
             <div className="homepage-founder-bios">
@@ -404,7 +401,6 @@ export default function Home() {
                 <a
                   key={name}
                   href={whatsapp}
-                  aria-label={`Écrire à ${name} sur WhatsApp au ${phone}`}
                 >
                   <MessageCircle aria-hidden="true" />
                   <span>

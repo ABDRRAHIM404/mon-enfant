@@ -97,6 +97,11 @@ p {
   min-height: 36px;
   padding: 8px 12px;
 }
+@media (pointer: coarse) {
+  .button.small {
+    min-height: 44px;
+  }
+}
 .button:disabled {
   opacity: 0.6;
 }

@@ -1,5 +1,11 @@
 "use client";
-import { useEffect, useState, useTransition, type FormEvent } from "react";
+import {
+  useEffect,
+  useState,
+  useTransition,
+  type FormEvent,
+  useId,
+} from "react";
 import { useRouter } from "next/navigation";
 import { QrCode } from "@/components/qr/code";
 import { issueParentShare, revokeParentShare } from "@/app/share/actions";
@@ -26,6 +32,7 @@ export function ParentSharePanel({
   attributions?: ClinicalAttributions;
 }) {
   const router = useRouter();
+  const errorId = useId();
   const [issued, setIssued] = useState<
       (ShareReceipt & { url?: string; offset: number }) | null
     >(null),
@@ -119,7 +126,7 @@ export function ParentSharePanel({
         ajouter les soins de la visite au dossier.
       </p>
       {error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {error}
         </p>
       )}
@@ -178,7 +185,12 @@ export function ParentSharePanel({
           </button>
         </div>
       ) : (
-        <form onSubmit={issue} className="auth-form" aria-busy={pending}>
+        <form
+          aria-describedby={error ? errorId : undefined}
+          onSubmit={issue}
+          className="auth-form"
+          aria-busy={pending}
+        >
           <input type="hidden" name="childId" value={childId} />
           <label htmlFor="share-scope">Informations à partager</label>
           <select

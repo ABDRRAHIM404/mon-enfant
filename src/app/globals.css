@@ -791,6 +791,31 @@ th {
   max-height: 280px;
   margin: 16px 0;
 }
+.growth-chart-legend {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.growth-chart-table summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 650;
+}
+.growth-chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.growth-chart-table th,
+.growth-chart-table td {
+  text-align: start;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
 .clinical-entry h3 {
   font-size: 20px;
 }

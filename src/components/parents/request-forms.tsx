@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import {
   requestParentCorrection,
   respondParentCorrection,
@@ -17,8 +17,14 @@ export function CorrectionRequestForm({
   entryId?: string;
 }) {
   const [state, action, pending] = useActionState(requestParentCorrection, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="operationId" value={operationId} />
       <input type="hidden" name="childId" value={childId} />
       <input type="hidden" name="entryId" value={entryId ?? ""} />
@@ -54,7 +60,7 @@ export function CorrectionRequestForm({
         urgente, contactez directement un service de soins approprié.
       </p>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       )}
@@ -83,8 +89,14 @@ export function CorrectionResponseForm({
   corrections?: CorrectionRequest["correction_options"];
 }) {
   const [state, action, pending] = useActionState(respondParentCorrection, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form" aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+      aria-busy={pending}
+    >
       <input type="hidden" name="operationId" value={operationId} />
       <input type="hidden" name="requestId" value={requestId} />
       <input type="hidden" name="childId" value={childId} />
@@ -114,8 +126,7 @@ export function CorrectionResponseForm({
               <option value="">Aucun amendement sélectionné</option>
               {corrections.map((entry) => (
                 <option key={entry.id} value={entry.id}>
-                  Entrée du {formatDateTimeFr(entry.recorded_at)} ·{" "}
-                  ·{" "}
+                  Entrée du {formatDateTimeFr(entry.recorded_at)} · ·{" "}
                   {entry.entry_state === "withdrawn"
                     ? "entrée retirée"
                     : "entrée corrigée"}
@@ -135,7 +146,7 @@ export function CorrectionResponseForm({
         <textarea name="message" minLength={10} maxLength={2000} required />
       </label>
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       )}

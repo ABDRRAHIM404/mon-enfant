@@ -69,25 +69,30 @@ test("small-screen menu exposes both account journeys", async ({ page }) => {
   );
 });
 
-test("mobile parent shortcuts retain guarded destinations", async ({
+test("mobile parent journeys stay guarded without a session", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 430, height: 940 });
   await page.goto("/");
-  const nav = page.getByRole("navigation", { name: "Accès rapides parent" });
-  await expect(nav).toBeVisible();
+  // The public homepage carries no parent bottom nav; the signed-in
+  // parent shell does. Entry is through the mobile menu.
   await expect(
-    nav.getByRole("link", { name: "Accueil", exact: true }),
-  ).toHaveAttribute("aria-current", "page");
-  await expect(
-    nav.getByRole("link", { name: "Rendez-vous", exact: true }),
-  ).toHaveAttribute("href", "/parent/children");
-  await expect(
-    nav.getByRole("link", { name: "Vaccinations", exact: true }),
-  ).toHaveAttribute("href", "/parent/children");
-  await nav.getByRole("link", { name: "Enfants", exact: true }).click();
+    page.getByRole("navigation", { name: "Accès rapides parent" }),
+  ).toHaveCount(0);
+  await page.getByLabel("Ouvrir le menu", { exact: true }).click();
+  const menu = page.getByRole("navigation", { name: "Menu mobile" });
+  await menu.getByRole("link", { name: "Espace parent", exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(
     page.getByRole("heading", { name: "Se connecter" }),
   ).toBeVisible();
+  for (const path of [
+    "/parent",
+    "/parent/children",
+    "/parent/children/00000000-0000-4000-8000-000000000000/vaccinations",
+    "/parent/children/00000000-0000-4000-8000-000000000000/appointments",
+  ]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/login$/);
+  }
 });

@@ -133,7 +133,7 @@
   color: var(--secondary);
   font-weight: 650;
   padding: 8px 14px;
-  min-height: 40px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -197,7 +197,7 @@
   color: var(--secondary);
   font-weight: 650;
   padding: 7px 13px;
-  min-height: 38px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -256,6 +256,46 @@
 }
 
 @media (max-width: 760px) {
+  /* One mobile shell through the whole band: no fixed sidebar without a
+     content margin, bottom nav + menu present. */
+  .parent-workspace .workspace-sidebar {
+    display: none;
+  }
+  .parent-workspace .workspace-content {
+    margin-inline-start: 0;
+  }
+  .parent-workspace .workspace-mobile-menu {
+    display: block;
+    margin: 12px 24px 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 12px;
+  }
+  .parent-mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .parent-mobile-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  body:has(.parent-mobile-nav) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
   .parent-workspace .workspace-child-grid {
     grid-template-columns: 1fr;
   }

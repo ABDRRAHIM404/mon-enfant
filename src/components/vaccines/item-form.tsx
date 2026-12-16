@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { changePatientVaccineItem } from "@/app/(soignant)/(verified)/patients/vaccine-actions";
 import type { Facility } from "@/lib/registry/types";
 import type { CatalogRule } from "@/lib/vaccines/types";
@@ -20,8 +20,13 @@ export function VaccineItemForm({
   item?: { id: string; revision: number; state: "active" | "withdrawn" };
 }) {
   const [state, action, pending] = useActionState(changePatientVaccineItem, {});
+  const errorId = useId();
   return (
-    <form action={action} className="auth-form">
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      className="auth-form"
+    >
       <input type="hidden" name="childId" value={childId} />
       <input type="hidden" name="operationId" value={operationId} />
       {item ? (
@@ -100,7 +105,7 @@ export function VaccineItemForm({
         </label>
       </fieldset>
       {state.error && (
-        <p className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {state.error}
         </p>
       )}

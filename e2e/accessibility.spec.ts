@@ -17,6 +17,15 @@ test("skip navigation reaches the visible primary page heading", async ({
     "/missing-page",
   ]) {
     await page.goto(path);
+    // The skip link focuses the heading from its click handler; wait for
+    // hydration so Enter does not fall back to a plain anchor jump.
+    await page.waitForFunction(() => {
+      const link = document.querySelector(".skip-link");
+      return (
+        !!link &&
+        Object.keys(link).some((key) => key.startsWith("__reactProps"))
+      );
+    });
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", {
       name: "Aller au contenu principal",
@@ -53,10 +62,9 @@ test("public authentication navigation is operable from the keyboard", async ({
   page,
 }) => {
   await page.goto("/");
-  const enter = page.getByRole("link", {
-    name: "Accéder à mon espace parent",
-    exact: true,
-  });
+  const enter = page
+    .getByRole("link", { name: "Espace parent", exact: true })
+    .first();
   await tabTo(page, enter);
   await expect(enter).toBeFocused();
   await page.keyboard.press("Enter");
@@ -74,7 +82,7 @@ test("public authentication navigation is operable from the keyboard", async ({
   await expect(page).toHaveURL(/\/login$/);
 });
 
-test("authentication keyboard focus contrasts with light and dark panels", async ({
+test("authentication keyboard focus contrasts on light panels", async ({
   page,
 }) => {
   const rgb = (value: string): RGB => {
@@ -84,44 +92,46 @@ test("authentication keyboard focus contrasts with light and dark panels", async
     return [Number(match[1]), Number(match[2]), Number(match[3])];
   };
   await page.goto("/login");
-  for (const theme of ["light", "dark"]) {
-    await page.evaluate(
-      (value) => localStorage.setItem("mon-enfant-theme", value),
-      theme,
-    );
-    for (const path of ["/login", "/signup"]) {
-      await page.goto(path);
-      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      const targets = [
-        page.locator(".public-header .brand"),
-        page.locator(".auth-main .auth-switch a").first(),
-      ];
-      for (const target of targets) {
-        await tabTo(page, target);
-        await expect(target).toBeFocused();
-        await expect(target).toBeInViewport();
-        const colors = await target.evaluate((element) => {
-          const surface =
-            element.closest(".public-header") ??
-            element.closest(".auth-layout") ??
-            document.body;
-          const focus = getComputedStyle(element),
-            background = getComputedStyle(surface);
-          return {
-            outline: focus.outlineColor,
-            background: background.backgroundColor,
-            solid:
-              focus.outlineStyle === "solid" &&
-              parseFloat(focus.outlineWidth) >= 2 &&
-              background.backgroundImage === "none" &&
-              Number(background.opacity) === 1,
-          };
-        });
-        expect(colors.solid).toBe(true);
-        expect(
-          contrastRatio(rgb(colors.outline), rgb(colors.background)),
-        ).toBeGreaterThanOrEqual(3);
-      }
+  // Light appearance only: a stale dark preference must be ignored.
+  await page.evaluate(() => localStorage.setItem("mon-enfant-theme", "dark"));
+  for (const path of ["/login", "/signup"]) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    const targets = [
+      page.locator(".public-header .brand"),
+      page.locator(".auth-main .auth-switch a").first(),
+    ];
+    for (const target of targets) {
+      await tabTo(page, target);
+      await expect(target).toBeFocused();
+      await expect(target).toBeInViewport();
+      const colors = await target.evaluate((element) => {
+        // Nearest opaque ancestor is the surface the outline sits on.
+        let surface: Element | null = element;
+        let background = getComputedStyle(surface);
+        while (
+          surface &&
+          (background.backgroundColor === "rgba(0, 0, 0, 0)" ||
+            background.backgroundColor === "transparent")
+        ) {
+          surface = surface.parentElement;
+          if (surface) background = getComputedStyle(surface);
+        }
+        const focus = getComputedStyle(element);
+        return {
+          outline: focus.outlineColor,
+          background: background.backgroundColor,
+          solid:
+            focus.outlineStyle === "solid" &&
+            parseFloat(focus.outlineWidth) >= 2 &&
+            background.backgroundImage === "none" &&
+            Number(background.opacity) === 1,
+        };
+      });
+      expect(colors.solid).toBe(true);
+      expect(
+        contrastRatio(rgb(colors.outline), rgb(colors.background)),
+      ).toBeGreaterThanOrEqual(3);
     }
   }
 });

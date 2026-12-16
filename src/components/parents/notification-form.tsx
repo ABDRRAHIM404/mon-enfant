@@ -1,13 +1,18 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { markParentUpdatesRead } from "@/app/parent/actions";
 export function MarkUpdatesRead({ through }: { through: string }) {
   const [state, action, pending] = useActionState(markParentUpdatesRead, {});
+  const errorId = useId();
   return (
-    <form action={action} aria-busy={pending}>
+    <form
+      aria-describedby={state.error ? errorId : undefined}
+      action={action}
+      aria-busy={pending}
+    >
       <input type="hidden" name="readThrough" value={through} />
       {state.error && (
-        <p role="alert" className="form-error">
+        <p id={errorId} role="alert" className="form-error">
           {state.error}
         </p>
       )}
