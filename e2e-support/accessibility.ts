@@ -65,6 +65,10 @@ export async function scanAccessibility(
 ): Promise<AccessibilityProof> {
   if (!/^[a-z0-9-]{1,70}$/.test(screen))
     throw new Error("A fixed accessibility screen label is required.");
+  // Scan the settled page, not a streaming loading skeleton: wait for the
+  // real heading and for any busy region to finish.
+  await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+  await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
   let results;
   try {
     await page.evaluate(() => document.fonts.ready);

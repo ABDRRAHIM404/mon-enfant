@@ -106,7 +106,7 @@ export function DashboardLogout() {
   return (
     <button className="soignant-logout" disabled={pending}>
       <LogOut size={18} aria-hidden="true" />
-      {pending ? "Déconnexion…" : "Se déconnecter"}
+      {pending ? "Déconnexion…" : "Déconnexion"}
     </button>
   );
 }

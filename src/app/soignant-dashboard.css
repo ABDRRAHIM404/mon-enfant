@@ -1052,7 +1052,9 @@
   min-height: 42px; padding: 8px 13px; text-decoration: none; font-size: 14px;
 }
 .soignant-workspace--shared .soignant-sidebar-footer { border-top: 1px solid rgb(255 255 255 / 16%); }
-.soignant-workspace--shared .soignant-logout { color: rgb(255 255 255 / 86%); }
+.soignant-workspace--shared .soignant-sidebar-footer .soignant-logout { color: rgb(255 255 255 / 86%); }
+.care-account-panel form { border-top: 1px solid var(--care-line); margin-top: 6px; padding-top: 6px; }
+.care-account-panel .soignant-logout { width: 100%; color: var(--ink); }
 /* Header: flat white bar */
 .soignant-workspace--shared .soignant-header {
   background: var(--white);
