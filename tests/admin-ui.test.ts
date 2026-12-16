@@ -19,7 +19,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/auth", () => ({
   getProfessional: async () => ({
-    user: { email: "admin-test@example.invalid" },
+    user: { email: "admin@example.invalid" },
     profile: { role: "admin", verification_status: "approved" },
     supabase: { rpc: mocks.rpc },
   }),
@@ -165,7 +165,7 @@ describe("admin presentation preserves review and permission boundaries", () => 
   });
   it("shows admin identity rather than a clinician activation flow", async () => {
     const html = renderToStaticMarkup(await Account());
-    expect(html).toContain("admin-test@example.invalid");
+    expect(html).toContain("admin@example.invalid");
     expect(html).toContain("Administrateur");
     expect(html).toContain("Mes autorisations");
     expect(html).not.toContain("Activer mon espace soignant");
