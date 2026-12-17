@@ -3,9 +3,12 @@ import { Menu } from "lucide-react";
 import { Brand } from "./brand";
 
 const sections = [
+  { href: "/#probleme", label: "Le problème" },
+  { href: "/#solution", label: "La solution" },
+  { href: "/#parents", label: "Parents" },
+  { href: "/#soignants", label: "Soignants" },
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
-  { href: "/#fonctionnalites", label: "Fonctionnalités" },
-  { href: "/#fondateurs", label: "Les fondateurs" },
+  { href: "/#securite", label: "Sécurité" },
   { href: "/#aide", label: "Contact" },
 ];
 

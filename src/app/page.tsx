@@ -3,18 +3,29 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  BellRing,
   BookOpen,
+  CalendarCheck2,
   CalendarDays,
+  CalendarX2,
   Check,
-  ChevronDown,
+  ClipboardList,
+  FileText,
+  Fingerprint,
+  History,
   LockKeyhole,
   Mail,
   MapPin,
   MessageCircle,
+  NotebookTabs,
+  PencilLine,
+  Printer,
   QrCode,
   ShieldCheck,
   Stethoscope,
   Syringe,
+  TrendingUp,
+  Users,
 } from "lucide-react";
 import { PublicHeader } from "@/components/public-header";
 import { LEGAL_PAGES } from "@/components/legal-links";
@@ -25,7 +36,7 @@ import "./homepage.css";
 export const metadata: Metadata = {
   title: "Mon Enfant · Le carnet de santé de votre enfant",
   description:
-    "Mon Enfant est un logiciel de suivi pour les familles et leurs professionnels de santé. Retrouvez les vaccinations, les mesures de croissance et les rendez-vous dans le carnet numérique.",
+    "Mon Enfant est le carnet de santé numérique de l’enfant au Maroc : vaccinations, croissance, consultations et rendez-vous réunis dans un seul carnet, pour les parents et les soignants.",
 };
 
 const clinicianLogin = "/login?audience=clinician";
@@ -35,45 +46,82 @@ const founders = [
   {
     name: "Abdorrahim Bounga",
     role: "Cofondateur · Développeur",
-    bio: "Abdorrahim conçoit et développe Mon Enfant. Il traduit les besoins des familles et des soignants en parcours simples, de la création du compte à la consultation du carnet.",
+    bio: "Il conçoit et développe Mon Enfant, des parcours parents aux outils des soignants.",
     whatsapp: "https://wa.me/212657143579",
     phone: "06 57 14 35 79",
   },
   {
     name: "Aimran",
     role: "Cofondateur · Infirmier",
-    bio: "Aimran apporte le regard du soin au projet. Son expérience d’infirmier guide la manière de présenter les informations utiles aux familles et de faire une place au suivi entre deux visites.",
+    bio: "Il apporte le regard du soin : ce qui aide vraiment, entre deux visites.",
     whatsapp: "https://wa.me/212659181349",
     phone: "06 59 18 13 49",
   },
 ];
 
-const questions = [
+const problems = [
   {
-    question: "Qui peut utiliser Mon Enfant ?",
-    answer:
-      "Les parents et les professionnels de santé qui suivent l’enfant. Chaque personne voit seulement les carnets auxquels elle a accès.",
+    icon: NotebookTabs,
+    title: "Le carnet papier se perd",
+    text: "Oublié à la maison, abîmé, illisible… et tout l’historique de l’enfant disparaît avec lui.",
   },
   {
-    question: "Comment un parent accède-t-il au carnet ?",
-    answer:
-      "Le parent crée son compte, puis il est relié au carnet de son enfant. Il consulte les vaccinations, la croissance et les rendez-vous enregistrés par les soignants.",
+    icon: Users,
+    title: "Chaque médecin, son registre",
+    text: "Le pédiatre, le centre de santé, l’infirmier : chacun garde ses notes de son côté. Personne ne voit tout le parcours.",
   },
   {
-    question: "Comment un soignant est-il vérifié ?",
-    answer:
-      "Le soignant envoie ses informations professionnelles. Un administrateur les vérifie avant d’ouvrir l’accès aux carnets. Un compte non vérifié ne voit pas les dossiers des enfants.",
+    icon: CalendarX2,
+    title: "Les dates de vaccination s’oublient",
+    text: "Les parents doivent retenir chaque dose et chaque date. Une date manquée, et le retard commence.",
   },
   {
-    question: "Qui décide qui voit le carnet ?",
-    answer:
-      "Le parent. Il peut ouvrir un partage temporaire par QR pour un professionnel identifié, et le fermer à tout moment depuis l’onglet « Partage ».",
+    icon: ClipboardList,
+    title: "La journée du médecin est imprévisible",
+    text: "Le soignant ne sait pas combien de patients viendront aujourd’hui, ni pour quel soin. Difficile d’organiser la journée.",
+  },
+];
+
+const solutions = [
+  {
+    icon: Fingerprint,
+    title: "Un seul carnet, un identifiant unique",
+    text: "Chaque enfant a un identifiant unique. Son carnet le suit chez chaque médecin et chaque infirmier autorisé.",
   },
   {
-    question: "C’est déjà en service ?",
-    answer:
-      "Mon Enfant est en bêta de test, avec des données de santé fictives uniquement. Pour essayer ou poser une question, écrivez-nous — les contacts sont juste en dessous.",
+    icon: BellRing,
+    title: "Des notifications avant les rendez-vous",
+    text: "Quand un rendez-vous ou une vaccination approche, le parent reçoit une notification dans l’application. Plus de date oubliée.",
   },
+  {
+    icon: CalendarCheck2,
+    title: "Les dates calculées automatiquement",
+    text: "Mon Enfant calcule les prochaines dates de vaccination et de rendez-vous. Le médecin peut ensuite les modifier selon l’enfant.",
+  },
+  {
+    icon: ClipboardList,
+    title: "L’agenda du jour, sans surprise",
+    text: "Les parents confirment leur venue dans l’application — ou annulent, ou reportent. Le médecin voit dès le matin combien de patients sont attendus aujourd’hui, les créneaux libres, et reçoit une notification à chaque confirmation, annulation ou report.",
+  },
+];
+
+const parentFeatures = [
+  "Prochaine vaccination et doses à vérifier, en un coup d’œil",
+  "Courbe de croissance : poids, taille, périmètre crânien",
+  "Rendez-vous à venir et notifications dans l’application",
+  "Historique des consultations et des prescriptions",
+  "Partage QR temporaire, révocable à tout moment",
+  "Résumé du carnet imprimable pour l’école ou un voyage",
+];
+
+const clinicianFeatures = [
+  "Registre de patients, chaque enfant retrouvé par son identifiant",
+  "Agenda du jour : patients confirmés, nombre attendu et créneaux libres",
+  "Notification dès qu’un parent confirme, annule ou reporte",
+  "Consultations et prescriptions documentées dans le carnet",
+  "Vaccinations selon le calendrier national (PNI), dates ajustables",
+  "Suivi de croissance avec courbes et dernières mesures",
+  "Accès temporaire autorisé par le parent, jamais permanent",
 ];
 
 /* Decorative pattern only — never a real, scannable code. */
@@ -100,9 +148,9 @@ export default function Home() {
               Son carnet de santé, <span>en ligne.</span>
             </h1>
             <p className="homepage-intro">
-              Vaccinations, croissance et rendez-vous de votre enfant, réunis
-              dans un seul carnet — chez chaque médecin, chaque infirmier, sans
-              pages perdues.
+              Le carnet papier se perd, les dates s’oublient, chaque médecin
+              garde son registre. Mon Enfant réunit vaccinations, croissance,
+              consultations et rendez-vous dans un seul carnet numérique.
             </p>
             <div className="homepage-actions">
               <Link href="/login" className="button primary">
@@ -147,107 +195,272 @@ export default function Home() {
           </figure>
         </section>
 
-        <HomeCarnetFlip />
-
-        {/* 02 — Fonctionnalités */}
+        {/* 01 — Le problème */}
         <section
-          className="homepage-section home-feature-section"
-          id="fonctionnalites"
-          aria-labelledby="feature-heading"
+          className="homepage-section home-problem-section"
+          id="probleme"
+          aria-labelledby="problem-heading"
         >
           <div className="homepage-shell">
             <header className="homepage-section-heading">
-              <p className="homepage-kicker">02 — Fonctionnalités</p>
-              <h2 id="feature-heading">
-                Deux espaces. <span>Un seul carnet.</span>
+              <p className="homepage-kicker">01 — Le problème</p>
+              <h2 id="problem-heading">
+                Le papier ne suit <span>plus l’enfant.</span>
               </h2>
               <p>
-                Les soignants renseignent le carnet pendant les soins. Les
-                parents le consultent quand ils veulent.
+                Aujourd’hui, le suivi de santé de l’enfant repose sur un carnet
+                papier et des registres séparés. Quatre problèmes, tous les
+                jours, pour les parents comme pour les soignants.
               </p>
             </header>
-            <div className="home-demo-audiences">
-              <section
-                className="home-demo-audience"
-                aria-labelledby="demos-parent"
-              >
-                <figure className="home-demo-photo">
-                  <Image
-                    src="/brand/home-vaccination.webp"
-                    alt="Un enfant vacciné, tenu par sa maman"
-                    width={1200}
-                    height={800}
-                    sizes="(max-width: 860px) 92vw, 46vw"
-                  />
-                </figure>
-                <div className="home-demo-audience-copy">
-                  <p className="home-demo-tag">
-                    <BookOpen aria-hidden="true" /> Pour les parents
+            <div className="home-problem-grid">
+              {problems.map(({ icon: Icon, title, text }, index) => (
+                <article className="home-problem-card" key={title}>
+                  <p className="home-problem-number">
+                    {String(index + 1).padStart(2, "0")}
                   </p>
-                  <h3 id="demos-parent">Espace parent</h3>
-                  <p>
-                    Consultez les vaccinations, la courbe de croissance et les
-                    rendez-vous de votre enfant, sans chercher le carnet papier.
-                  </p>
-                  <Link href="/login" className="home-demo-entry">
-                    Accéder à l’espace parent{" "}
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                </div>
-                <div className="home-feature-panels">
-                  <HomeFeatureAnimation
-                    name="vaccinations"
-                    description="Consulter les vaccinations de mon enfant"
-                  />
-                  <HomeFeatureAnimation
-                    name="croissance"
-                    description="Suivre sa courbe de croissance"
-                  />
-                </div>
-              </section>
-              <section
-                className="home-demo-audience home-demo-audience-clinical"
-                aria-labelledby="demos-clinician"
-              >
-                <figure className="home-demo-photo">
-                  <Image
-                    src="/brand/home-clinician.webp"
-                    alt="Une soignante montre le carnet à un père et son fils"
-                    width={1200}
-                    height={800}
-                    sizes="(max-width: 860px) 92vw, 46vw"
-                  />
-                </figure>
-                <div className="home-demo-audience-copy">
-                  <p className="home-demo-tag">
-                    <Stethoscope aria-hidden="true" /> Pour les soignants
-                  </p>
-                  <h3 id="demos-clinician">Espace soignant</h3>
-                  <p>
-                    Médecins et infirmiers vérifiés organisent leur agenda et
-                    renseignent les carnets auxquels ils ont accès.
-                  </p>
-                  <Link href={clinicianLogin} className="home-demo-entry">
-                    Accéder à l’espace soignant{" "}
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                </div>
-                <div className="home-feature-panels">
-                  <HomeFeatureAnimation
-                    name="agenda"
-                    description="Consulter l’agenda du cabinet"
-                  />
-                  <HomeFeatureAnimation
-                    name="saisie-vaccination"
-                    description="Documenter une vaccination"
-                  />
-                </div>
-              </section>
+                  <span className="home-problem-icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 03 — Confidentialité */}
+        {/* 02 — La solution */}
+        <section
+          className="homepage-section home-solution-section"
+          id="solution"
+          aria-labelledby="solution-heading"
+        >
+          <div className="homepage-shell home-solution-layout">
+            <div>
+              <header className="homepage-section-heading">
+                <p className="homepage-kicker">02 — La solution</p>
+                <h2 id="solution-heading">
+                  Un carnet qui <span>rappelle et calcule.</span>
+                </h2>
+                <p>
+                  Mon Enfant remplace le papier par un carnet numérique partagé
+                  entre les parents et les soignants autorisés.
+                </p>
+              </header>
+              <ul className="home-solution-list">
+                {solutions.map(({ icon: Icon, title, text }) => (
+                  <li key={title}>
+                    <span className="home-solution-icon">
+                      <Icon aria-hidden="true" />
+                    </span>
+                    <span>
+                      <strong>{title}</strong>
+                      {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figure
+              className="home-solution-visual"
+              aria-label="Exemple fictif : notification et date calculée"
+            >
+              <div className="home-phone">
+                <p className="home-phone-brand">mon enfant</p>
+                <div className="home-phone-notif">
+                  <BellRing aria-hidden="true" />
+                  <span>
+                    <strong>Vaccination bientôt</strong>
+                    <small>Prochaine dose dans 3 jours</small>
+                  </span>
+                </div>
+                <div className="home-phone-date">
+                  <p>Date calculée automatiquement</p>
+                  <strong>4 mois · Pentavalent 3</strong>
+                  <small>
+                    <PencilLine aria-hidden="true" /> Le médecin peut la
+                    modifier
+                  </small>
+                </div>
+                <div className="home-phone-agenda">
+                  <p>Aujourd’hui au cabinet</p>
+                  <span>
+                    <strong>09:00</strong> Vaccination
+                  </span>
+                  <span>
+                    <strong>09:30</strong> Consultation
+                  </span>
+                  <span>
+                    <strong>10:00</strong> Croissance
+                  </span>
+                </div>
+              </div>
+              <figcaption>Exemple fictif</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* 03 — Pour les parents */}
+        <section
+          className="homepage-section home-feature-section"
+          id="parents"
+          aria-labelledby="parents-heading"
+        >
+          <div className="homepage-shell">
+            <header className="homepage-section-heading">
+              <p className="homepage-kicker">03 — Pour les parents</p>
+              <h2 id="parents-heading">
+                Tout le carnet, <span>dans la poche.</span>
+              </h2>
+              <p>
+                Le parent suit la santé de son enfant sans chercher le carnet
+                papier, et décide qui peut le voir.
+              </p>
+            </header>
+            <div className="home-audience-layout">
+              <figure className="home-audience-photo">
+                <Image
+                  src="/brand/home-vaccination.webp"
+                  alt="Un enfant vacciné, tenu par sa maman"
+                  width={1200}
+                  height={800}
+                  sizes="(max-width: 860px) 92vw, 46vw"
+                />
+              </figure>
+              <div>
+                <ul className="home-check-list">
+                  {parentFeatures.map((feature) => (
+                    <li key={feature}>
+                      <Check aria-hidden="true" /> {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/login" className="home-demo-entry">
+                  Accéder à l’espace parent <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <div className="home-feature-panels home-feature-panels-wide">
+              <HomeFeatureAnimation
+                name="vaccinations"
+                description="Consulter les vaccinations de mon enfant"
+              />
+              <HomeFeatureAnimation
+                name="croissance"
+                description="Suivre sa courbe de croissance"
+              />
+              <HomeFeatureAnimation
+                name="guide-parent-qr"
+                description="Partager le carnet par QR temporaire"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 04 — Pour les soignants */}
+        <section
+          className="homepage-section home-clinician-section"
+          id="soignants"
+          aria-labelledby="clinicians-heading"
+        >
+          <div className="homepage-shell">
+            <header className="homepage-section-heading">
+              <p className="homepage-kicker">04 — Pour les soignants</p>
+              <h2 id="clinicians-heading">
+                La journée, <span>visible d’avance.</span>
+              </h2>
+              <p>
+                Médecins et infirmiers vérifiés voient qui vient aujourd’hui,
+                retrouvent chaque enfant et documentent les soins dans son
+                carnet.
+              </p>
+            </header>
+            <div className="home-audience-layout home-audience-layout-reverse">
+              <div>
+                <ul className="home-check-list home-check-list-dark">
+                  {clinicianFeatures.map((feature) => (
+                    <li key={feature}>
+                      <Check aria-hidden="true" /> {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={clinicianLogin} className="home-demo-entry">
+                  Accéder à l’espace soignant{" "}
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+              <figure className="home-audience-photo">
+                <Image
+                  src="/brand/home-clinician.webp"
+                  alt="Une soignante montre le carnet à un père et son fils"
+                  width={1200}
+                  height={800}
+                  sizes="(max-width: 860px) 92vw, 46vw"
+                />
+              </figure>
+            </div>
+            <figure
+              className="home-agenda-card"
+              aria-label="Exemple fictif de l’agenda du jour du soignant"
+            >
+              <header>
+                <div>
+                  <p>Aujourd’hui au cabinet</p>
+                  <strong>12 patients attendus</strong>
+                </div>
+                <span className="home-agenda-badge">
+                  <BellRing aria-hidden="true" /> Confirmation reçue
+                </span>
+              </header>
+              <ul>
+                <li>
+                  <time>09:00</time> Vaccination
+                  <span className="home-agenda-state is-confirmed">
+                    Confirmé
+                  </span>
+                </li>
+                <li>
+                  <time>09:30</time> Consultation
+                  <span className="home-agenda-state is-confirmed">
+                    Confirmé
+                  </span>
+                </li>
+                <li>
+                  <time>10:00</time> Créneau libre
+                  <span className="home-agenda-state is-free">Libre</span>
+                </li>
+                <li>
+                  <time>10:30</time> Croissance
+                  <span className="home-agenda-state is-moved">Reporté</span>
+                </li>
+              </ul>
+              <figcaption>
+                Exemple fictif — le médecin est notifié dès qu’un parent
+                confirme, annule ou reporte.
+              </figcaption>
+            </figure>
+            <div className="home-feature-panels home-feature-panels-wide">
+              <HomeFeatureAnimation
+                name="agenda"
+                description="Voir l’agenda et les patients du jour"
+              />
+              <HomeFeatureAnimation
+                name="saisie-vaccination"
+                description="Documenter une vaccination"
+              />
+              <HomeFeatureAnimation
+                name="guide-consultation"
+                description="Enregistrer une consultation"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 05 — Comment ça marche (flipping carnet) */}
+        <HomeCarnetFlip />
+
+        {/* 06 — Sécurité */}
         <section
           className="homepage-section homepage-privacy"
           id="securite"
@@ -256,37 +469,59 @@ export default function Home() {
           <div className="homepage-shell homepage-privacy-layout">
             <div>
               <header className="homepage-section-heading">
-                <p className="homepage-kicker">03 — Confidentialité</p>
+                <p className="homepage-kicker">06 — Sécurité</p>
                 <h2 id="privacy-title">
                   Vous décidez <span>qui voit le carnet.</span>
                 </h2>
                 <p>
-                  Un parent autorisé ouvre un partage temporaire pour un
-                  professionnel identifié, et le révoque quand il veut. Personne
-                  d’autre ne voit le dossier.
+                  Les données de santé d’un enfant sont sensibles. Mon Enfant
+                  est construit pour que seuls les parents et les soignants
+                  qu’ils autorisent y accèdent.
                 </p>
               </header>
               <ul className="homepage-privacy-list">
                 <li>
                   <LockKeyhole aria-hidden="true" />
                   <span>
-                    <strong>Invitation vérifiée</strong>
-                    Le soignant est identifié avant tout accès.
+                    <strong>Autorisation du parent</strong>
+                    Aucun soignant ne voit un carnet sans l’autorisation d’un
+                    parent. Les soignants sont vérifiés avant tout accès.
                   </span>
                 </li>
                 <li>
                   <QrCode aria-hidden="true" />
                   <span>
-                    <strong>QR temporaire</strong>
-                    L’accès dure le temps que vous choisissez.
+                    <strong>QR à usage unique, 5 minutes</strong>
+                    Le partage par QR ne peut être scanné qu’une seule fois,
+                    dans les cinq minutes.
                   </span>
                 </li>
                 <li>
                   <ShieldCheck aria-hidden="true" />
                   <span>
-                    <strong>Partages révocables</strong>
-                    Fermez l’accès depuis « Partage &amp; accès », à tout
-                    moment.
+                    <strong>Accès limité et révocable</strong>
+                    L’accès du soignant est limité dans le temps. Le parent le
+                    ferme à tout moment depuis « Partage ».
+                  </span>
+                </li>
+                <li>
+                  <History aria-hidden="true" />
+                  <span>
+                    <strong>Journal d’audit</strong>
+                    Chaque accès et chaque modification sont tracés. Les
+                    corrections s’ajoutent, rien n’est effacé en silence.
+                  </span>
+                </li>
+                <li>
+                  <FileText aria-hidden="true" />
+                  <span>
+                    <strong>Hébergement en Europe</strong>
+                    Les données sont hébergées en Europe (Paris). Détails dans
+                    notre{" "}
+                    <Link href="/confidentialite">
+                      politique de confidentialité
+                    </Link>{" "}
+                    et nos <Link href="/conditions">conditions</Link>.
                   </span>
                 </li>
               </ul>
@@ -305,7 +540,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 04 — Les fondateurs */}
+        {/* 07 — Fondateurs + contact */}
         <section
           className="homepage-shell homepage-section homepage-founders"
           id="fondateurs"
@@ -313,15 +548,14 @@ export default function Home() {
         >
           <div className="homepage-founder-copy">
             <header className="homepage-section-heading">
-              <p className="homepage-kicker">04 — Les fondateurs</p>
+              <p className="homepage-kicker">07 — Les fondateurs</p>
               <h2 id="founders-title">
                 Deux métiers, <span>des racines à Belfaa.</span>
               </h2>
               <p>
                 Originaires de Belfaa, dans la province de Chtouka-Aït Baha,
                 nous réunissons le développement et le soin autour d’une même
-                idée : aider les familles à retrouver les informations utiles au
-                suivi de leur enfant.
+                idée : le carnet de l’enfant doit le suivre partout.
               </p>
             </header>
             <div className="homepage-founder-bios">
@@ -348,35 +582,6 @@ export default function Home() {
           </figure>
         </section>
 
-        {/* 05 — Questions */}
-        <section
-          className="homepage-section homepage-faq"
-          id="questions"
-          aria-labelledby="faq-title"
-        >
-          <div className="homepage-shell homepage-faq-layout">
-            <header className="homepage-section-heading">
-              <p className="homepage-kicker">05 — Questions</p>
-              <h2 id="faq-title">
-                Avant de <span>commencer.</span>
-              </h2>
-              <p>Les réponses simples, sans petit texte caché.</p>
-            </header>
-            <div className="homepage-faq-list">
-              {questions.map(({ question, answer }) => (
-                <details key={question} className="homepage-faq-item">
-                  <summary>
-                    {question}
-                    <ChevronDown aria-hidden="true" />
-                  </summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 06 — Contact */}
         <section
           className="homepage-section homepage-contact"
           id="aide"
@@ -384,25 +589,24 @@ export default function Home() {
         >
           <div className="homepage-shell homepage-contact-layout">
             <header className="homepage-section-heading">
-              <p className="homepage-kicker">06 — Contact</p>
+              <p className="homepage-kicker">Contact</p>
               <h2 id="contact-title">
                 Parlons de <span>Mon Enfant.</span>
               </h2>
               <p>
-                Une question sur le carnet, un retour d’expérience ou une idée
-                de collaboration ? Écrivez-nous.
+                Une question, un retour d’expérience ou une idée de
+                collaboration ? Écrivez-nous.
               </p>
               <p className="homepage-contact-help">
-                Pour protéger votre enfant, évitez d’envoyer des informations
-                médicales par e-mail ou WhatsApp.
+                <TrendingUp aria-hidden="true" /> Pour protéger votre enfant,
+                évitez d’envoyer des informations médicales par e-mail ou
+                WhatsApp. <Printer aria-hidden="true" /> Le résumé imprimable
+                se génère dans l’application.
               </p>
             </header>
             <address className="homepage-contact-links">
               {founders.map(({ name, whatsapp, phone }) => (
-                <a
-                  key={name}
-                  href={whatsapp}
-                >
+                <a key={name} href={whatsapp}>
                   <MessageCircle aria-hidden="true" />
                   <span>
                     <strong>{name}</strong>
@@ -429,9 +633,12 @@ export default function Home() {
           <p>Bêta de test · Données de santé fictives uniquement</p>
         </div>
         <nav aria-label="Liens utiles">
+          <a href="#probleme">Le problème</a>
+          <a href="#solution">La solution</a>
+          <a href="#parents">Parents</a>
+          <a href="#soignants">Soignants</a>
           <a href="#comment-ca-marche">Comment ça marche</a>
-          <a href="#securite">Confidentialité et partage</a>
-          <a href="#questions">Questions</a>
+          <a href="#securite">Sécurité</a>
           <a href="#aide">Contact</a>
           <Link href="/forgot-password">Retrouver l’accès à mon compte</Link>
           <Link href={clinicianLogin}>

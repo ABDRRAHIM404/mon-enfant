@@ -257,7 +257,7 @@ export function HomeCarnetFlip() {
     >
       <div className="homepage-shell">
         <header className="carnet-heading">
-          <p className="carnet-label">01 — Comment ça marche</p>
+          <p className="carnet-label">05 — Comment ça marche</p>
           <h2 id="carnet-heading">
             Un carnet. <span>Chaque page compte.</span>
           </h2>
