@@ -10,7 +10,6 @@ import {
   CalendarX2,
   Check,
   ClipboardList,
-  FileText,
   Fingerprint,
   History,
   LockKeyhole,
@@ -512,18 +511,6 @@ export default function Home() {
                     corrections s’ajoutent, rien n’est effacé en silence.
                   </span>
                 </li>
-                <li>
-                  <FileText aria-hidden="true" />
-                  <span>
-                    <strong>Hébergement en Europe</strong>
-                    Les données sont hébergées en Europe (Paris). Détails dans
-                    notre{" "}
-                    <Link href="/confidentialite">
-                      politique de confidentialité
-                    </Link>{" "}
-                    et nos <Link href="/conditions">conditions</Link>.
-                  </span>
-                </li>
               </ul>
             </div>
             <figure className="homepage-privacy-visual" aria-hidden="true">
@@ -600,8 +587,8 @@ export default function Home() {
               <p className="homepage-contact-help">
                 <TrendingUp aria-hidden="true" /> Pour protéger votre enfant,
                 évitez d’envoyer des informations médicales par e-mail ou
-                WhatsApp. <Printer aria-hidden="true" /> Le résumé imprimable
-                se génère dans l’application.
+                WhatsApp. <Printer aria-hidden="true" /> Le résumé imprimable se
+                génère dans l’application.
               </p>
             </header>
             <address className="homepage-contact-links">
@@ -627,29 +614,75 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="homepage-shell homepage-footer">
-        <div>
-          <strong>mon enfant</strong>
-          <p>Bêta de test · Données de santé fictives uniquement</p>
-        </div>
-        <nav aria-label="Liens utiles">
-          <a href="#probleme">Le problème</a>
-          <a href="#solution">La solution</a>
-          <a href="#parents">Parents</a>
-          <a href="#soignants">Soignants</a>
-          <a href="#comment-ca-marche">Comment ça marche</a>
-          <a href="#securite">Sécurité</a>
-          <a href="#aide">Contact</a>
-          <Link href="/forgot-password">Retrouver l’accès à mon compte</Link>
-          <Link href={clinicianLogin}>
-            Espace soignant <ArrowUpRight aria-hidden="true" />
-          </Link>
-          {LEGAL_PAGES.map(({ href, label }) => (
-            <Link key={href} href={href}>
-              {label}
+      <footer className="homepage-footer">
+        <div className="homepage-shell homepage-footer-main">
+          <div className="homepage-footer-brand">
+            <Link href="/" className="homepage-footer-logo">
+              <Image
+                src="/brand/emblem-light.png"
+                width={40}
+                height={40}
+                alt=""
+              />
+              <span>mon enfant</span>
             </Link>
-          ))}
-        </nav>
+            <p>
+              Le carnet qui grandit avec lui. Vaccinations, croissance,
+              consultations et rendez-vous, réunis dans un seul carnet.
+            </p>
+          </div>
+          <nav className="homepage-footer-col" aria-label="Produit">
+            <h3>Produit</h3>
+            <a href="#probleme">Le problème</a>
+            <a href="#solution">La solution</a>
+            <a href="#parents">Parents</a>
+            <a href="#soignants">Soignants</a>
+            <a href="#comment-ca-marche">Comment ça marche</a>
+            <a href="#securite">Sécurité</a>
+          </nav>
+          <nav className="homepage-footer-col" aria-label="Compte">
+            <h3>Compte</h3>
+            <Link href="/login">Se connecter</Link>
+            <Link href="/signup">Créer un compte parent</Link>
+            <Link href="/signup?audience=clinician">
+              Créer un compte soignant
+            </Link>
+            <Link href={clinicianLogin}>Espace soignant</Link>
+            <Link href="/forgot-password">Mot de passe oublié</Link>
+          </nav>
+          <nav
+            className="homepage-footer-col"
+            aria-label="Informations légales"
+          >
+            <h3>Légal</h3>
+            {LEGAL_PAGES.map(({ href, label }) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="homepage-footer-col">
+            <h3>Contact</h3>
+            <a href="#aide">Nous contacter</a>
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <span>Belfaa · Chtouka-Aït Baha, Maroc</span>
+          </div>
+        </div>
+        <div className="homepage-footer-bottom">
+          <div className="homepage-shell homepage-footer-bottom-inner">
+            <p>
+              © 2026 Mon Enfant · Bêta de test · Données de santé fictives
+              uniquement
+            </p>
+            <nav aria-label="Liens légaux">
+              {LEGAL_PAGES.map(({ href, label }) => (
+                <Link key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
       </footer>
     </div>
   );

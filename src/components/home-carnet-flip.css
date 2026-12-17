@@ -9,7 +9,7 @@
 .carnet-section {
   background: var(--ocean-ink);
   color: #f6f7f2;
-  padding-block: clamp(28px, 3.5vw, 44px) clamp(16px, 2.5vw, 28px);
+  padding-block: clamp(56px, 7vw, 96px) clamp(48px, 6vw, 80px);
   overflow-x: clip;
   scroll-margin-top: 24px;
 }
@@ -33,7 +33,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.02;
-  font-size: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(34px, 4.2vw, 54px);
   margin: 8px 0;
   color: #fff;
 }
@@ -43,9 +43,10 @@
 }
 
 .carnet-intro {
-  max-width: 52ch;
+  max-width: 56ch;
   color: var(--seafoam);
-  font-size: 15.5px;
+  font-size: 17.5px;
+  line-height: 1.6;
 }
 
 .carnet-layout {
@@ -53,7 +54,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(20px, 4vw, 56px);
   align-items: start;
-  margin-top: 18px;
+  margin-top: clamp(32px, 4vw, 56px);
 }
 
 /* ---- Sticky booklet ---- */
@@ -69,7 +70,7 @@
 
 .carnet-book {
   position: relative;
-  width: min(284px, 100%);
+  width: min(420px, 100%);
   aspect-ratio: 0.76;
   perspective: 1800px;
 }
@@ -476,7 +477,7 @@
 }
 
 .carnet-step {
-  min-height: 25vh;
+  min-height: 60vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -494,7 +495,7 @@
 
 .homepage .carnet-step h3 {
   font-family: var(--font-sans);
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(36px, 4.4vw, 58px);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.08;
@@ -503,9 +504,9 @@
 }
 
 .carnet-step p:last-child {
-  max-width: 44ch;
+  max-width: 46ch;
   color: var(--seafoam);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.55;
 }
 
@@ -525,7 +526,7 @@
   }
 
   .carnet-book {
-    width: min(208px, 62vw);
+    width: min(272px, 74vw);
   }
 
   .carnet-cover-emblem {
@@ -534,13 +535,13 @@
   }
 
   .carnet-step {
-    min-height: 21vh;
+    min-height: 44vh;
     justify-content: flex-end;
     padding-bottom: 3vh;
   }
 
   .carnet-step:first-child {
-    min-height: 19vh;
+    min-height: 38vh;
   }
 }
 
