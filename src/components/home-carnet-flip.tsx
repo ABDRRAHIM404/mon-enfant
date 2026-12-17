@@ -62,7 +62,7 @@ function CoverPage() {
       <p className="carnet-cover-sub">Le carnet qui grandit avec lui</p>
       <div className="carnet-cover-child">
         <span>Carnet de</span>
-        <strong>Yasmine</strong>
+        <strong>Hind</strong>
         <small>Exemple fictif</small>
       </div>
     </div>
