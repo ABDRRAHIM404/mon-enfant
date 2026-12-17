@@ -265,6 +265,26 @@ export function HomeCarnetFlip() {
             Faites défiler : le carnet se feuillette comme celui en papier,
             sauf qu’il ne se perd pas.
           </p>
+          <div className="carnet-start">
+            <article className="carnet-start-card">
+              <BookOpen aria-hidden="true" />
+              <div>
+                <strong>Le parent crée le dossier</strong>
+                <p>Il autorise ensuite le médecin à le consulter.</p>
+              </div>
+            </article>
+            <article className="carnet-start-card">
+              <QrCode aria-hidden="true" />
+              <div>
+                <strong>Le médecin crée le dossier</strong>
+                <p>Il le partage ensuite avec le parent.</p>
+              </div>
+            </article>
+          </div>
+          <p className="carnet-start-control">
+            <ShieldCheck aria-hidden="true" />
+            Dans les deux cas, le parent garde le contrôle de l’accès.
+          </p>
         </header>
 
         <div className="carnet-layout">
