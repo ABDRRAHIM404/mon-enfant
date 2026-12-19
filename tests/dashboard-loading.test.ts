@@ -51,7 +51,7 @@ describe("dashboard loading and public cache boundaries", () => {
     }
     visit("src/app");
   });
-  it("caches only named public assets and static/loading segments", async () => {
+  it("public cache only named assets; private screens in-memory 30s only", async () => {
     const headers = await config.headers!();
     const publicRules = headers.filter((rule) =>
       rule.headers.some(
@@ -64,12 +64,16 @@ describe("dashboard loading and public cache boundaries", () => {
       "/dashboard-art/:path*",
       "/fonts/:path*",
     ]);
-    expect(config.experimental?.staleTimes?.dynamic).toBe(0);
+    expect(config.experimental?.staleTimes?.dynamic).toBe(30);
     expect(config.experimental?.staleTimes?.static).toBe(300);
     const proxy = readFileSync("src/proxy.ts", "utf8");
     expect(proxy).toContain('"private, no-store"');
     const auth = readFileSync("src/lib/auth.ts", "utf8");
     expect(auth).not.toContain("unstable_cache");
     expect(auth).not.toContain("use cache");
+    const prefetcher = readFileSync("src/components/route-prefetcher.tsx", "utf8");
+    expect(prefetcher).not.toMatch(/localStorage|sessionStorage|indexedDB/);
+    const wipe = readFileSync("src/components/cache-wipe.tsx", "utf8");
+    expect(wipe).toContain("window.location.replace");
   });
 });

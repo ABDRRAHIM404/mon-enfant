@@ -289,7 +289,7 @@ export function HomeCarnetFlip() {
 
         <div className="carnet-layout">
           <div className="carnet-stage">
-            <div className="carnet-book" aria-hidden="true">
+            <div className={`carnet-book${active > 0 ? " is-open" : ""}`} aria-hidden="true">
               <div className="carnet-book-back" />
               {pages.map((page, index) => {
                 const flipped = index < active;

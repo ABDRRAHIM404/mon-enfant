@@ -11,7 +11,7 @@
   color: #f6f7f2;
   padding-block: clamp(56px, 7vw, 96px) clamp(48px, 6vw, 80px);
   overflow-x: clip;
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--home-header-h, 72px) + 16px);
 }
 
 .carnet-label,
@@ -51,8 +51,8 @@
 
 .carnet-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 44px);
   align-items: start;
   margin-top: clamp(32px, 4vw, 56px);
 }
@@ -61,7 +61,7 @@
 
 .carnet-stage {
   position: sticky;
-  top: clamp(12px, 6vh, 64px);
+  top: calc(var(--home-header-h, 72px) + 16px);
   display: grid;
   justify-items: center;
   gap: 8px;
@@ -70,9 +70,17 @@
 
 .carnet-book {
   position: relative;
-  width: min(420px, 100%);
+  /* Half the stage: when a page flips left, the open spread
+     (flipped page + current page) fills the stage exactly,
+     never clipped at the left edge. */
+  width: min(380px, 50%);
   aspect-ratio: 0.76;
   perspective: 1800px;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carnet-book.is-open {
+  transform: translateX(50%);
 }
 
 .carnet-book-back {
@@ -519,14 +527,30 @@
   }
 
   .carnet-stage {
-    top: 0;
+    top: var(--home-header-h, 72px);
     z-index: 4;
-    padding-block: 8px;
+    padding-block: 12px;
     background: var(--ocean-ink);
   }
 
+  /* One page at a time on mobile: bigger book, flipped page
+     fades out instead of spreading off-screen. */
   .carnet-book {
-    width: min(272px, 74vw);
+    width: min(264px, 72vw);
+  }
+
+  .carnet-book.is-open {
+    transform: none;
+  }
+
+  .carnet-page.is-flipped {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease 0.55s,
+      visibility 0s 0.9s,
+      z-index 0s 0.47s;
   }
 
   .carnet-cover-emblem {
@@ -535,18 +559,19 @@
   }
 
   .carnet-step {
-    min-height: 44vh;
+    min-height: 72vh;
     justify-content: flex-end;
-    padding-bottom: 3vh;
+    padding-bottom: 6vh;
   }
 
   .carnet-step:first-child {
-    min-height: 38vh;
+    min-height: 60vh;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carnet-page {
+  .carnet-page,
+  .carnet-book {
     transition: none;
   }
 

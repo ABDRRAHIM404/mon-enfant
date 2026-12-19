@@ -169,7 +169,7 @@ export async function signOut() {
   const { supabase } = await requireUser();
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error("Déconnexion impossible. Réessayez.");
-  redirect("/login");
+  redirect("/login?signedOut=1");
 }
 
 export async function requestPasswordRecovery(

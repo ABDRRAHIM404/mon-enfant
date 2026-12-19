@@ -1,4 +1,5 @@
 import { AuthShell } from "@/components/auth-shell";
+import { CacheWipe } from "@/components/cache-wipe";
 export default async function Login({
   searchParams,
 }: {
@@ -8,12 +9,14 @@ export default async function Login({
     audience?: string;
     next?: string;
     deletion?: string;
+    signedOut?: string;
   }>;
 }) {
-  const { confirmation, password, audience, next, deletion } =
+  const { confirmation, password, audience, next, deletion, signedOut } =
     await searchParams;
   return (
     <>
+      <CacheWipe signedOut={signedOut === "1"} />
       {confirmation === "invalid" && (
         <div className="confirmation-error" role="alert">
           Le lien de confirmation est invalide ou a expiré. Demandez un nouveau

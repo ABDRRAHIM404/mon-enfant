@@ -1,4 +1,5 @@
 import { WorkspaceShell } from "@/components/workspace-shell";
+import { RoutePrefetcher } from "@/components/route-prefetcher";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfig } from "@/lib/supabase/config";
 import "./parent.css";
@@ -34,6 +35,7 @@ export default async function ParentLayout({
   const unread = await unreadTotal();
   return (
     <WorkspaceShell area="parent" unread={unread}>
+      <RoutePrefetcher area="parent" />
       {children}
     </WorkspaceShell>
   );

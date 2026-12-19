@@ -47,7 +47,7 @@ export function NavigationFeedback({
         top: Math.max(0, bounds.top),
         variant,
       });
-    }, 120);
+    }, 50);
     return () => {
       window.clearTimeout(timer);
       setOverlay(null);

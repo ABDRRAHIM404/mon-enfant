@@ -37,5 +37,5 @@ export async function requestAccountDeletion(
         "Votre demande n’a pas pu être enregistrée. Elle n’a donc pas été transmise : réessayez plus tard, ou contactez-nous pour demander la suppression de votre compte.",
     };
   await supabase.auth.signOut();
-  redirect("/login?deletion=requested");
+  redirect("/login?deletion=requested&signedOut=1");
 }

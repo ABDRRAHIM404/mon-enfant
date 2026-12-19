@@ -49,9 +49,12 @@ const nextConfig: NextConfig = {
     ];
   },
   experimental: {
-    // Reuse public/static segments and loading boundaries. Authorized dynamic
-    // pages always refresh; never keep medical payloads in a shared cache.
-    staleTimes: { dynamic: 0, static: 300 },
+    // Private in-memory router cache only: revisits within 30s render at
+    // once, then revalidate. Nothing is persisted or shared; server actions
+    // revalidatePath on mutation and logout hard-reloads to wipe memory.
+    staleTimes: { dynamic: 30, static: 300 },
+    // Prefetch dynamic routes fully on hover/touch intent.
+    dynamicOnHover: true,
     serverActions: {
       // 4 MiB evidence plus 256 KiB form overhead, below the 4.5 MB platform cap.
       bodySizeLimit: 4352 * 1024,
